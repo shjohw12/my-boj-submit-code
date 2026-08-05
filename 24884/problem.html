@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24884</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24884</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>숭고한은 캠핑장을 운영하는데 저녁이 되면 $T$시간 동안 모닥불 놀이를 하려고 한다. 모닥불 놀이가 종료되기 전까지 최소 $K$개의 모닥불을 유지하고 싶다. 숭고한은 아르바이트생 SKH에게 모닥불에 장작을 넣도록 지시했다.</p>
+<ul>
+<li>모닥불은 일렬로 놓인다. </li>
+<li>모닥불의 시작 화력은 $0$ 이상의 정수로 주어진다.</li>
+<li>모닥불의 화력이 $0$ 이하이면 꺼진 것이다.</li>
+<li>모닥불이 $1$번이라도 꺼지면 다시 불이 붙지 않는다.</li>
+<li>모닥불의 화력은 인접한 모닥불이 $0$개 켜져 있으면 $1$시간마다 $3$ 감소한다.</li>
+<li>모닥불의 화력은 인접한 모닥불이 $1$개 켜져 있으면 $1$시간마다 $2$ 감소한다.</li>
+<li>모닥불의 화력은 인접한 모닥불이 $2$개 켜져 있으면 $1$시간마다 $1$ 감소한다.</li>
+<li>SKH의 시작 위치는 입력으로 주어진다.</li>
+<li>SKH는 반드시 $1$시간마다 현 위치에 있는 모닥불에 장작을 넣거나, 인접한 모닥불로 이동해 장작을 넣는다.</li>
+<li>SKH는 꺼진 모닥불에도 장작을 넣을 수 있다.</li>
+<li>SKH는 $T$시각에 이동하지 않고 장작도 넣지 않는다. </li>
+<li>SKH가 장작을 넣은 모닥불은 $1$시간 동안 화력이 감소하지 않는다.</li>
+<li>$1$시간마다 모닥불의 화력은 SKH가 장작을 넣기 전에 감소한다.</li>
+</ul>
+<p>예를 들어 $3$시간 동안 모닥불 놀이를 할 때의 타임라인은 아래와 같다.</p>
+<table border="1" cellpadding="1" cellspacing="1" class="table table-bordered" style="width: 800px;">
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>시각</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><strong>3</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>순서</strong></td>
+<td style="text-align: center;"> </td>
+<td style="text-align: center;">화력 감소 → 장작 넣기</td>
+<td style="text-align: center;">화력 감소 → 장작 넣기</td>
+<td style="text-align: center;">화력 감소 → 놀이 종료</td>
+</tr>
+</tbody>
+</table>
+<p>모닥불 놀이가 종료되기 전까지 최소 $K$개의 모닥불이 유지되도록 SKH가 모닥불에 장작을 넣는 경우의 수를 구하라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 모닥불의 개수 $N$, SKH의 시작 모닥불 번호 $W$, 모닥불 놀이 시간 $T$, 유지해야 하는 최소 모닥불의 개수 $K$가 공백을 사이에 두고 주어진다. ($1 \le N \le 6$, $0 \le W &lt; N$, $1 \le T \le 11$, $1 \le K \le N$)</p>
+<p>다음 줄에 모닥불의 화력 $F_i$ ($0 \le i &lt; N$, $0 \le F_i \le 50$)가 왼쪽 모닥불부터 차례대로 공백으로 구분되어 주어진다.</p>
+<p>입력으로 주어지는 모든 수는 정수이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>모닥불 놀이가 종료되기 전까지 최소 $K$개의 모닥불이 유지되도록 모닥불에 장작을 넣는 경우의 수를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2 1 2 1
+11 9
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

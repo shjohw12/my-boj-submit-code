@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 27889</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 27889</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>GEC에는 여러 학교가 있다. 각 학교의 약칭과 정식 명칭은 다음과 같다.</p>
+<ul>
+<li>NLCS: North London Collegiate School</li>
+<li>BHA: Branksome Hall Asia</li>
+<li>KIS: Korea International School</li>
+<li>SJA: St. Johnsbury Academy</li>
+</ul>
+<p>학교 이름을 좋아하는 규빈이는, 학교 이름을 짧게 부르는 것을 싫어하기 때문에, 각 학교의 약칭이 주어졌을 때 정식 명칭을 출력하는 프로그램을 만들기로 하였다.</p>
+<p>각 학교의 약칭이 주어졌을 때, 정식 명칭을 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 학교의 약칭 중 하나가 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄에 입력된 학교의 정식 명칭을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">NLCS
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">North London Collegiate School
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjI3ODg5IiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiXHVkMmI5XHViY2M0XHVkNTVjIFx1ZDU1OVx1YWQ1MCBcdWM3NzRcdWI5ODQiLCJkZXNjcmlwdGlvbiI6IjxwPkdFQ1x1YzVkMFx1YjI5NCBcdWM1ZWNcdWI3ZWMgXHVkNTU5XHVhZDUwXHVhYzAwIFx1Yzc4OFx1YjJlNC4gXHVhYzAxIFx1ZDU1OVx1YWQ1MFx1Yzc1OCBcdWM1N2RcdWNlNmRcdWFjZmMgXHVjODE1XHVjMmRkIFx1YmE4NVx1Y2U2ZFx1Yzc0MCBcdWIyZTRcdWM3NGNcdWFjZmMgXHVhYzE5XHViMmU0LjxcL3A+XHJcblxyXG48dWw+XHJcblx0PGxpPk5MQ1M6IE5vcnRoIExvbmRvbiBDb2xsZWdpYXRlIFNjaG9vbDxcL2xpPlxyXG5cdDxsaT5CSEE6IEJyYW5rc29tZSBIYWxsIEFzaWE8XC9saT5cclxuXHQ8bGk+S0lTOiBLb3JlYSBJbnRlcm5hdGlvbmFsIFNjaG9vbDxcL2xpPlxyXG5cdDxsaT5TSkE6IFN0LiBKb2huc2J1cnkgQWNhZGVteTxcL2xpPlxyXG48XC91bD5cclxuXHJcbjxwPlx1ZDU1OVx1YWQ1MCBcdWM3NzRcdWI5ODRcdWM3NDQgXHVjODhiXHVjNTQ0XHVkNTU4XHViMjk0IFx1YWRkY1x1YmU0OFx1Yzc3NFx1YjI5NCwgXHVkNTU5XHVhZDUwIFx1Yzc3NFx1Yjk4NFx1Yzc0NCBcdWM5ZTdcdWFjOGMgXHViZDgwXHViOTc0XHViMjk0IFx1YWM4M1x1Yzc0NCBcdWMyZWJcdWM1YjRcdWQ1NThcdWFlMzAgXHViNTRjXHViYjM4XHVjNWQwLCBcdWFjMDEgXHVkNTU5XHVhZDUwXHVjNzU4IFx1YzU3ZFx1Y2U2ZFx1Yzc3NCBcdWM4ZmNcdWM1YjRcdWM4NGNcdWM3NDQgXHViNTRjIFx1YzgxNVx1YzJkZCBcdWJhODVcdWNlNmRcdWM3NDQgXHVjZDljXHViODI1XHVkNTU4XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWI5Y2NcdWI0ZTRcdWFlMzBcdWI4NWMgXHVkNTU4XHVjNjAwXHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWFjMDEgXHVkNTU5XHVhZDUwXHVjNzU4IFx1YzU3ZFx1Y2U2ZFx1Yzc3NCBcdWM4ZmNcdWM1YjRcdWM4NGNcdWM3NDQgXHViNTRjLCBcdWM4MTVcdWMyZGQgXHViYTg1XHVjZTZkXHVjNzQ0IFx1Y2Q5Y1x1YjgyNVx1ZDU1OFx1YjI5NCBcdWQ1MDRcdWI4NWNcdWFkZjhcdWI3YThcdWM3NDQgXHVjNzkxXHVjMTMxXHVkNTU4XHVjMmRjXHVjNjI0LjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHVjY2FiIFx1YmM4OFx1YzlmOCBcdWM5MDRcdWM1ZDAgXHVkNTU5XHVhZDUwXHVjNzU4IFx1YzU3ZFx1Y2U2ZCBcdWM5MTEgXHVkNTU4XHViMDk4XHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWNjYWIgXHViYzg4XHVjOWY4IFx1YzkwNFx1YzVkMCBcdWM3ODVcdWI4MjVcdWI0MWMgXHVkNTU5XHVhZDUwXHVjNzU4IFx1YzgxNVx1YzJkZCBcdWJhODVcdWNlNmRcdWM3NDQgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IktvcmVhbiJ9LHsicHJvYmxlbV9pZCI6IjI3ODg5IiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiRXhjZXB0aW9uYWwgU2Nob29sIE5hbWUiLCJkZXNjcmlwdGlvbiI6IjxwPlRoZSBhY3JvbnltcyBhbmQgZnVsbCBuYW1lcyBvZiBzY2hvb2xzIGluIEdFQyhHbG9iYWwgRWR1Y2F0aW9uIENpdHkpIGFyZSBhcyBmb2xsb3dzOjxcL3A+XHJcblxyXG48dWw+XHJcblx0PGxpPk5MQ1M6IE5vcnRoIExvbmRvbiBDb2xsZWdpYXRlIFNjaG9vbDxcL2xpPlxyXG5cdDxsaT5CSEE6IEJyYW5rc29tZSBIYWxsIEFzaWE8XC9saT5cclxuXHQ8bGk+S0lTOiBLb3JlYSBJbnRlcm5hdGlvbmFsIFNjaG9vbDxcL2xpPlxyXG5cdDxsaT5TSkE6IFN0LiBKb2huc2J1cnkgQWNhZGVteTxcL2xpPlxyXG48XC91bD5cclxuXHJcbjxwPkt5dWJpbiBkaXNsaWtlcyB1c2luZyBhY3Jvbnltcy4gVGhlcmVmb3JlLCZuYnNwO2hlIGRlY2lkZWQgdG8gd3JpdGUgYSBwcm9ncmFtIHRoYXQgcHJpbnRzIHRoZSZuYnNwO3NjaG9vbCYjMzk7cyBmdWxsIG5hbWUgd2hlbiBnaXZlbiBhIHNjaG9vbCYjMzk7cyBhY3JvbnltLjxcL3A+XHJcblxyXG48cD5Xcml0ZSBhIHByb2dyYW0gdGhhdCBwcmludHMgdGhlIGZ1bGwgbmFtZSBvZiBhIHNjaG9vbCB3aGVuIHRoZSBhY3JvbnltJm5ic3A7b2YgdGhlIHNjaG9vbCBpcyBnaXZlbi48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPkluIHRoZSBmaXJzdCBsaW5lIG9mIHRoZSBpbnB1dCwmbmJzcDt0aGUgYWNyb255bSZuYnNwO29mIG9uZSBvZiB0aGUgc2Nob29scyBpbiBHRUMgaXMgZ2l2ZW4uPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+SW4gdGhlIGZpcnN0IGxpbmUgb2YgdGhlIG91dHB1dCwgcHJpbnQgdGhlIGZ1bGwgbmFtZSBvZiB0aGUgc2Nob29sIGdpdmVuLjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

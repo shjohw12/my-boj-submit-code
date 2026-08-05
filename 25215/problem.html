@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25215</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25215</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p style="text-align: center;"><img alt="" src="images/preview"/></p>
+<p>민겸이는 영어 소문자와 대문자로 이루어진 문자열을 타이핑하기로 했다. 민겸이가 사용할 수 있는 버튼은 26개의 영어 알파벳 버튼과 마름모(◆) 버튼, 별(★) 버튼이다. 각 버튼은 아래와 같이 작동한다.</p>
+<ul>
+<li>알파벳 버튼을 누르면 소문자 또는 대문자 중 하나가 입력된다. 이때, 마름모 버튼이 활성화되어있다면 대문자, 아니라면 소문자가 입력된다. 마름모 버튼은 처음에 비활성화되어있다.</li>
+<li>마름모 버튼은 한번 누를 때마다 활성화 및 비활성화 여부가 바뀐다.</li>
+<li>별 버튼을 누르면 마지막으로 입력한 알파벳의 대소문자 여부가 바뀐다. 예를 들어 대문자가 마지막으로 입력되었을 경우 소문자로 바뀌고, 소문자가 마지막으로 입력되었을 경우 대문자로 바뀐다. 만약 마지막으로 입력한 알파벳이 없다면 작동하지 않는다.</li>
+</ul>
+<p>민겸이는 사용할 수 있는 28개의 버튼을 이용해 어떤 문자열을 입력하려고 한다. 이때, 가능한 한 적은 횟수만큼 버튼을 누르고 싶다. 민겸이가 해당 문자열을 입력하기 위해 버튼을 최소 몇 번 눌러야 하는지 알려주자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력은 한 줄로 주어진다.</p>
+<p>첫 번째 줄에 민겸이가 타이핑할 문자열이 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>민겸이가 해당 문자열을 입력하기 위해 버튼을 최소 몇 번 눌러야 하는지 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>1 ≤ 문자열의 길이 ≤ 3,000</li>
+<li>주어지는 문자열은 알파벳 대소문자로만 이루어져 있다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">iLoveINHA
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">11
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p><code>I L ★ O V E ◆ I N H A</code> 순으로 입력하면 버튼을 11번 누르고 입력할 수 있다.</p>
+<p>10번 이하의 입력으로 이 문자열을 입력하는 방법은 없다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">ConquerThePlanet
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">19
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

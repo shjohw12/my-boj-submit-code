@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 3052</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 3052</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>두 자연수 A와 B가 있을 때, A%B는 A를 B로 나눈 나머지 이다. 예를 들어, 7, 14, 27, 38을 3으로 나눈 나머지는 1, 2, 0, 2이다. </p>
+<p>수 10개를 입력받은 뒤, 이를 42로 나눈 나머지를 구한다. 그 다음 서로 다른 값이 몇 개 있는지 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄부터 열번째 줄 까지 숫자가 한 줄에 하나씩 주어진다. 이 숫자는 1,000보다 작거나 같고, 음이 아닌 정수이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에, 42로 나누었을 때, 서로 다른 나머지가 몇 개 있는지 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">10
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>각 수를 42로 나눈 나머지는 1, 2, 3, 4, 5, 6, 7, 8, 9, 10이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">42
+84
+252
+420
+840
+126
+42
+84
+420
+126
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">1
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>모든 수를 42로 나눈 나머지는 0이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">39
+40
+41
+42
+43
+44
+82
+83
+84
+85
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">6
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_3">
+<div class="problem-text" id="problem_sample_explain_3">
+<p>각 수를 42로 나눈 나머지는 39, 40, 41, 0, 1, 2, 40, 41, 0, 1이다. 서로 다른 값은 6개가 있다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjMwNTIiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWIwOThcdWJhMzhcdWM5YzAiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YjQ1MCBcdWM3OTBcdWM1ZjBcdWMyMTggQVx1YzY0MCBCXHVhYzAwIFx1Yzc4OFx1Yzc0NCBcdWI1NGMsIEElQlx1YjI5NCBBXHViOTdjIEJcdWI4NWMgXHViMDk4XHViMjA4IFx1YjA5OFx1YmEzOFx1YzljMCBcdWM3NzRcdWIyZTQuIFx1YzYwOFx1Yjk3YyBcdWI0ZTRcdWM1YjQsIDcsIDE0LCAyNywgMzhcdWM3NDQgM1x1YzczY1x1Yjg1YyBcdWIwOThcdWIyMDggXHViMDk4XHViYTM4XHVjOWMwXHViMjk0IDEsIDIsIDAsIDJcdWM3NzRcdWIyZTQuJm5ic3A7PFwvcD5cclxuXHJcbjxwPlx1YzIxOCAxMFx1YWMxY1x1Yjk3YyBcdWM3ODVcdWI4MjVcdWJjMWJcdWM3NDAgXHViNGE0LCBcdWM3NzRcdWI5N2MgNDJcdWI4NWMgXHViMDk4XHViMjA4IFx1YjA5OFx1YmEzOFx1YzljMFx1Yjk3YyBcdWFkNmNcdWQ1NWNcdWIyZTQuIFx1YWRmOCBcdWIyZTRcdWM3NGMgXHVjMTFjXHViODVjIFx1YjJlNFx1Yjk3OCBcdWFjMTJcdWM3NzQgXHViYTg3IFx1YWMxYyBcdWM3ODhcdWIyOTRcdWM5YzAgXHVjZDljXHViODI1XHVkNTU4XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWM3OTFcdWMxMzFcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWNjYWJcdWM5ZjggXHVjOTA0XHViZDgwXHVkMTMwIFx1YzVmNFx1YmM4OFx1YzlmOCBcdWM5MDQgXHVhZTRjXHVjOWMwIFx1YzIyYlx1Yzc5MFx1YWMwMCBcdWQ1NWMgXHVjOTA0XHVjNWQwIFx1ZDU1OFx1YjA5OFx1YzUyOSBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuIFx1Yzc3NCBcdWMyMmJcdWM3OTBcdWIyOTQgMSwwMDBcdWJjZjRcdWIyZTQgXHVjNzkxXHVhYzcwXHViMDk4IFx1YWMxOVx1YWNlMCwgXHVjNzRjXHVjNzc0IFx1YzU0NFx1YjJjYyBcdWM4MTVcdWMyMThcdWM3NzRcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+XHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMCwgNDJcdWI4NWMgXHViMDk4XHViMjA0XHVjNWM4XHVjNzQ0IFx1YjU0YywgXHVjMTFjXHViODVjIFx1YjJlNFx1Yjk3OCBcdWIwOThcdWJhMzhcdWM5YzBcdWFjMDAgXHViYTg3IFx1YWMxYyBcdWM3ODhcdWIyOTRcdWM5YzAgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IktvcmVhbiIsInNhbXBsZV9leHBsYWluXzEiOiI8cD5cdWFjMDEgXHVjMjE4XHViOTdjIDQyXHViODVjIFx1YjA5OFx1YjIwOCBcdWIwOThcdWJhMzhcdWM5YzBcdWIyOTQgMSwgMiwgMywgNCwgNSwgNiwgNywgOCwgOSwgMTBcdWM3NzRcdWIyZTQuPFwvcD5cclxuIiwic2FtcGxlX2V4cGxhaW5fMiI6IjxwPlx1YmFhOFx1YjRlMCBcdWMyMThcdWI5N2MgNDJcdWI4NWMgXHViMDk4XHViMjA4IFx1YjA5OFx1YmEzOFx1YzljMFx1YjI5NCAwXHVjNzc0XHViMmU0LjxcL3A+XHJcbiIsInNhbXBsZV9leHBsYWluXzMiOiI8cD5cdWFjMDEgXHVjMjE4XHViOTdjIDQyXHViODVjIFx1YjA5OFx1YjIwOCBcdWIwOThcdWJhMzhcdWM5YzBcdWIyOTQgMzksIDQwLCA0MSwgMCwgMSwgMiwgNDAsIDQxLCAwLCAxXHVjNzc0XHViMmU0LiBcdWMxMWNcdWI4NWMgXHViMmU0XHViOTc4IFx1YWMxMlx1Yzc0MCA2XHVhYzFjXHVhYzAwIFx1Yzc4OFx1YjJlNC48XC9wPlxyXG4ifSx7InByb2JsZW1faWQiOiIzMDUyIiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiTU9EVUxPIiwiZGVzY3JpcHRpb24iOiI8cD5HaXZlbiB0d28gaW50ZWdlcnMgQSBhbmQgQiwgQSBtb2R1bG8gQiBpcyB0aGUgcmVtYWluZGVyIHdoZW4gZGl2aWRpbmcgQSBieSBCLiBGb3IgZXhhbXBsZSwgdGhlIG51bWJlcnMgNywgMTQsIDI3IGFuZCAzOCBiZWNvbWUgMSwgMiwgMCBhbmQgMiwgbW9kdWxvIDMuIFdyaXRlIGEgcHJvZ3JhbSB0aGF0IGFjY2VwdHMgMTAgbnVtYmVycyBhcyBpbnB1dCBhbmQgb3V0cHV0cyB0aGUgbnVtYmVyIG9mIGRpc3RpbmN0IG51bWJlcnMgaW4gdGhlIGlucHV0LCBpZiB0aGUgbnVtYmVycyBhcmUgY29uc2lkZXJlZCBtb2R1bG8gNDIuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5UaGUgaW5wdXQgd2lsbCBjb250YWluIDEwIG5vbi1uZWdhdGl2ZSBpbnRlZ2VycywgZWFjaCBzbWFsbGVyIHRoYW4gMTAwMCwgb25lIHBlciBsaW5lLiZuYnNwOzxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPk91dHB1dCB0aGUgbnVtYmVyIG9mIGRpc3RpbmN0IHZhbHVlcyB3aGVuIGNvbnNpZGVyZWQgbW9kdWxvIDQyIG9uIGEgc2luZ2xlIGxpbmUuJm5ic3A7PFwvcD5cclxuIiwiaGludCI6IjxwPkluIHRoZSBmaXJzdCBleGFtcGxlLCB0aGUgbnVtYmVycyBtb2R1bG8gNDIgYXJlIDEsIDIsIDMsIDQsIDUsIDYsIDcsIDgsIDkgYW5kIDEwLjxcL3A+XHJcblxyXG48cD5JbiB0aGUgc2Vjb25kIGV4YW1wbGUgYWxsIG51bWJlcnMgbW9kdWxvIDQyIGFyZSAwLjxcL3A+XHJcblxyXG48cD5JbiB0aGUgdGhpcmQgZXhhbXBsZSwgdGhlIG51bWJlcnMgbW9kdWxvIDQyIGFyZSAzOSwgNDAsIDQxLCAwLCAxLCAyLCA0MCwgNDEsIDAgYW5kIDEuIFRoZXJlIGFyZSA2IGRpc3RpbmN0IG51bWJlcnMuPFwvcD5cclxuIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

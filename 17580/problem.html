@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 17580</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 17580</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>A number of tally counters are placed in a row. Pushing the button on a counter will increment the displayed value by one, or, when the value is already the maximum, it goes down to one. All the counters are of the same model with the same maximum value.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 407px; height: 209px;"/></p>
+<p style="text-align: center;">Fig. D-1 Tally Counters</p>
+<p>Starting from the values initially displayed on each of the counters, you want to change all the displayed values to target values specified for each. As you don't want the hassle, however, of pushing buttons of many counters one be one, you devised a special tool. Using the tool, you can push buttons of one or more adjacent counters, one push for each, in a single operation. You can choose an arbitrary number of counters at any position in each operation, as far as they are consecutively lined up.</p>
+<p>How many operations are required at least to change the displayed values on counters to the target values?</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+<i>n</i> <i>m</i>
+<i>a</i><sub>1</sub> <i>a</i><sub>2</sub> ... <i>a<sub>n</sub></i>
+<i>b</i><sub>1</sub> <i>b</i><sub>2</sub> ... <i>b<sub>n</sub></i>
+</pre>
+<p>Each dataset consists of 3 lines. The first line contains <i>n</i> (1 ≤ <i>n</i> ≤ 1000) and <i>m</i> (1 ≤ <i>m</i> ≤ 10000), the number of counters and the maximum value displayed on counters, respectively. The second line contains the initial values on counters, <i>a<sub>i</sub></i> (1 ≤ <i>a<sub>i</sub></i> ≤ <i>m</i>), separated by spaces. The third line contains the target values on counters, <i>b<sub>i</sub></i> (1 ≤ <i>b<sub>i</sub></i> ≤ <i>m</i>), separated by spaces.</p>
+<p>The end of the input is indicated by a line containing two zeros. The number of datasets does not exceed 100.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each dataset, print in a line the minimum number of operations required to make all of the counters display the target values.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4 5
+2 3 1 4
+2 5 5 2
+3 100
+1 10 100
+1 10 100
+5 10000
+4971 7482 1238 8523 1823
+3287 9013 9812 297 1809
+0 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">4
+0
+14731
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

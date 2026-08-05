@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 28055</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 28055</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>A monochrome tree is a tree in which each vertex is colored either white or black. The score of a monochrome tree is equal to the number of unordered vertex pairs $(u, v)$ such that:</p>
+<ul>
+<li>Both vertices $u$ and $v$ are colored black.</li>
+<li>$u$ is an ancestor of $v$, or $v$ is an ancestor of $u$.</li>
+</ul>
+<p>You are given a rooted tree of $n$ vertices whose root vertex is $1$. </p>
+<p>For each $k$ from $0$ to $n$ (inclusive), you may color the given tree in such a way that there are exactly $k$ black vertices and $n - k$ white vertices. Among all the possible colorings, we denote the lowest score of a coloring as $c_k$.</p>
+<p>Find $c_k$ for all $0 \leq k \leq n$.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The first line contains a single integer $n$, the number of vertices in the given tree. ($1 \leq n \leq 2 \times 10^5$).</p>
+<p>The $i$-th line of the following $n-1$ lines contain a single integer $p_{i+1}$ ($1 \leq p_{i+1} \leq n$, $p_{i+1} \neq i+1$), meaning that the parent of vertex $i+1$ is $p_{i+1}$.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>On the first and only line, print $n+1$ integers, the $i$-th of which denotes $c_{i-1}$. ($1 \leq i \leq n+1$)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>20</td><td class="subtask-body"><p>$n \leq 20$</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>20</td><td class="subtask-body"><p>$n \leq 500$</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>60</td><td class="subtask-body"><p>No further constraints</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+1
+1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">0 0 0 2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">3
+3
+1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">0 0 1 3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>노트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>Vertex $x$ is an ancestor of vertex $y$ $(x \neq y)$ if there is a sequence of vertices $\{x=a_1, a_2, \ldots a_k=y\}$ where $a_i$ is a parent of $a_{i+1}$ ($1 \leq i \leq k-1$).</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

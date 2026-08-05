@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23324</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23324</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>연두는 방금 "플로이드 와샬 알고리즘"을 공부했다. 이 알고리즘은 $N$개의 정점으로 이루어진 그래프에서, 모든 정점 쌍의 최단 거리를 $O(N^3)$에 구해준다. </p>
+<p>신이 난 연두는 자신이 좋아하는 그래프를 하나 가져왔다. 이 그래프는 $N$개의 정점과 $M$개의 양방향 간선으로 이루어진 단순 연결 그래프이며, 정점에는 $1, 2, \dots, n$으로 번호가 매겨져있다. 또한 딱 하나의 간선에만 $1$의 가중치가 있고 나머지 간선은 가중치가 $0$이다.</p>
+<p>이제 이 그래프에서 모든 정점 쌍의 최단 거리의 합을 구해보려고 한다. 즉, $1 \le i &lt; j \le N$를 만족하는 모든 $\frac{N(N-1)}{2}$개의 쌍 $(i,j)$에 대해, $i$번 정점과 $j$번 정점간의 최단거리를 전부 더한 값을 구할 것이다.</p>
+<p>연두는 신나서 코드를 짰지만 한참 동안 기다려도 결과가 나오지 않았다. 절망에 빠진 연두는 더 좋은 방법을 생각해 냈는데, 바로 대회에 이 문제를 출제하여 여러분들이 답을 대신 구하게 하는 것이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 정점의 개수 $N$($2 \le N \le 100\,000$), 간선의 개수 $M$($1 \le M \le 200\,000$), 정수 $K$($1 \le K \le M$)가 주어진다.</p>
+<p>다음 $M$개의 줄에 걸쳐 $u_i$와 $v_i$가 주어진다. 이것은 $i$번째 간선은 $u_i$와 $v_i$를 잇는다는 것을 의미한다. ($1 \le u_i, v_i \le n, u_i \ne v_i$)</p>
+<p>단순 연결 그래프만 입력으로 주어지며, $K$번째 간선의 가중치는 $1$이고, 나머지 간선의 가중치는 $0$이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>모든 정점 쌍의 최단 거리의 합을 출력한다.</p>
+<p>출력의 값이 32비트형 정수(C/C++의 int)의 최댓값을 넘을 수 있음에 주의하자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 4 2
+1 2
+2 3
+3 4
+4 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">6
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p style="text-align: center;"><img alt="" src="images/preview" style="height: 75px; width: 500px;"/></p>
+<p>각 정점 쌍에 대한 최단거리는 다음과 같다</p>
+<ul>
+<li>$1 \leftrightarrow 2$ : $0$</li>
+<li>$1 \leftrightarrow 3$ : $1$</li>
+<li>$1 \leftrightarrow 4$ : $1$</li>
+<li>$1 \leftrightarrow 5$ : $1$</li>
+<li>$2 \leftrightarrow 3$ : $1$</li>
+<li>$2 \leftrightarrow 4$ : $1$</li>
+<li>$2 \leftrightarrow 5$ : $1$</li>
+<li>$3 \leftrightarrow 4$ : $0$</li>
+<li>$3 \leftrightarrow 5$ : $0$</li>
+<li>$4 \leftrightarrow 5$ : $0$</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">3 3 1
+1 2
+2 3
+3 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">0
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="height: 156px; width: 200px;"/></p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<section id="hint">
+<p>단순 연결 그래프란 다음 조건들을 모두 만족하는 그래프를 의미한다.</p>
+<ul>
+<li>어떤 정점 $u$와 다른 정점 $v$를 잇는 간선 $u-v$는 최대 한 개이다.</li>
+<li>어떤 정점 $u$를 스스로 연결하는 간선 $u-u$는 존재하지 않는다.</li>
+<li>어떤 정점 $u$에서 다른 정점 $v$까지 한 개 이상의 간선을 이용하여 항상 도달할 수 있다.</li>
+</ul>
+</section>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

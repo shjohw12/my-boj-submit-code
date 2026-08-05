@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int A[18][18];
+int N;
+int res = 0;
+
+void DFS(int head_row, int head_col, int mode)
+{
+    if (!A[head_row][head_col]) return;
+    if (mode == 3) {
+        if ((!A[head_row - 1][head_col]) || (!A[head_row][head_col - 1])) return;
+    }
+    if ((head_row == N) && (head_col == N)) {
+        res++;
+        return;
+    }
+
+    if (mode == 1) {
+        DFS(head_row, head_col + 1, 1);
+        DFS(head_row + 1, head_col + 1, 3);
+    }
+
+    else if (mode == 2) {
+        DFS(head_row + 1, head_col, 2);
+        DFS(head_row + 1, head_col + 1, 3);
+    }
+
+    else {
+        DFS(head_row, head_col + 1, 1);
+        DFS(head_row + 1, head_col, 2);
+        DFS(head_row + 1, head_col + 1, 3);
+    }
+
+}
+
+int main()
+{
+    scanf("%d", &N);
+    for (int i = 1; i <= N; i++) {
+        for (int j = 1; j <= N; j++) {
+            getchar();
+            int t;
+            scanf("%d", &t);
+            if (!t) A[i][j] = 1;
+        }
+    }
+    DFS(1, 2, 1);
+    printf("%d", res);
+
+    return 0;
+}

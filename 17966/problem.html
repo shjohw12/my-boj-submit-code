@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 17966</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 17966</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>There is an undirected weighted complete graph of n vertices where n is odd.</p>
+<p>Let’s define a <em>cycle-array</em> of size k as an array of edges [e<sub>1</sub>, e<sub>2</sub>, . . . , e<sub>k</sub>] that has the following properties:</p>
+<ul>
+<li>k is greater than 1.</li>
+<li>For any i from 1 to k, an edge e<sub>i</sub> has exactly one common vertex with edge e<sub>i−1</sub> and exactly one common vertex with edge e<sub>i+1</sub> and these vertices are distinct (consider e<sub>0</sub> = e<sub>k</sub>, e<sub>k+1</sub> = e<sub>1</sub>).</li>
+</ul>
+<p>It is obvious that edges in a cycle-array form a cycle.</p>
+<p>Let’s define f(e<sub>1</sub>, e<sub>2</sub>) as a function that takes edges e<sub>1</sub> and e<sub>2</sub> as parameters and returns the maximum between the weights of e<sub>1</sub> and e<sub>2</sub>.</p>
+<p>Let’s say that we have a cycle-array C = [e<sub>1</sub>, e<sub>2</sub>, . . . , e<sub>k</sub>]. Let’s define the <em>price of a cycle-array</em> as the sum of f(e<sub>i</sub>, e<sub>i+1</sub>) for all i from 1 to k (consider e<sub>k+1</sub> = e<sub>1</sub>).</p>
+<p>Let’s define a <em>cycle-split</em> of a graph as a set of non-intersecting cycle-arrays, such that the union of them contains all of the edges of the graph. Let’s define the <em>price of a cycle-split</em> as the sum of prices of the arrays that belong to it.</p>
+<p>There might be many possible cycle-splits of a graph. Given a graph, your task is to find the cycle-split with the minimum price and print the price of it.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The first line contains one integer n (3 ≤ n ≤ 999, n is odd) — the number of nodes in the graph.</p>
+<p>Each of the following n·(n−1)/2 lines contain three space-separated integers u, v and w (1 ≤ u, v ≤ n, u ≠ v, 1 ≤ w ≤ 10<sup>9</sup>), meaning that there is an edge between the nodes u and v that has weight w.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>Print one integer — the minimum possible price of a cycle-split of the graph.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+1 2 1
+2 3 1
+3 1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">5
+4 5 4
+1 3 4
+1 2 4
+3 2 3
+3 5 2
+1 4 3
+4 2 2
+1 5 4
+5 2 4
+3 4 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">35
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>Let’s enumerate each edge in the same way as they appear in the input. I will use ei to represent the edge that appears i-th in the input.</p>
+<p>The only possible cycle-split in the first sample is S = {[e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>]}. f(e<sub>1</sub>, e<sub>2</sub>)+f(e<sub>2</sub>, e<sub>3</sub>)+f(e<sub>3</sub>, e1) = 1+1+1 = 3.</p>
+<p>The optimal cycle-split in the second sample is S = {[e<sub>3</sub>, e<sub>8</sub>, e<sub>9</sub>], [e<sub>2</sub>, e<sub>4</sub>, e<sub>7</sub>, e<sub>10</sub>, e<sub>5</sub>, e<sub>1</sub>, e<sub>6</sub>]}. The price of [e<sub>3</sub>, e<sub>8</sub>, e<sub>9</sub>] is equal to 12, the price of [e<sub>2</sub>, e<sub>4</sub>, e<sub>7</sub>, e<sub>10</sub>, e<sub>5</sub>, e<sub>1</sub>, e<sub>6</sub>] is equal to 23, thus the price of the split is equal to 35.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

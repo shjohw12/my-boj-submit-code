@@ -1,0 +1,15 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+for (let i = 666; ; i++) {
+    if (i.toString().includes('666')) {
+        --n;
+    }
+    if (n == 0) {
+        console.log(i);
+        break;
+    }
+}

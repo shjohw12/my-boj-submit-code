@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 1606</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 1606</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>동물원에서 막 탈출한 원숭이 한 마리가 세상구경을 하고 있다. 그러다가 자신의 영원한 숙적 멍멍이가 떼돈을 벌어 잘 살고 있는 모습을 목격하게 되었다. 원숭이는 너무나 배가 아팠다. 그래서 원숭이는 멍멍이의 집에 침투해서 멍멍이의 금고를 털기로 했다.</p>
+<p>그런데 문제가 있다. 멍멍이의 집의 구조는 하나이지만 집안의 위치를 인식하는 방법은 원숭이와 멍멍이가 다르기 때문에 원숭이는 이 문제를 적절하게 해결해야 한다. 멍멍이의 집은 육각형구조의 타일로 이루어져 있다. 원숭이와 멍멍이의 인식방법을 하나하나 살펴보자.</p>
+<p><img alt="" height="233" src="images/won1.png" width="168"/></p>
+<p>위 그림은 원숭이가 멍멍이네 집을 볼 때, 각 지점을 인식하는 방법이다. 가운데 점에서 1부터 번호를 붙이며 위치를 인식한다.</p>
+<p><img alt="" height="233" src="images/won2.png" width="168"/></p>
+<p>위 그림은 멍멍이가 멍멍이네 집을 볼 때, 각 지점을 인식하는 방법이다. 가운데 점을 (0,0)으로 두고, 각 위치마다 좌표를 붙이며 위치를 인식한다.</p>
+<p>현재 원숭이는 멍멍이의 금고의 위치를 좌표형식(멍멍이가 인식하는 형식)으로 알고 있다. 하지만 그렇게 나타내면 원숭이가 어딘지 모르므로 원숭이가 인식할 수 있는 위치로 바꿔주어야 한다. 원숭이가 금고를 털 수 있도록 도와주는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 멍멍이의 금고의 위치를 나타내는 좌표가 주어진다. 각 수는 0이상 1,000,000이하의 정수이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 멍멍이의 금고의 위치를 원숭이가 인식하는 방법으로 나타낸 것을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">0 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">22
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

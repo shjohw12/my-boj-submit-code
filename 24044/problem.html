@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24044</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24044</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>주원이는 매년 1월 1일에만 개방하는 주때미로의 관리자이다. 주때미로에는 $1$번부터 $N$번까지 번호가 붙은 총 $N$ 개의 방이 존재하며, 어떤 한 방에서 다른 어떤 방으로 이동할 수 있는 일방통행 통로가 $M$ 개 있다.</p>
+<p>미로의 출발지는 $1$번 방이고, 도착지는 $N$번 방이다. 따라서 미로를 찾는 손님들의 이동 경로는 $1$번 방에서 시작해 $N$번 방에서 끝나게 된다.</p>
+<p>미로는 다음 3가지 조건을 만족하게 설계된다.</p>
+<ol>
+<li>미로가 너무 작으면 사람들이 실망하기 때문에, <strong>미로의 방 개수는 $100$개 이상이다.</strong></li>
+<li>미로의 각 방에 대해, 손님들이 미로를 통과할 수 있는 여러 방법 중 적어도 하나의 경로는 그 방을 포함한다. </li>
+<li>자칫하다, 손님들이 영원히 길을 잃을 수 있으므로, 어떤 방에서 출발해 다시 그 방으로 돌아올 수 있는 방법은 없다.</li>
+</ol>
+<p>주때미로에는 그해의 행운의 수 $K$에 맞게 미로의 경로의 개수를 $K$의 배수로 만드는 전통이 있다. 그런데 주원이는 당장 내일 사용해야 할 미로를 작년 이후로 아직 고치지 않았다는 것을 깨달았다! 주원이는 헐레벌떡 남아있던 $120$개 이하의 통로를 추가해서 경로의 개수를 맞추려고 한다. 단, 원래 미로에는 같은 방을 연결하는 통로가 유일하지만 급한 만큼 새로 추가하는 통로에 대해서는 이 조건을 무시하기로 마음먹었다. </p>
+<p>작년 미로를 보고, 주원이가 미로를 고칠 수 있게 도와주자! </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 작년 미로의 방 개수 $N$, 통로의 개수 $M$, 올해의 행운의 수 $K$가 공백으로 구분되어 주어진다.</p>
+<p>두 번째 줄부터 $M$개의 줄에 걸쳐 $i$번째 통로의 정보 $u_i$, $v_i$가 공백으로 구분되어 주어진다. 이는 $u_i$번 방에서 $v_i$번 방으로 가는 일방통행 통로가 존재한다는 뜻이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄에 추가한 통로의 개수 $X$를 출력한다. <strong>추가하는 통로의 개수가 최소가 될 필요는 없다.</strong></p>
+<p>두 번째 줄부터 $X$ 개의 줄을 출력한다. 이 중 $i$ 번째 줄에는 통로의 정보 $x_i$와 $y_i$를 공백으로 구분하여 출력한다. 이는 $i$ 번째로 추가한 일방통행 통로가 $x_i$번 방에서 $y_i$번 방으로 가는 통로라는 의미이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$100 \leq N \leq 500\,000$</li>
+<li>$N-1 \leq M \leq 500\,000$</li>
+<li>$1 \leq K \leq 10^9$</li>
+<li>$1 \leq u_i, v_i \leq N$ $(1 \le i \le M)$</li>
+<li>어떤 방에서 출발해 다시 그 방으로 돌아올 수 있는 방법은 없다.</li>
+<li>입력으로 주어지는 모든 수는 정수다.</li>
+<li>$0 \leq X \leq 120$</li>
+<li>$1 \leq x_i, y_i \leq N$ $(1 \le i \le X)$</li>
+<li>출력해야 하는 모든 수는 정수이다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 5 5
+1 2
+2 3
+2 4
+3 5
+4 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">4
+2 5
+2 3
+2 3
+1 2
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>이해를 돕기 위한 예제이다. 입력으로 방의 개수가 $100$개 미만인 미로는 주어지지 않는다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define pb push_back
+#define mp make_pair
+typedef pair <int, int> pii;
+
+priority_queue < pii, vector <pii>, greater <pii> > pq;
+vector <int> v[32001];
+
+int main() {
+    int n, m;
+    scanf("%d %d", &n, &m);
+    while (m--) {
+        int a, b;
+        scanf(" %d %d", &a, &b);
+        v[b].pb(a);
+    }
+    for (int i = 1; i <= n; i++) {
+        vector <int>::iterator iter;
+        int max = i - 1;
+        for (iter = v[i].begin(); iter != v[i].end(); iter++) {
+            int chd = *iter;
+            if (max < chd) max = chd;
+        }
+        pq.push(mp(max + 1, i));
+    }
+    while (!pq.empty()) {
+        printf("%d ", pq.top().second);
+        pq.pop();
+    }
+    return 0;
+}

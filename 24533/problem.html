@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24533</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24533</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>화학자 정우는 물질 결합 실험을 하고 있다. 정우는 $N$($1 \le N \le 3 \cdot 10^5$)개의 물질을 가지고 있고, 각 물질은 $(a, b)$라는 두 개의 정수로 특성을 표현할 수 있다.</p>
+<p>정우가 가진 물질들은 서로 합칠 수 있는데, 특성이 $(a, b)$인 물질과 $(c, d)$인 물질을 결합할 경우 결합에 사용된 물질은 사라지고 $ad + bc$ 만큼의 에너지가 발생하며 특성이 $(a + c, b + d)$인 물질이 새로 생겨나게 된다.</p>
+<p>정우는 가지고 있는 $N$개의 물질을 하나의 물질로 합치려고 한다. 정우는 갖고 있는 물질 중 임의의 두 물질을 골라 하나로 합칠 수 있다. 정우가 물질을 합치는 과정에서 얻을 수 있는 에너지의 양의 합의 최대치를 출력하는 프로그램을 작성해보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 줄에 정우가 가진 물질의 수 $N$($1 \le N \le 3 \cdot 10^5$)이 주어진다.</p>
+<p>둘째 줄부터 $N$줄에 걸쳐 정우가 가진 물질의 특성을 나타내는 두 정수 $a_i$, $b_i$($ 0 \le a_i, b_i \le 1000$)가 순서대로 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 정우가 얻을 수 있는 에너지의 양 최대치를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+3 2
+1 1
+2 6
+0 4
+3 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">128
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>첫 번째 예시에서는 다음과 같은 순서를 거치면 가장 많은 에너지를 얻을 수 있다.</p>
+<ul>
+<li>(2, 6)과 (0, 4)를 합친다. 이 과정에서 에너지가 8만큼 발생하고, 합친 물질의 특성은 (2, 10)이 된다.</li>
+<li>(2, 10)과 (3, 5)를 합친다. 이 과정에서 에너지가 40만큼 발생하고, 합친 물질의 특성은 (5, 15)가 된다.</li>
+<li>(3, 2)와 (1, 1)을 합친다. 이 과정에서 에너지가 5만큼 발생하고, 합친 물질의 특성은 (4, 3)이 된다.</li>
+<li>(4, 3)과 (5, 15)를 합친다. 이 과정에서 에너지가 75 만큼 발생하고, 합친 물질의 특성은 (9, 18)이 된다.</li>
+</ul>
+<p>각 과정에서 나온 에너지의 양을 모두 더하면 8 + 40 + 5 + 75 = 128 이고 이 경우가 최대다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

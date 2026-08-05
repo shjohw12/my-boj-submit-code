@@ -1,0 +1,62 @@
+#include<bits/stdc++.h>
+#define int long long
+#define sz(x) (int)(x).size()
+#define all(x) (x).begin(),(x).end()
+#define pb push_back
+#define mp make_pair
+#define mt make_tuple
+#define x first
+#define y second
+using namespace std;
+using pi = pair<int,int>;
+
+const int inf = 0x3f3f3f3f3f3f3f3f;
+const int minf = 0xc0c0c0c0c0c0c0c0;
+
+
+
+signed main() {
+    ios::sync_with_stdio(0); cin.tie(0);
+    int n; cin>>n;
+    if (n <= 20) {
+        vector<int> v;
+        for (int i=1; i<=n; i++) {
+            cout<<"? A "<<i<<endl;
+            int a; cin>>a; v.pb(a);
+            cout<<"? B "<<i<<endl;
+            int b; cin>>b; v.pb(b);
+        }
+        sort(all(v));
+        cout<<"! "<<v[(sz(v)-1)/2]<<endl;
+        return 0;
+    }
+    int Ap=n, Bp=1;
+    int lg = 31 - __builtin_clz(n);
+    int len = 1<<(lg-1);
+    int res;
+    int cnt = 20;
+    while (cnt--) {
+        cout<<"? A "<<Ap<<endl;
+        int a; cin>>a;
+        cout<<"? B "<<Bp<<endl;
+        int b; cin>>b;
+        if (a==b) {
+            cout<<"! "<<a<<endl;
+            return 0;
+        }
+        else {
+            res = min(a,b);
+            if (a > b) {
+                Ap -= len;
+                Bp += len;
+            }
+            else {
+                Ap += len;
+                Bp -= len;
+            }
+        }
+        len/=2;
+    }
+    cout<<"! "<<res<<endl;
+    return 0;
+}

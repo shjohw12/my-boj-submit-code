@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 2022</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 2022</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>아래의 그림과 같이 높은 빌딩 사이를 따라 좁은 길이 나있다. 두 개의 사다리가 있는데 길이가 x인 사다리는 오른쪽 빌딩의 아래를 받침대로 하여 왼쪽 빌딩에 기대져 있고 길이가 y인 사다리는 왼쪽 빌딩의 아래를 받침대로 하여 오른쪽 빌딩에 기대져 있다. 그리고 두 사다리는 땅에서부터 정확하게 c인 지점에서 서로 교차한다. 그렇다면 두 빌딩은 얼마나 떨어져 있는 걸까?</p>
+<p><img alt="" src="images/ladd.png" style="height:250px; width:304px"/></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 차례대로 x, y, c에 해당하는 양의 실수 세 개가 입력된다. 수는 소수점 여섯째 자리까지 주어질 수 있으며, 3,000,000,000보다 작거나 같다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>두 빌딩사이에 너비가 되는 수치를 출력한다. 절대/상대 오차는 10<sup>-3</sup>까지 허용한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">30 40 10
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">26.033
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">12.619429 8.163332 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">7.000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">10 10 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">8.000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput4">
+<div class="headline">
+<h2>예제 입력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-4">10 10 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput4">
+<div class="headline">
+<h2>예제 출력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-4">9.798
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjIwMjIiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWMwYWNcdWIyZTRcdWI5YWMiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YzU0NFx1Yjc5OFx1Yzc1OCBcdWFkZjhcdWI5YmNcdWFjZmMgXHVhYzE5XHVjNzc0IFx1YjE5Mlx1Yzc0MCBcdWJlNGNcdWI1MjkgXHVjMGFjXHVjNzc0XHViOTdjIFx1YjUzMFx1Yjc3YyBcdWM4ODFcdWM3NDAgXHVhZTM4XHVjNzc0IFx1YjA5OFx1Yzc4OFx1YjJlNC4gXHViNDUwIFx1YWMxY1x1Yzc1OCBcdWMwYWNcdWIyZTRcdWI5YWNcdWFjMDAgXHVjNzg4XHViMjk0XHViMzcwIFx1YWUzOFx1Yzc3NFx1YWMwMCB4XHVjNzc4IFx1YzBhY1x1YjJlNFx1YjlhY1x1YjI5NCBcdWM2MjRcdWI5NzhcdWNhYmQgXHViZTRjXHViNTI5XHVjNzU4IFx1YzU0NFx1Yjc5OFx1Yjk3YyBcdWJjMWJcdWNlNjhcdWIzMDBcdWI4NWMgXHVkNTU4XHVjNWVjIFx1YzY3Y1x1Y2FiZCBcdWJlNGNcdWI1MjlcdWM1ZDAgXHVhZTMwXHViMzAwXHVjODM4IFx1Yzc4OFx1YWNlMCBcdWFlMzhcdWM3NzRcdWFjMDAgeVx1Yzc3OCBcdWMwYWNcdWIyZTRcdWI5YWNcdWIyOTQgXHVjNjdjXHVjYWJkIFx1YmU0Y1x1YjUyOVx1Yzc1OCBcdWM1NDRcdWI3OThcdWI5N2MgXHViYzFiXHVjZTY4XHViMzAwXHViODVjIFx1ZDU1OFx1YzVlYyBcdWM2MjRcdWI5NzhcdWNhYmQgXHViZTRjXHViNTI5XHVjNWQwIFx1YWUzMFx1YjMwMFx1YzgzOCBcdWM3ODhcdWIyZTQuIFx1YWRmOFx1YjlhY1x1YWNlMCBcdWI0NTAgXHVjMGFjXHViMmU0XHViOWFjXHViMjk0IFx1YjU0NVx1YzVkMFx1YzExY1x1YmQ4MFx1ZDEzMCBcdWM4MTVcdWQ2NTVcdWQ1NThcdWFjOGMgY1x1Yzc3OCBcdWM5YzBcdWM4MTBcdWM1ZDBcdWMxMWMgXHVjMTFjXHViODVjIFx1YWQ1MFx1Y2MyOFx1ZDU1Y1x1YjJlNC4gXHVhZGY4XHViODA3XHViMmU0XHViYTc0IFx1YjQ1MCBcdWJlNGNcdWI1MjlcdWM3NDAgXHVjNWJjXHViOWM4XHViMDk4IFx1YjVhOFx1YzViNFx1YzgzOCBcdWM3ODhcdWIyOTQgXHVhYzc4XHVhZTRjPzxcL3A+XHJcblxyXG48cD48aW1nIGFsdD1cIlwiIHNyYz1cImh0dHBzOlwvXC9vbmxpbmVqdWRnZWltYWdlcy5zMy1hcC1ub3J0aGVhc3QtMS5hbWF6b25hd3MuY29tXC91cGxvYWRcLzIwMTAwN1wvbGFkZC5wbmdcIiBzdHlsZT1cImhlaWdodDoyNTBweDsgd2lkdGg6MzA0cHhcIiBcLz48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1Y2NhYlx1YzlmOCBcdWM5MDRcdWM1ZDAgXHVjYzI4XHViODQwXHViMzAwXHViODVjIHgsIHksIGNcdWM1ZDAgXHVkNTc0XHViMmY5XHVkNTU4XHViMjk0IFx1YzU5MVx1Yzc1OCBcdWMyZTRcdWMyMTggXHVjMTM4IFx1YWMxY1x1YWMwMCBcdWM3ODVcdWI4MjVcdWI0MWNcdWIyZTQuIFx1YzIxOFx1YjI5NCBcdWMxOGNcdWMyMThcdWM4MTAgXHVjNWVjXHVjMTJmXHVjOWY4IFx1Yzc5MFx1YjlhY1x1YWU0Y1x1YzljMCBcdWM4ZmNcdWM1YjRcdWM5YzggXHVjMjE4IFx1Yzc4OFx1YzczY1x1YmE3MCwgMywwMDAsMDAwLDAwMFx1YmNmNFx1YjJlNCBcdWM3OTFcdWFjNzBcdWIwOTggXHVhYzE5XHViMmU0LjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlx1YjQ1MCBcdWJlNGNcdWI1MjlcdWMwYWNcdWM3NzRcdWM1ZDAgXHViMTA4XHViZTQ0XHVhYzAwIFx1YjQxOFx1YjI5NCBcdWMyMThcdWNlNThcdWI5N2MgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LiBcdWM4MDhcdWIzMDBcL1x1YzBjMVx1YjMwMCBcdWM2MjRcdWNjMjhcdWIyOTQgMTA8c3VwPi0zPFwvc3VwPlx1YWU0Y1x1YzljMCBcdWQ1YzhcdWM2YTlcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMjAyMiIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6IkNyb3NzZWQgbGFkZGVycyIsImRlc2NyaXB0aW9uIjoiPHA+QSBuYXJyb3cgc3RyZWV0IGlzIGxpbmVkIHdpdGggdGFsbCBidWlsZGluZ3MuIEFuIHggZm9vdCBsb25nIGxhZGRlciBpcyByZXN0ZWQgYXQgdGhlIGJhc2Ugb2YgdGhlIGJ1aWxkaW5nIG9uIHRoZSByaWdodCBzaWRlIG9mIHRoZSBzdHJlZXQgYW5kIGxlYW5zIG9uIHRoZSBidWlsZGluZyBvbiB0aGUgbGVmdCBzaWRlLiBBIHkgZm9vdCBsb25nIGxhZGRlciBpcyByZXN0ZWQgYXQgdGhlIGJhc2Ugb2YgdGhlIGJ1aWxkaW5nIG9uIHRoZSBsZWZ0IHNpZGUgb2YgdGhlIHN0cmVldCBhbmQgbGVhbnMgb24gdGhlIGJ1aWxkaW5nIG9uIHRoZSByaWdodCBzaWRlLiBUaGUgcG9pbnQgd2hlcmUgdGhlIHR3byBsYWRkZXJzIGNyb3NzIGlzIGV4YWN0bHkgYyBmZWV0IGZyb20gdGhlIGdyb3VuZC4gSG93IHdpZGUgaXMgdGhlIHN0cmVldD88XC9wPlxyXG5cclxuPHA+PGltZyBhbHQ9XCJcIiBzcmM9XCJcL3VwbG9hZFwvaW1hZ2VzXC9sYWRkZXIuZ2lmXCIgc3R5bGU9XCJoZWlnaHQ6MjUwcHg7IHdpZHRoOjMwNHB4XCIgXC8+PFwvcD5cclxuIiwiaW5wdXQiOiI8cD5GaXJzdCBsaW5lIG9mIGlucHV0IGNvbnRhaW5zIHRocmVlIHBvc2l0aXZlIGZsb2F0aW5nIHBvaW50IG51bWJlcnMgZ2l2aW5nIHRoZSB2YWx1ZXMgb2YgeCwgeSwgYW5kIGMuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+T3V0cHV0IG9uZSBsaW5lIHdpdGggYSBmbG9hdGluZyBwb2ludCBudW1iZXIgZ2l2aW5nIHRoZSB3aWR0aCBvZiB0aGUgc3RyZWV0IGluIGZlZXQsIHdpdGggdGhyZWUgZGVjaW1hbCBkaWdpdHMgaW4gdGhlIGZyYWN0aW9uLjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

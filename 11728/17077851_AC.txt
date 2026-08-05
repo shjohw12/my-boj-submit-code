@@ -1,0 +1,38 @@
+#include <stdio.h>
+#define MAX 1000000
+
+int A[MAX + 1];
+int B[MAX + 1];
+
+int N, M;
+int main()
+{
+    scanf("%d %d", &N, &M);
+
+    for (int i = 0; i < N; i++) {
+        getchar();
+        scanf("%d", A + i);
+    }
+    for (int i = 0; i < M; i++) {
+        getchar();
+        scanf("%d", B + i);
+    }
+
+    int i = 0, j = 0;
+    for (; (i < N) && (j < M);) {
+        if (A[i] > B[j]) printf("%d ", B[j++]);
+        else printf("%d ", A[i++]);
+    }
+    if (i == N) {
+        for (; j < M;) {
+            printf("%d ", B[j++]);
+        }
+    }
+    else {
+        for (; i < N;) {
+            printf("%d ", A[i++]);
+        }
+    }
+
+    return 0;
+}

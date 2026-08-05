@@ -1,0 +1,30 @@
+let fs = require('fs');
+// const { isArgumentsObject } = require('util/types');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+let ans = [];
+
+function solve(n, from, mid, to) {
+    if (n == 1) {
+        ans.push([from, to]);
+        return;
+    }
+    solve(n - 1, from, to, mid);
+    ans.push([from, to]);
+    solve(n - 1, mid, from, to);
+}
+
+solve(n, 1, 2, 3);
+
+let output = '';
+
+output += ans.length + '\n';
+
+for (var x of ans) {
+    output += x[0] + ' ' + x[1] + '\n';
+}
+
+console.log(output);

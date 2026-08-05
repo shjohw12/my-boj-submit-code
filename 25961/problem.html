@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25961</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25961</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>2022년 올해도 어김없이 APC가 열렸다. $N$명이 참가하였고 그중 상위 $S$명에게만 상을 준다. 이번 APC에 참가한 지수는 $1$등까진 욕심이 없지만 수상만큼은 꼭 하고 싶어 한다.</p>
+<p>꽤나 진지하게 참가한 지수는 중간중간 스코어보드를 보는 시간조차 아깝게 느껴진다. 지수는 그저 <strong>자신의 현재 순위</strong>와 수상권에 들기 위해서는 <strong>몇 문제만 더 풀면 되는지</strong>만 알면 된다.</p>
+<p>실시간으로 대회 참가자들이 문제를 풀 때마다 참가자 정보가 들어온다고 할 때 지수의 현재 순위와 몇 문제만 더 풀면 수상권에 들 수 있는지 출력해 주자.</p>
+<p>순위 기준은 다음과 같다.</p>
+<ol>
+<li>푼 문제 수가 더 많은 참가자</li>
+<li>푼 문제 수가 같은 경우에는 마지막으로 문제를 푼 시각이 더 빠른 참가자</li>
+</ol>
+<p><strong>한 문제도 풀지 않은 참가자는 모두 순위가 $N$등이다.</strong></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 $N$과 $S$가 공백으로 구분되어 주어진다. ($1 \le N \le 500\,000$, $1 \le S \le N$)</p>
+<p>두 번째 줄에 정보의 개수 $Q$가 주어진다. ($1 \le Q \le 500\,000$)</p>
+<p>세 번째 줄부터 $Q$개의 줄에 걸쳐 새로 문제를 푼 참가자의 번호가 주어진다. 각 참가자의 번호는 $1$ 이상 $N$ 이하이고, 지수는 $1$번이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>$Q$개의 줄에 걸쳐 각 정보가 주어질 때마다 현재 순위와 몇 문제를 풀어야 수상권에 드는지에 대한 정보를 공백으로 구분하여 출력하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 3
+10
+2
+3
+2
+4
+5
+1
+1
+2
+3
+3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">5 1
+5 1
+5 1
+5 2
+5 2
+5 1
+2 0
+2 0
+2 0
+3 0
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<ol>
+<li>[0, 1, 0, 0, 0], 현재 순위 $5$등, $1$문제 필요</li>
+<li>[0, 1, 1, 0, 0], 현재 순위 $5$등, $1$문제 필요</li>
+<li>[0, 2, 1, 0, 0], 현재 순위 $5$등, $1$문제 필요</li>
+<li>[0, 2, 1, 1, 0], 현재 순위 $5$등, $2$문제 필요</li>
+<li>[0, 2, 1, 1, 1], 현재 순위 $5$등, $2$문제 필요</li>
+<li>[1, 2, 1, 1, 1], 현재 순위 $5$등, $1$문제 필요</li>
+<li>[2, 2, 1, 1, 1], 현재 순위 $2$등, $0$문제 필요</li>
+<li>[2, 3, 1, 1, 1], 현재 순위 $2$등, $0$문제 필요</li>
+<li>[2, 3, 2, 1, 1], 현재 순위 $2$등, $0$문제 필요</li>
+<li>[2, 3, 3, 1, 1], 현재 순위 $3$등, $0$문제 필요</li>
+</ol>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

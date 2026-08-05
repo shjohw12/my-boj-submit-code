@@ -1,0 +1,12 @@
+const fs = require('fs');
+const input = fs.readFileSync("/dev/stdin").toString().split(' ');
+// const input = fs.readFileSync("./input.txt").toString().split(' ');
+
+let ans = 0;
+
+for (let i = 0; i < 5; i++) {
+    let x = Number(input[i]);
+    ans += x * x;
+}
+
+console.log(ans % 10);

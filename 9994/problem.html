@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 9994</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 9994</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Farmer John has secret message that he wants to hide from his cows; the message is a string of length at least 2 containing only the characters A..Z.</p>
+<p>To encrypt his message, FJ applies a sequence of "operations" to it, where an operation applied to a string S first shortens S by removing either its first or last character, after which the original string S is attached either at the beginning or end. For example, a single operation to the string ABCD could result in four possible strings:</p>
+<ul>
+<li>BCDABCD</li>
+<li>ABCABCD</li>
+<li>ABCDABC</li>
+<li>ABCDBCD</li>
+</ul>
+<p>Given the final encrypted string, please count the number of possible ways FJ could have produced this string using one or more repeated operations applied to some source string. Operations are treated as being distinct even if they give the same encryption of FJ's message. For example, there are four distinct separate ways to obtain AAA from AA, corresponding to the four possible operations above.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<ul>
+<li>Line 1: A string of length at most 100.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<ul>
+<li>Line 1: The number of different ways FJ could have produced this string by applying one or more successive operations to some source string of length at least 2. If there are no such ways, output zero.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">ABABA
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">6
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<h4>Output Details</h4>
+<p>Here are the different ways FJ could have produced ABABA:</p>
+<ol>
+<li>Start with ABA -&gt; AB+ABA</li>
+<li>Start with ABA -&gt; ABA+BA</li>
+<li>Start with AB -&gt; AB+A -&gt; AB+ABA</li>
+<li>Start with AB -&gt; AB+A -&gt; ABA+BA</li>
+<li>Start with BA -&gt; A+BA -&gt; AB+ABA</li>
+<li>Start with BA -&gt; A+BA -&gt; ABA+BA</li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

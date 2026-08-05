@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 20090</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 20090</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Our satellite has just discovered an alien civilization on a remote planet. We have already obtained a low-resolution photo of a square area of the planet. The photo shows many signs of intelligent life. Our experts have identified <em>n</em> points of interest in the photo. The points are numbered from 0 to <em>n</em> - 1. We now want to take high-resolution photos that contain all of those <em>n</em> points.</p>
+<p>Internally, the satellite has divided the area of the low-resolution photo into an <em>m</em> by <em>m</em> grid of unit square cells. Both rows and columns of the grid are consecutively numbered from 0 to <em>m</em> - 1 (from the top and left, respectively). We use (<em>s</em>, <em>t</em>) to denote the cell in row <em>s</em> and column <em>t</em>. The point number <em>i</em> is located in the cell (<em>r<sub>i</sub></em>, <em>c<sub>i</sub></em>). Each cell may contain an arbitrary number of these points.</p>
+<p>Our satellite is on a stable orbit that passes directly over the <em>main</em> diagonal of the grid. The main diagonal is the line segment that connects the top left and the bottom right corner of the grid. The satellite can take a high-resolution photo of any area that satisfies the following constraints:</p>
+<ul>
+<li>the shape of the area is a square,</li>
+<li>two opposite corners of the square both lie on the main diagonal of the grid,</li>
+<li>each cell of the grid is either completely inside or completely outside the photographed area.</li>
+</ul>
+<p>The satellite is able to take at most high-resolution photos. Once the satellite is done taking photos, it will transmit the high-resolution photo of each photographed cell to our home base (regardless of whether that cell contains some points of interest). The data for each photographed cell will only be transmitted <em>once</em>, even if the cell was photographed several times.</p>
+<p>Thus, we have to choose at most <em>k</em> square areas that will be photographed, assuring that:</p>
+<ul>
+<li>each cell containing at least one point of interest is photographed at least once, and</li>
+<li>the number of cells that are photographed at least once is minimized.</li>
+</ul>
+<p>Your task is to find the smallest possible total number of photographed cells.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_implementation">
+<div class="headline">
+<h2>구현</h2>
+</div>
+<div class="problem-text" id="problem_custom_implementation">
+<p>You should implement the following function (method):</p>
+<ul>
+<li><code>int64 take_photos(int n, int m, int k, int[] r, int[] c)</code>
+<ul>
+<li><code>n</code>: the number of points of interest,</li>
+<li><code>m</code>: the number of rows (and also columns) in the grid,</li>
+<li><code>k</code>: the maximum number of photos the satellite can take,</li>
+<li><code>r</code> and <code>c</code>: two arrays of length <em>n</em> describing the coordinates of the grid cells that contain points of interest. For 0 ≤ <em>i</em> ≤ <em>n</em> - 1 , the <em>i</em>-th point of interest is located in the cell <code>(r[i], c[i])</code>,</li>
+<li>the function should return the smallest possible total number of cells that are photographed at least once (given that the photos must cover all points of interest).</li>
+</ul>
+</li>
+</ul>
+<p>Please use the provided template files for details of implementation in your programming language.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_example1">
+<div class="headline">
+<h2>예제 1</h2>
+</div>
+<div class="problem-text" id="problem_custom_example1">
+<p><code>take_photos(5, 7, 2, [0, 4, 4, 4, 4], [3, 4, 6, 5, 6])</code></p>
+<p>In this example we have 7 × 7 a grid with 5 points of interest. The points of interest are located in four different cells: (0, 3), (4, 4), (4, 5) and (4, 6). You may take at most 2 high-resolution photos.</p>
+<p>One way to capture all five points of interest is to make two photos: a photo of the 6 × 6 square containing the cells (0, 0) and (5, 5), and a photo of the 3 × 3 square containing the cells (4, 4) and (6, 6). If the satellite takes these two photos, it will transmit the data about 41 cells. This amount is not optimal.</p>
+<p>The optimal solution uses one photo to capture the 4 × 4 square containing cells (0, 0) and (3, 3) and another photo to capture the 3 × 3 square containing cells (4, 4) and (6, 6). This results in only 25 photographed cells, which is optimal, so take_photos should return 25.</p>
+<p>Note that it is sufficient to photograph the cell (4, 6) once, even though it contains two points of interest.</p>
+<p>This example is shown in the figures below. The leftmost figure shows the grid that corresponds to this example. The middle figure shows the suboptimal solution in which 41 cells were photographed. The rightmost figure shows the optimal solution.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 546px; height: 173px;"/></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_example2">
+<div class="headline">
+<h2>예제 2</h2>
+</div>
+<div class="problem-text" id="problem_custom_example2">
+<p><code>take_photos(2, 6, 2, [1, 4], [4, 1])</code></p>
+<p>Here we have 2 points of interest located symmetrically: in the cells (1, 4) and (4, 1). Any valid photo that contains one of them contains the other one as well. Therefore, it is sufficient to use a single photo.</p>
+<p>The figures below show this example and its optimal solution. In this solution the satellite captures a single photo of 16 cells.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 332px; height: 159px;"/></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input" style="display: none;">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output" style="display: none;">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<p>For all subtasks, 1 ≤ <em>k</em> ≤ <em>n</em>.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>4</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 50, 1 ≤ <em>m</em> ≤ 100, <em>k</em> = <em>n</em></p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>12</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 500, 1 ≤ <em>m</em> ≤ 1,000, for all <em>i</em> such that 0 ≤ <em>i</em> ≤ <em>n</em> - 1, <em>r<sub>i</sub></em> = <em>c<sub>i</sub></em></p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>9</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 500, 1 ≤ <em>m</em> ≤ 1,000</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>16</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 4,000, 1 ≤ <em>m</em> ≤ 1,000,000</p>
+</td></tr><tr data-subtask-id="5"><td>5</td><td>19</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 500,000, 1 ≤ <em>k</em> ≤ 100, 1 ≤ <em>m</em> ≤ 1,000,000</p>
+</td></tr><tr data-subtask-id="6"><td>6</td><td>40</td><td class="subtask-body"><p>1 ≤ <em>n</em> ≤ 500,000, 1 ≤ <em>m</em> ≤ 1,000,000</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_grader">
+<div class="headline">
+<h2>샘플 그레이더</h2>
+</div>
+<div class="problem-text" id="problem_custom_grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: integers <em>n</em>, <em>m</em> and <em>k</em>,</li>
+<li>line 2 + <em>i</em> (0 ≤ <em>i</em> ≤ <em>n</em> - 1): integers <em>r<sub>i</sub></em> and <em>c<sub>i</sub></em>.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_attachment">
+<div class="headline">
+<h2>첨부</h2>
+</div>
+<div class="problem-text" id="problem_custom_attachment">
+<ul>
+<li><a href="https://upload.acmicpc.net/4e907805-0671-4ca0-81df-01dfab3347e4/">aliens.cpp</a></li>
+<li><a href="https://upload.acmicpc.net/5ecd13a7-f6d9-4ece-8e08-2920df137c2c/">aliens.h</a></li>
+<li><a href="https://upload.acmicpc.net/d69dc916-223a-4fa3-aae6-63dbb7f47cf1/">grader.cpp</a></li>
+<li><a href="https://upload.acmicpc.net/a073fd0d-5050-42d4-8290-dfbdd5d5ca68/">01.in</a></li>
+<li><a href="https://upload.acmicpc.net/37f52e5a-5d9b-45c4-830c-b3293680cff5/">01.out</a></li>
+<li><a href="https://upload.acmicpc.net/5919bdbe-30a4-4ade-89e6-469aab68066d/">02.in</a></li>
+<li><a href="https://upload.acmicpc.net/f4340fb7-fb44-4f5b-80cc-de8ab97b8152/">02.out</a></li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23887</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23887</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>$N×M$ 크기의 직사각형 모양인 교실의 각 칸에는 책상이 하나씩 놓여있다. 북과고의 학생들은 뒤쪽에 몰려 앉거나 서로 떨어져 앉는 등 자리에 제멋대로 앉는다. 선생님은 종종 수업 자료를 프린트로 나눠주시는데, 학생들의 불규칙한 자리 배치 탓에 프린트를 줄별로 나눠주는 등의 평범한 방법으로는 모든 학생에게 프린트를 전달할 수 없다. 그래서 선생님과 학생들은 다음과 같은 방법으로 프린트를 분배한다.</p>
+<ol>
+<li>먼저, 선생님이 $S$번 학생에게 프린트 $K$장을 전달한다. 이때, $K$는 전체 학생 수와 같다.</li>
+<li>프린트를 가진 학생은 본인과 상하좌우 혹은 대각선으로 인접한 $8$칸에 위치한 학생 중 아직 프린트를 받지 못한 학생 모두에게 동시에 자신의 프린트를 뺀 모든 프린트를 전달한다. 이때 걸리는 시간은 프린트의 수와 관계없이 일정하다.</li>
+<li>어떤 학생이 두 명 이상의 학생에게 동시에 프린트를 받을 수 있다면 항상 번호가 가장 작은 학생에게만 받는다.</li>
+<li>모든 학생이 프린트를 가능한 한 빨리 받을 수 있도록 전달이 이루어진다.</li>
+<li>모든 학생이 프린트를 하나씩 소지하고 있을 때까지 위 과정을 반복한다.</li>
+</ol>
+<p>하지만 이 방법으로는 각 학생이 받는 프린트의 수에 따라 프린트를 받지 못하는 학생이 생기거나 프린트가 남을 수 있다. 모든 학생이 프린트를 받을 수 있도록 각 학생이 받아야 하는 프린트의 수를 구해 학생들에게 미리 알려주자.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="height: 325px; width: 537px;"/></p>
+<p style="text-align: center;">파란색은 각 학생이 받은 프린트의 수, 빨간색은 전달되는 프린트의 수.</p>
+<p style="text-align: center;">선생님이 3번 학생에게 프린트 9장을 전달한 상황이다.</p>
+<p style="text-align: center;">3번 학생이 잘못 전달해서 4번 학생은 프린트가 남고, 8번 학생은 프린트를 받지 못한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 536px; height: 325px;"/></p>
+<p style="text-align: center;">올바른 분배. 모든 학생이 한 장의 프린트를 가진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 교실의 크기 $N$, $M$, 학생 수 $K$가 주어진다.</p>
+<p>둘째 줄부터 $K$개의 줄에 $i$번 학생의 좌표 $X_i$, $Y_i$가 주어진다. 단, 모든 학생의 좌표는 다르다.</p>
+<p>마지막 줄에 선생님께 프린트를 받은 학생의 번호 $S$가 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>프린트를 받을 수 없는 학생이 존재하는 경우 <em>-1</em>을 출력하고 종료한다. 그렇지 않다면 각 학생이 받아야 하는 프린트의 수를 번호순으로 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$1 ≤ N, M ≤ 500$</li>
+<li>$1 ≤ K ≤ N×M$</li>
+<li>$1 ≤ X_i ≤ N$, $1 ≤ Y_i ≤ M$ $(1 ≤ i ≤ K)$</li>
+<li>$1 ≤ S ≤ K$</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>10</td><td class="subtask-body"><p>$N = 1$</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>20</td><td class="subtask-body"><p>$N = 2$, $K = 2M$, $S = (1, 1)$에 위치한 학생의 번호</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>40</td><td class="subtask-body"><p>어떤 학생에게도 두 명 이상의 학생에게 동시에 프린트를 받을 수 있는 상황이 일어나지 않는다.</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>30</td><td class="subtask-body"><p>추가적인 제한이 없다.</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1 2 2
+1 1
+1 2
+1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">3 3 3
+1 2
+2 1
+3 3
+1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">-1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">3 5 9
+3 4
+2 4
+2 2
+3 1
+1 4
+1 3
+3 3
+2 5
+1 1
+3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">2 1 9 1 1 3 3 1 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

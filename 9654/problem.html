@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 9654</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 9654</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>나부 행성의 함대 정보를 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input" style="display: none;">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>나부 행성의 함대의 정보를 아래와 예제 출력과 같은 표로 출력한다.</p>
+<p>처음 두 열의 너비는 문자 15개, 세 번째 열은 11개, 마지막 열의 너비는 10개이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1"></pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">SHIP NAME      CLASS          DEPLOYMENT IN SERVICE
+N2 Bomber      Heavy Fighter  Limited    21        
+J-Type 327     Light Combat   Unlimited  1         
+NX Cruiser     Medium Fighter Limited    18        
+N1 Starfighter Medium Fighter Unlimited  25        
+Royal Cruiser  Light Combat   Limited    4         
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6Ijk2NTQiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWIwOThcdWJkODAgXHVkNTY4XHViMzAwIFx1YjM3MFx1Yzc3NFx1ZDEzMCIsImRlc2NyaXB0aW9uIjoiPHA+XHViMDk4XHViZDgwIFx1ZDU4OVx1YzEzMVx1Yzc1OCBcdWQ1NjhcdWIzMDAgXHVjODE1XHViY2Y0XHViOTdjIFx1Y2Q5Y1x1YjgyNVx1ZDU1OFx1YjI5NCBcdWQ1MDRcdWI4NWNcdWFkZjhcdWI3YThcdWM3NDQgXHVjNzkxXHVjMTMxXHVkNTU4XHVjMmRjXHVjNjI0LjxcL3A+XHJcbiIsImlucHV0IjoiIiwib3V0cHV0IjoiPHA+XHViMDk4XHViZDgwIFx1ZDU4OVx1YzEzMVx1Yzc1OCBcdWQ1NjhcdWIzMDBcdWM3NTggXHVjODE1XHViY2Y0XHViOTdjIFx1YzU0NFx1Yjc5OFx1YzY0MCBcdWM2MDhcdWM4MWMgXHVjZDljXHViODI1XHVhY2ZjIFx1YWMxOVx1Yzc0MCBcdWQ0NWNcdWI4NWMgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWNjOThcdWM3NGMgXHViNDUwIFx1YzVmNFx1Yzc1OCBcdWIxMDhcdWJlNDRcdWIyOTQgXHViYjM4XHVjNzkwIDE1XHVhYzFjLCBcdWMxMzggXHViYzg4XHVjOWY4IFx1YzVmNFx1Yzc0MCAxMVx1YWMxYywgXHViOWM4XHVjOWMwXHViOWM5IFx1YzVmNFx1Yzc1OCBcdWIxMDhcdWJlNDRcdWIyOTQgMTBcdWFjMWNcdWM3NzRcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiOTY1NCIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6Ik5hYm9vIEZsZWV0IERhdGEiLCJkZXNjcmlwdGlvbiI6IjxwPkl0IGlzIHlvdXIgam9iIHRvIHByaW50IG91dCB0aGUgY3VycmVudCBzdGF0dXMgb2YgTmFib28mcnNxdW87cyBGbGVldC4mbmJzcDs8XC9wPlxyXG5cclxuPHA+Jm5ic3A7PFwvcD5cclxuIiwiaW5wdXQiOiIiLCJvdXRwdXQiOiI8cD5BIHdlbGwtZm9ybWF0dGVkIHRhYmxlIGV4YWN0bHkgYXMgc2hvd24uIFRoZSBmaXJzdCB0d28gY29sdW1ucyBhcmUgMTUgY2hhcmFjdGVycyB3aWRlLCB0aGUgdGhpcmQgY29sdW1uIGlzIDExIGNoYXJhY3RlcnMgd2lkZSwgYW5kIHRoZSBsYXN0IGNvbHVtbiBpcyAxMCBjaGFyYWN0ZXJzIHdpZGUuJm5ic3A7PFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMSIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiRW5nbGlzaCJ9XQ==</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

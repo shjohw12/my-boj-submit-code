@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <memory.h>
+#include <list>
+#include <queue>
+
+using namespace std;
+
+list <int> G[20001];
+bool visited[20001];
+int set[20001]; // 0 for unknown, 1 for set 1, 2 for set 2
+
+int BFS(int node)
+{
+    queue <int> q;
+    q.push(node);
+    set[node] = 1;
+
+    while (!q.empty()) {
+        int tmp = q.front();
+        int tmp_set = set[tmp];
+        visited[tmp] = 1;
+        q.pop();
+
+        list <int>::iterator iter;
+        for (iter = G[tmp].begin(); iter != G[tmp].end(); iter++) {
+            int cur = *iter;
+            if (visited[cur]) continue;
+            int cur_set = set[cur];
+            if (!cur_set) {
+                if (tmp_set == 1) set[cur] = 2;
+                else set[cur] = 1;
+            }
+            else {
+                if (tmp_set == cur_set) return 0;
+            }
+            q.push(cur);
+        }
+    }
+    return 1;
+}
+
+int main()
+{
+    int k;
+    scanf("%d", &k);
+
+    while (k--) {
+        int V, E;
+        scanf("%d %d", &V, &E);
+
+        int init;
+        while (E--) {
+            int t1, t2;
+            scanf("%d %d", &t1, &t2);
+            G[t1].push_back(t2);
+            G[t2].push_back(t1);
+
+            if (!E) init = t1;
+        }
+
+        if (BFS(init)) printf("YES\n");
+        else printf("NO\n");
+
+        if (k) {
+            for (int i = 1; i <= V; i++) {
+                G[i].clear();
+            }
+            memset(visited, false, sizeof(visited));
+            memset(set, 0, sizeof(set));
+        }
+    }
+    return 0;
+}

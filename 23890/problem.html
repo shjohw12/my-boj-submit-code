@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23890</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23890</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>빅토리아 아일랜드의 모험가인 당신은 달팽이만 골라 사냥하는 것으로 유명하다. 그러던 어느 날, 당신은 리스 항구 어딘가에서 거대하고 강력한 장수 달팽이 '마노'가 나온다는 소문을 듣게 되었다. 더 크고 강한 달팽이를 원하고 있던 당신은 마노를 찾기 위해 리스 항구 구석구석을 뒤지기 시작했고, 한참 동안 돌아다닌 끝에 마침내 마노를 발견할 수 있었다. 당신은 명성에 걸맞은 마노의 풍채에 잠시 압도되었지만, 스킬 '달팽이의 약점'을 갖고 있었기에 금세 마노 사냥에 성공할 수 있었다. 그러자, 마노는 이해할 수 없는 말 몇 마디와 무지개색 달팽이 등껍질을 남기고 사라졌다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 300px; height: 180px;"/></p>
+<p>당신은 뭔가에 홀린 듯 무지개색 달팽이 등껍질을 사용했고, 그 순간 달팽이로 변하고 말았다! 다행히도 얼마 지나지 않아 돌아올 수 있었지만, 당신은 무의식중에 바라던 소원이 바로 달팽이가 되는 것이었다는 사실을 깨달을 수 있었다. 아쉽게도 세상에 단 하나뿐인 무지개색 달팽이 등껍질은 더는 얻을 수 없었고, 그 뜻은 당신이 다시 달팽이가 될 수는 없다는 것을 의미했다. 당신은 달팽이가 되는 대신, 그간 잡은 달팽이들을 기리기 위해 그동안 모은 달팽이 등껍질을 의미 있게 사용하기로 결심했다.</p>
+<p>달팽이 껍질의 활용 방법에 대해 고민하던 당신은 엄청난 아이디어를 떠올렸다! 그것은 바로 달팽이 껍질로 장난감 팽이를 만드는 것이었다. 당신은 이를 “달팽이팽이”라 이름 붙이고 만들기 시작했다. 달팽이팽이는 판과 축을 조립해서 만들어지며, 달팽이팽이의 판은 다음 그림과 같이 표현된다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 300px; height: 302px;"/></p>
+<p>즉, 좌표평면 상에서 $x^2+y^2 ≤ R^2$, $0 ≤ x$ 인 영역이다. 각각의 달팽이팽이에는 <strong>전투력</strong>이라는 척도가 존재하는데, 이는 축을 중심으로 판을 한 바퀴 돌렸을 때에 생기는 자취의 넓이로 정의된다. <strong>전투력</strong>은 축의 위치에 따라 달라지며, 전투력이 높은 팽이일수록 잘 팔리기 때문에 당신은 이를 최대화하는 축의 위치를 찾으려 한다. 축은 판의 경계가 아닌 정확히 내부에 위치해야 하며, 공정 과정의 편리함을 위해 축의 좌표는 $(x, y)$ 모두가 정수여야 한다. 판의 반지름 $R$이 주어질 때, 전투력을 최대화하는 축의 위치를 찾아라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 판의 반지름을 의미하는 정수 $R$이 입력된다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>전투력을 최대화하는 축 좌표를 출력한다. 만약 가능한 답이 여럿일 경우 $x$좌표가 가장 큰 답을, $x$좌표가 같은 답이 여럿일 경우 $y$좌표가 가장 큰 답을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$2 ≤ R ≤ 10^9$</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>5</td><td class="subtask-body"><p>$R ≤ 3$</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>12</td><td class="subtask-body"><p>$R ≤ 10^3$</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>23</td><td class="subtask-body"><p>$R ≤ 10^5$</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>60</td><td class="subtask-body"><p>추가적인 제한이 없다.</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

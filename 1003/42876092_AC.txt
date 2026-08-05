@@ -1,0 +1,25 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let dp0 = Array(45).fill(0);
+dp0[0] = 1;
+let dp1 = Array(45).fill(0);
+dp1[1] = 1;
+
+for (let i = 2; i <= 40; i++) {
+    dp0[i] = dp0[i - 2] + dp0[i - 1];
+    dp1[i] = dp1[i - 2] + dp1[i - 1];
+}
+
+let TC = parseInt(lines[0]);
+
+let ans = '';
+
+for (let i = 1; i <= TC; i++) {
+    let n = parseInt(lines[i]);
+
+    ans += dp0[n] + ' ' + dp1[n] + '\n';
+}
+
+console.log(ans);

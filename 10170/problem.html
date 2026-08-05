@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 10170</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 10170</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>동혁이를 위해 NFC 서부와 북부 디비전 순위를 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>없음</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>예제와 같이 NFC 서부와 북부 디비전 순위를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1"></pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">NFC West       W   L  T
+-----------------------
+Seattle        13  3  0
+San Francisco  12  4  0
+Arizona        10  6  0
+St. Louis      7   9  0
+
+NFC North      W   L  T
+-----------------------
+Green Bay      8   7  1
+Chicago        8   8  0
+Detroit        7   9  0
+Minnesota      5  10  1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjEwMTcwIiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiTkZDIFdlc3QgdnMgTm9ydGgiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YjNkOVx1ZDYwMVx1Yzc3NFx1Yjk3YyBcdWM3MDRcdWQ1NzQgTkZDIFx1YzExY1x1YmQ4MFx1YzY0MCBcdWJkODFcdWJkODAgXHViNTE0XHViZTQ0XHVjODA0IFx1YzIxY1x1YzcwNFx1Yjk3YyBcdWNkOWNcdWI4MjVcdWQ1NThcdWIyOTQgXHVkNTA0XHViODVjXHVhZGY4XHViN2E4XHVjNzQ0IFx1Yzc5MVx1YzEzMVx1ZDU1OFx1YzJkY1x1YzYyNC48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1YzVjNlx1Yzc0YzxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlx1YzYwOFx1YzgxY1x1YzY0MCBcdWFjMTlcdWM3NzQgTkZDIFx1YzExY1x1YmQ4MFx1YzY0MCBcdWJkODFcdWJkODAgXHViNTE0XHViZTQ0XHVjODA0IFx1YzIxY1x1YzcwNFx1Yjk3YyBcdWNkOWNcdWI4MjVcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMTAxNzAiLCJwcm9ibGVtX2xhbmciOiIxIiwidGl0bGUiOiJORkMgV2VzdCB2cyBOb3J0aCIsImRlc2NyaXB0aW9uIjoiPHA+WW91ciBmcmllbmRzIGZyb20gdGhlIE1pZHdlc3QgYXJlIGFsd2F5cyByZW1pbmRpbmcgeW91IHRoYXQgdGhlIFNlYXR0bGUgU2VhaGF3a3Mgd29uIHRoZSBORkMgV2VzdCBEaXZpc2lvbiB3aXRoIGEgbG9zaW5nIHJlY29yZCBvZiA3LTkgaW4gMjAxMS4gQXQgdGhlIHRpbWUgdGhleSB3ZXJlIHRoZSBvbmx5IHRlYW0gdG8gZ28gdG8gdGhlIE5GTCBwbGF5b2ZmcyB3aXRoIGEgbG9zaW5nIHJlY29yZCAoaW4gYSBmdWxsIHNlYXNvbikuIFRvIHB1dCBhbiBlbmQgdG8gdGhpcyBub25zZW5zZSB5b3UgaGF2ZSBkZWNpZGVkIHRvIHdyaXRlIGEgcHJvZ3JhbSB0byBwcmludCB0aGUgY3VycmVudCBORkMgV2VzdCBhbmQgTkZDIE5vcnRoIGRpdmlzaW9uIHN0YW5kaW5ncy48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPm5vbmUuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+UHJpbnQgdGhlIE5GQyBXZXN0IGFuZCBORkMgTm9ydGggZGl2aXNpb24gcmVjb3JkcyBhcyBzaG93biBiZWxvdy4gVGhlIGNoYXJhY3RlciAmbGRxdW87LSZyZHF1bzssIGlzIGEgZGFzaCBub3RhbiB1bmRlcnNjb3JlLiZuYnNwOzxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

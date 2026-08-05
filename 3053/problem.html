@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 3053</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 3053</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>19세기 독일 수학자 헤르만 민코프스키는 비유클리드 기하학 중 택시 기하학을 고안했다.</p>
+<p>택시 기하학에서 두 점 T1(x1,y1), T2(x2,y2) 사이의 거리는 다음과 같이 구할 수 있다.</p>
+<p>D(T1,T2) = |x1-x2| + |y1-y2|</p>
+<p>두 점 사이의 거리를 제외한 나머지 정의는 유클리드 기하학에서의 정의와 같다.</p>
+<p>따라서 택시 기하학에서 원의 정의는 유클리드 기하학에서 원의 정의와 같다.</p>
+<p>원: 평면 상의 어떤 점에서 거리가 일정한 점들의 집합</p>
+<p>반지름 R이 주어졌을 때, 유클리드 기하학에서 원의 넓이와, 택시 기하학에서 원의 넓이를 구하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 반지름 R이 주어진다. R은 10,000보다 작거나 같은 자연수이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에는 유클리드 기하학에서 반지름이 R인 원의 넓이를, 둘째 줄에는 택시 기하학에서 반지름이 R인 원의 넓이를 출력한다. 정답과의 오차는 0.0001까지 허용한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">3.141593
+2.000000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">21
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">1385.442360
+882.000000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">42
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">5541.769441
+3528.000000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>유클리드 기하학: <a href="http://ko.wikipedia.org/wiki/%EC%9C%A0%ED%81%B4%EB%A6%AC%EB%93%9C_%EA%B8%B0%ED%95%98%ED%95%99" target="_blank">한국어 위키</a> <a href="http://en.wikipedia.org/wiki/Euclidean_geometry" target="_blank">영문 위키</a> <a href="http://mathworld.wolfram.com/EuclideanGeometry.html" target="_blank">Wolfram Mathworld</a></p>
+<p>비유클리드 기하학: <a href="http://ko.wikipedia.org/wiki/%EB%B9%84%EC%9C%A0%ED%81%B4%EB%A6%AC%EB%93%9C_%EA%B8%B0%ED%95%98%ED%95%99" target="_blank">한국어 위키</a> <a href="http://en.wikipedia.org/wiki/Non-Euclidean_geometry" target="_blank">영문 위키</a> <a href="http://mathworld.wolfram.com/Non-EuclideanGeometry.html" target="_blank">Wolfram Mathworld</a></p>
+<p>택시 기하학: <a href="http://ko.wikipedia.org/wiki/%ED%83%9D%EC%8B%9C%EA%B8%B0%ED%95%98%ED%95%99" target="_blank">한국어 위키</a> <a href="http://en.wikipedia.org/wiki/Taxicab_geometry" target="_blank">영문 위키</a> <a href="http://mathworld.wolfram.com/TaxicabMetric.html" target="_blank">Wolfram Mathworld</a></p>
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjMwNTMiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWQwZGRcdWMyZGMgXHVhZTMwXHVkNTU4XHVkNTU5IiwiZGVzY3JpcHRpb24iOiI8cD4xOVx1YzEzOFx1YWUzMCBcdWIzYzVcdWM3N2MgXHVjMjE4XHVkNTU5XHVjNzkwIFx1ZDVlNFx1Yjk3NFx1YjljYyBcdWJiZmNcdWNmNTRcdWQ1MDRcdWMyYTRcdWQwYTRcdWIyOTQgXHViZTQ0XHVjNzIwXHVkMDc0XHViOWFjXHViNGRjIFx1YWUzMFx1ZDU1OFx1ZDU1OSBcdWM5MTEgXHVkMGRkXHVjMmRjIFx1YWUzMFx1ZDU1OFx1ZDU1OVx1Yzc0NCBcdWFjZTBcdWM1NDhcdWQ1ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1ZDBkZFx1YzJkYyBcdWFlMzBcdWQ1NThcdWQ1NTlcdWM1ZDBcdWMxMWMgXHViNDUwIFx1YzgxMCBUMSh4MSx5MSksIFQyKHgyLHkyKSBcdWMwYWNcdWM3NzRcdWM3NTggXHVhYzcwXHViOWFjXHViMjk0IFx1YjJlNFx1Yzc0Y1x1YWNmYyBcdWFjMTlcdWM3NzQgXHVhZDZjXHVkNTYwIFx1YzIxOCBcdWM3ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPkQoVDEsVDIpID0gfHgxLXgyfCArIHx5MS15Mnw8XC9wPlxyXG5cclxuPHA+XHViNDUwIFx1YzgxMCBcdWMwYWNcdWM3NzRcdWM3NTggXHVhYzcwXHViOWFjXHViOTdjIFx1YzgxY1x1YzY3OFx1ZDU1YyBcdWIwOThcdWJhMzhcdWM5YzAgXHVjODE1XHVjNzU4XHViMjk0IFx1YzcyMFx1ZDA3NFx1YjlhY1x1YjRkYyBcdWFlMzBcdWQ1NThcdWQ1NTlcdWM1ZDBcdWMxMWNcdWM3NTggXHVjODE1XHVjNzU4XHVjNjQwIFx1YWMxOVx1YjJlNC48XC9wPlxyXG5cclxuPHA+XHViNTMwXHViNzdjXHVjMTFjIFx1ZDBkZFx1YzJkYyBcdWFlMzBcdWQ1NThcdWQ1NTlcdWM1ZDBcdWMxMWMgXHVjNmQwXHVjNzU4IFx1YzgxNVx1Yzc1OFx1YjI5NCBcdWM3MjBcdWQwNzRcdWI5YWNcdWI0ZGMgXHVhZTMwXHVkNTU4XHVkNTU5XHVjNWQwXHVjMTFjIFx1YzZkMFx1Yzc1OCBcdWM4MTVcdWM3NThcdWM2NDAgXHVhYzE5XHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWM2ZDA6IFx1ZDNjOVx1YmE3NCBcdWMwYzFcdWM3NTggXHVjNWI0XHViNWE0IFx1YzgxMFx1YzVkMFx1YzExYyBcdWFjNzBcdWI5YWNcdWFjMDAgXHVjNzdjXHVjODE1XHVkNTVjIFx1YzgxMFx1YjRlNFx1Yzc1OCBcdWM5ZDFcdWQ1Njk8XC9wPlxyXG5cclxuPHA+XHViYzE4XHVjOWMwXHViOTg0IFJcdWM3NzQgXHVjOGZjXHVjNWI0XHVjODRjXHVjNzQ0IFx1YjU0YywgXHVjNzIwXHVkMDc0XHViOWFjXHViNGRjIFx1YWUzMFx1ZDU1OFx1ZDU1OVx1YzVkMFx1YzExYyBcdWM2ZDBcdWM3NTggXHViMTEzXHVjNzc0XHVjNjQwLCBcdWQwZGRcdWMyZGMgXHVhZTMwXHVkNTU4XHVkNTU5XHVjNWQwXHVjMTFjIFx1YzZkMFx1Yzc1OCBcdWIxMTNcdWM3NzRcdWI5N2MgXHVhZDZjXHVkNTU4XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWM3OTFcdWMxMzFcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWNjYWJcdWM5ZjggXHVjOTA0XHVjNWQwIFx1YmMxOFx1YzljMFx1Yjk4NCBSXHVjNzc0IFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gUlx1Yzc0MCAxMCwwMDBcdWJjZjRcdWIyZTQgXHVjNzkxXHVhYzcwXHViMDk4IFx1YWMxOVx1Yzc0MCBcdWM3OTBcdWM1ZjBcdWMyMThcdWM3NzRcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+XHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMFx1YjI5NCBcdWM3MjBcdWQwNzRcdWI5YWNcdWI0ZGMgXHVhZTMwXHVkNTU4XHVkNTU5XHVjNWQwXHVjMTFjIFx1YmMxOFx1YzljMFx1Yjk4NFx1Yzc3NCBSXHVjNzc4IFx1YzZkMFx1Yzc1OCBcdWIxMTNcdWM3NzRcdWI5N2MsIFx1YjQ1OFx1YzlmOCBcdWM5MDRcdWM1ZDBcdWIyOTQgXHVkMGRkXHVjMmRjIFx1YWUzMFx1ZDU1OFx1ZDU1OVx1YzVkMFx1YzExYyBcdWJjMThcdWM5YzBcdWI5ODRcdWM3NzQgUlx1Yzc3OCBcdWM2ZDBcdWM3NTggXHViMTEzXHVjNzc0XHViOTdjIFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC4gXHVjODE1XHViMmY1XHVhY2ZjXHVjNzU4IFx1YzYyNFx1Y2MyOFx1YjI5NCZuYnNwOzAuMDAwMVx1YWU0Y1x1YzljMCBcdWQ1YzhcdWM2YTlcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IjxwPlx1YzcyMFx1ZDA3NFx1YjlhY1x1YjRkYyBcdWFlMzBcdWQ1NThcdWQ1NTk6IDxhIGhyZWY9XCJodHRwOlwvXC9rby53aWtpcGVkaWEub3JnXC93aWtpXC8lRUMlOUMlQTAlRUQlODElQjQlRUIlQTYlQUMlRUIlOTMlOUNfJUVBJUI4JUIwJUVEJTk1JTk4JUVEJTk1JTk5XCIgdGFyZ2V0PVwiX2JsYW5rXCI+XHVkNTVjXHVhZDZkXHVjNWI0IFx1YzcwNFx1ZDBhNDxcL2E+Jm5ic3A7PGEgaHJlZj1cImh0dHA6XC9cL2VuLndpa2lwZWRpYS5vcmdcL3dpa2lcL0V1Y2xpZGVhbl9nZW9tZXRyeVwiIHRhcmdldD1cIl9ibGFua1wiPlx1YzYwMVx1YmIzOCBcdWM3MDRcdWQwYTQ8XC9hPiZuYnNwOzxhIGhyZWY9XCJodHRwOlwvXC9tYXRod29ybGQud29sZnJhbS5jb21cL0V1Y2xpZGVhbkdlb21ldHJ5Lmh0bWxcIiB0YXJnZXQ9XCJfYmxhbmtcIj5Xb2xmcmFtIE1hdGh3b3JsZDxcL2E+PFwvcD5cclxuXHJcbjxwPlx1YmU0NFx1YzcyMFx1ZDA3NFx1YjlhY1x1YjRkYyBcdWFlMzBcdWQ1NThcdWQ1NTk6IDxhIGhyZWY9XCJodHRwOlwvXC9rby53aWtpcGVkaWEub3JnXC93aWtpXC8lRUIlQjklODQlRUMlOUMlQTAlRUQlODElQjQlRUIlQTYlQUMlRUIlOTMlOUNfJUVBJUI4JUIwJUVEJTk1JTk4JUVEJTk1JTk5XCIgdGFyZ2V0PVwiX2JsYW5rXCI+XHVkNTVjXHVhZDZkXHVjNWI0IFx1YzcwNFx1ZDBhNDxcL2E+Jm5ic3A7PGEgaHJlZj1cImh0dHA6XC9cL2VuLndpa2lwZWRpYS5vcmdcL3dpa2lcL05vbi1FdWNsaWRlYW5fZ2VvbWV0cnlcIiB0YXJnZXQ9XCJfYmxhbmtcIj5cdWM2MDFcdWJiMzggXHVjNzA0XHVkMGE0PFwvYT4mbmJzcDs8YSBocmVmPVwiaHR0cDpcL1wvbWF0aHdvcmxkLndvbGZyYW0uY29tXC9Ob24tRXVjbGlkZWFuR2VvbWV0cnkuaHRtbFwiIHRhcmdldD1cIl9ibGFua1wiPldvbGZyYW0gTWF0aHdvcmxkPFwvYT48XC9wPlxyXG5cclxuPHA+XHVkMGRkXHVjMmRjIFx1YWUzMFx1ZDU1OFx1ZDU1OTogPGEgaHJlZj1cImh0dHA6XC9cL2tvLndpa2lwZWRpYS5vcmdcL3dpa2lcLyVFRCU4MyU5RCVFQyU4QiU5QyVFQSVCOCVCMCVFRCU5NSU5OCVFRCU5NSU5OVwiIHRhcmdldD1cIl9ibGFua1wiPlx1ZDU1Y1x1YWQ2ZFx1YzViNCBcdWM3MDRcdWQwYTQ8XC9hPiZuYnNwOzxhIGhyZWY9XCJodHRwOlwvXC9lbi53aWtpcGVkaWEub3JnXC93aWtpXC9UYXhpY2FiX2dlb21ldHJ5XCIgdGFyZ2V0PVwiX2JsYW5rXCI+XHVjNjAxXHViYjM4IFx1YzcwNFx1ZDBhNDxcL2E+Jm5ic3A7PGEgaHJlZj1cImh0dHA6XC9cL21hdGh3b3JsZC53b2xmcmFtLmNvbVwvVGF4aWNhYk1ldHJpYy5odG1sXCIgdGFyZ2V0PVwiX2JsYW5rXCI+V29sZnJhbSBNYXRod29ybGQ8XC9hPjxcL3A+XHJcbiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMzA1MyIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6IkhFUk1BTiIsImRlc2NyaXB0aW9uIjoiPHA+VGhlIDE5dGggY2VudHVyeSBHZXJtYW4gbWF0aGVtYXRpY2lhbiBIZXJtYW5uIE1pbmtvd3NraSBpbnZlc3RpZ2F0ZWQgYSBub24tRXVjbGlkaWFuIGdlb21ldHJ5LCBjYWxsZWQgdGhlIHRheGljYWIgZ2VvbWV0cnkuIEluIHRheGljYWIgZ2VvbWV0cnkgdGhlIGRpc3RhbmNlIGJldHdlZW4gdHdvIHBvaW50cyBUMSh4MSwgeTEpIGFuZCBUMih4MiwgeTIpIGlzIGRlZmluZWQgYXM6Jm5ic3A7PFwvcD5cclxuXHJcbjxwPkQoVDEsVDIpID0gfHgxIC0geDJ8ICsgfHkxIC0geTJ8Jm5ic3A7PFwvcD5cclxuXHJcbjxwPkFsbCBvdGhlciBkZWZpbml0aW9ucyBhcmUgdGhlIHNhbWUgYXMgaW4gRXVjbGlkaWFuIGdlb21ldHJ5LCBpbmNsdWRpbmcgdGhhdCBvZiBhIGNpcmNsZTombmJzcDs8XC9wPlxyXG5cclxuPHA+QSBjaXJjbGUgaXMgdGhlIHNldCBvZiBhbGwgcG9pbnRzIGluIGEgcGxhbmUgYXQgYSBmaXhlZCBkaXN0YW5jZSAodGhlIHJhZGl1cykgZnJvbSBhIGZpeGVkIHBvaW50ICh0aGUgY2VudHJlIG9mIHRoZSBjaXJjbGUpLiZuYnNwOzxcL3A+XHJcblxyXG48cD5XZSBhcmUgaW50ZXJlc3RlZCBpbiB0aGUgZGlmZmVyZW5jZSBvZiB0aGUgYXJlYXMgb2YgdHdvIGNpcmNsZXMgd2l0aCByYWRpdXMgUiwgb25lIG9mIHdoaWNoIGlzIGluIG5vcm1hbCAoRXVjbGlkaWFuKSBnZW9tZXRyeSwgYW5kIHRoZSBvdGhlciBpbiB0YXhpY2FiIGdlb21ldHJ5LiBUaGUgYnVyZGVuIG9mIHNvbHZpbmcgdGhpcyBkaWZmaWN1bHQgcHJvYmxlbSBoYXMgZmFsbGVuIG9udG8geW91LiZuYnNwOzxcL3A+XHJcbiIsImlucHV0IjoiPHA+VGhlIGZpcnN0IGFuZCBvbmx5IGxpbmUgb2YgaW5wdXQgd2lsbCBjb250YWluIHRoZSByYWRpdXMgUiwgYW4gaW50ZWdlciBzbWFsbGVyIHRoYW4gb3IgZXF1YWwgdG8gMTAwMDAuJm5ic3A7PFwvcD5cclxuIiwib3V0cHV0IjoiPHA+T24gdGhlIGZpcnN0IGxpbmUgeW91IHNob3VsZCBvdXRwdXQgdGhlIGFyZWEgb2YgYSBjaXJjbGUgd2l0aCByYWRpdXMgUiBpbiBub3JtYWwgKEV1Y2xpZGlhbikgZ2VvbWV0cnkuIE9uIHRoZSBzZWNvbmQgbGluZSB5b3Ugc2hvdWxkIG91dHB1dCB0aGUgYXJlYSBvZiBhIGNpcmNsZSB3aXRoIHJhZGl1cyBSIGluIHRheGljYWIgZ2VvbWV0cnkuJm5ic3A7PFwvcD5cclxuXHJcbjxwPk5vdGU6IE91dHB1dHMgd2l0aGluICZwbHVzbW47MC4wMDAxIG9mIHRoZSBvZmZpY2lhbCBzb2x1dGlvbiB3aWxsIGJlIGFjY2VwdGVkLjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

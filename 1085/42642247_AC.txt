@@ -1,0 +1,12 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+const arr = lines[0].split(' ').map(x => parseInt(x));
+
+let ans = arr[0];
+ans = Math.min(ans, arr[2] - arr[0]);
+ans = Math.min(ans, arr[1]);
+ans = Math.min(ans, arr[3] - arr[1]);
+
+console.log(ans);

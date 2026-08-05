@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 3117</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 3117</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Sogang ACM-ICPC Team은 전통적으로 1학기에 신입생들에게 C언어를 가르쳐준다. 올해는 상근이가 C언어를 가르쳐 주기로 했다.</p>
+<p>어느 날, 링크드 리스트를 설명하는 날이었다. 상근이는 앞에서, 구조체와 malloc을 이용해 링크드 리스트를 구현하는 방법을 설명하고 있었다.</p>
+<p>2시간에 걸친 설명을 듣던 중, 지루해진 N명의 학생들은 남은 M분 동안 상근이 몰래 <a href="https://www.youtube.com/">YouTube</a>를 보기로 했다.</p>
+<p>YouTube에는 K개의 동영상이 있고, 1번부터 K번까지 번호가 매겨져 있다. 동영상을 볼 때, 우측에는 추천 동영상이 떠있다.</p>
+<p>모든 학생은 메인 페이지에서 동영상 하나를 시청한다. 동영상을 시청하고 1분이 지나면, 추천 동영상 중 가장 위에 있는 동영상을 시청한다. (모든 동영상은 정확히 1분만 시청한다)</p>
+<p>각 학생이 처음에 시청한 동영상 번호와, 각 동영상의 추천 동영상 중 가장 위에 있는 동영상의 번호가 주어졌을 때, M분에 각 학생이 시청한 동영상 번호를 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 N, K, M이 주어진다. (1 ≤ N,K ≤ 100,000) (1 ≤  M ≤  1,000,000,000) N은 학생의 수, K는 동영상의 개수, M은 남은 수업 시간이다.</p>
+<p>둘째 줄에는 1보다 크거나 같고, K보다 작거나 같은 수가 N개 주어진다. 이 수는 각 학생이 제일 처음 시청하는 동영상 번호이다.</p>
+<p>셋째 줄에는 1보다 크거나 같고, K보다 작거나 같은 수 K개가 주어진다. 이 숫자는 각 동영상의 추천 동영상 중, 가장 위에 있는 동영상의 번호이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 각 학생이 M분에 시청하는 동영상 번호를 공백으로 구분해서 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4 5 2
+1 2 4 3
+5 5 1 2 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">5 5 2 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2 6 5
+1 6
+2 3 4 1 4 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">1 2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjMxMTciLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJZb3VUdWJlIiwiZGVzY3JpcHRpb24iOiI8cD5Tb2dhbmcgQUNNLUlDUEMgVGVhbVx1Yzc0MCBcdWM4MDRcdWQxYjVcdWM4MDFcdWM3M2NcdWI4NWMgMVx1ZDU1OVx1YWUzMFx1YzVkMCBcdWMyZTBcdWM3ODVcdWMwZGRcdWI0ZTRcdWM1ZDBcdWFjOGMgQ1x1YzViOFx1YzViNFx1Yjk3YyBcdWFjMDBcdWI5NzRcdWNjZDBcdWM5MDBcdWIyZTQuIFx1YzYyY1x1ZDU3NFx1YjI5NCBcdWMwYzFcdWFkZmNcdWM3NzRcdWFjMDAgQ1x1YzViOFx1YzViNFx1Yjk3YyBcdWFjMDBcdWI5NzRcdWNjZDAgXHVjOGZjXHVhZTMwXHViODVjIFx1ZDU4OFx1YjJlNC48XC9wPlxyXG5cclxuPHA+XHVjNWI0XHViMjkwIFx1YjBhMCwgXHViOWMxXHVkMDZjXHViNGRjIFx1YjlhY1x1YzJhNFx1ZDJiOFx1Yjk3YyBcdWMxMjRcdWJhODVcdWQ1NThcdWIyOTQgXHViMGEwXHVjNzc0XHVjNWM4XHViMmU0LiBcdWMwYzFcdWFkZmNcdWM3NzRcdWIyOTQgXHVjNTVlXHVjNWQwXHVjMTFjLCBcdWFkNmNcdWM4NzBcdWNjYjRcdWM2NDAgbWFsbG9jXHVjNzQ0IFx1Yzc3NFx1YzZhOVx1ZDU3NCBcdWI5YzFcdWQwNmNcdWI0ZGMgXHViOWFjXHVjMmE0XHVkMmI4XHViOTdjIFx1YWQ2Y1x1ZDYwNFx1ZDU1OFx1YjI5NCBcdWJjMjlcdWJjOTVcdWM3NDQgXHVjMTI0XHViYTg1XHVkNTU4XHVhY2UwIFx1Yzc4OFx1YzVjOFx1YjJlNC48XC9wPlxyXG5cclxuPHA+Mlx1YzJkY1x1YWMwNFx1YzVkMCBcdWFjNzhcdWNlNWMgXHVjMTI0XHViYTg1XHVjNzQ0IFx1YjRlM1x1YjM1OCBcdWM5MTEsIFx1YzljMFx1YjhlOFx1ZDU3NFx1YzljNCBOXHViYTg1XHVjNzU4IFx1ZDU1OVx1YzBkZFx1YjRlNFx1Yzc0MCBcdWIwYThcdWM3NDAgTVx1YmQ4NCBcdWIzZDlcdWM1NDggXHVjMGMxXHVhZGZjXHVjNzc0IFx1YmFiMFx1Yjc5OCA8YSBocmVmPVwiaHR0cHM6XC9cL3d3dy55b3V0dWJlLmNvbVwvXCI+WW91VHViZTxcL2E+XHViOTdjIFx1YmNmNFx1YWUzMFx1Yjg1YyBcdWQ1ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPllvdVR1YmVcdWM1ZDBcdWIyOTQgS1x1YWMxY1x1Yzc1OCBcdWIzZDlcdWM2MDFcdWMwYzFcdWM3NzQgXHVjNzg4XHVhY2UwLCAxXHViYzg4XHViZDgwXHVkMTMwIEtcdWJjODhcdWFlNGNcdWM5YzAgXHViYzg4XHVkNjM4XHVhYzAwIFx1YjllNFx1YWNhOFx1YzgzOCBcdWM3ODhcdWIyZTQuIFx1YjNkOVx1YzYwMVx1YzBjMVx1Yzc0NCBcdWJjZmMgXHViNTRjLCBcdWM2YjBcdWNlMjFcdWM1ZDBcdWIyOTQgXHVjZDk0XHVjYzljIFx1YjNkOVx1YzYwMVx1YzBjMVx1Yzc3NCBcdWI1YTBcdWM3ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1YmFhOFx1YjRlMCBcdWQ1NTlcdWMwZGRcdWM3NDAgXHViYTU0XHVjNzc4IFx1ZDM5OFx1Yzc3NFx1YzljMFx1YzVkMFx1YzExYyBcdWIzZDlcdWM2MDFcdWMwYzEgXHVkNTU4XHViMDk4XHViOTdjIFx1YzJkY1x1Y2NhZFx1ZDU1Y1x1YjJlNC4gXHViM2Q5XHVjNjAxXHVjMGMxXHVjNzQ0IFx1YzJkY1x1Y2NhZFx1ZDU1OFx1YWNlMCAxXHViZDg0XHVjNzc0IFx1YzljMFx1YjA5OFx1YmE3NCwgXHVjZDk0XHVjYzljIFx1YjNkOVx1YzYwMVx1YzBjMSBcdWM5MTEgXHVhYzAwXHVjN2E1IFx1YzcwNFx1YzVkMCBcdWM3ODhcdWIyOTQgXHViM2Q5XHVjNjAxXHVjMGMxXHVjNzQ0IFx1YzJkY1x1Y2NhZFx1ZDU1Y1x1YjJlNC4gKFx1YmFhOFx1YjRlMCBcdWIzZDlcdWM2MDFcdWMwYzFcdWM3NDAgXHVjODE1XHVkNjU1XHVkNzg4IDFcdWJkODRcdWI5Y2MgXHVjMmRjXHVjY2FkXHVkNTVjXHViMmU0KTxcL3A+XHJcblxyXG48cD5cdWFjMDEgXHVkNTU5XHVjMGRkXHVjNzc0IFx1Y2M5OFx1Yzc0Y1x1YzVkMCBcdWMyZGNcdWNjYWRcdWQ1NWMgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YmM4OFx1ZDYzOFx1YzY0MCwgXHVhYzAxIFx1YjNkOVx1YzYwMVx1YzBjMVx1Yzc1OCBcdWNkOTRcdWNjOWMgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YzkxMSBcdWFjMDBcdWM3YTUgXHVjNzA0XHVjNWQwIFx1Yzc4OFx1YjI5NCBcdWIzZDlcdWM2MDFcdWMwYzFcdWM3NTggXHViYzg4XHVkNjM4XHVhYzAwIFx1YzhmY1x1YzViNFx1Yzg0Y1x1Yzc0NCBcdWI1NGMsIE1cdWJkODRcdWM1ZDAgXHVhYzAxIFx1ZDU1OVx1YzBkZFx1Yzc3NCBcdWMyZGNcdWNjYWRcdWQ1NWMgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YmM4OFx1ZDYzOFx1Yjk3YyBcdWNkOWNcdWI4MjVcdWQ1NThcdWIyOTQgXHVkNTA0XHViODVjXHVhZGY4XHViN2E4XHVjNzQ0IFx1Yzc5MVx1YzEzMVx1ZDU1OFx1YzJkY1x1YzYyNC48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1Y2NhYlx1YzlmOCBcdWM5MDRcdWM1ZDAgTiwgSywgTVx1Yzc3NCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuICgxICZsZTsgTixLICZsZTsgMTAwLDAwMCkgKDEgJmxlOyAmbmJzcDtNICZsZTsgJm5ic3A7MSwwMDAsMDAwLDAwMCkgTlx1Yzc0MCBcdWQ1NTlcdWMwZGRcdWM3NTggXHVjMjE4LCBLXHViMjk0IFx1YjNkOVx1YzYwMVx1YzBjMVx1Yzc1OCBcdWFjMWNcdWMyMTgsIE1cdWM3NDAgXHViMGE4XHVjNzQwIFx1YzIxOFx1YzVjNSBcdWMyZGNcdWFjMDRcdWM3NzRcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1YjQ1OFx1YzlmOCBcdWM5MDRcdWM1ZDBcdWIyOTQgMVx1YmNmNFx1YjJlNCBcdWQwNmNcdWFjNzBcdWIwOTggXHVhYzE5XHVhY2UwLCBLXHViY2Y0XHViMmU0IFx1Yzc5MVx1YWM3MFx1YjA5OCBcdWFjMTlcdWM3NDAgXHVjMjE4XHVhYzAwIE5cdWFjMWMgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiBcdWM3NzQgXHVjMjE4XHViMjk0IFx1YWMwMSBcdWQ1NTlcdWMwZGRcdWM3NzQgXHVjODFjXHVjNzdjIFx1Y2M5OFx1Yzc0YyBcdWMyZGNcdWNjYWRcdWQ1NThcdWIyOTQgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YmM4OFx1ZDYzOFx1Yzc3NFx1YjJlNC48XC9wPlxyXG5cclxuPHA+XHVjMTRiXHVjOWY4IFx1YzkwNFx1YzVkMFx1YjI5NCAxXHViY2Y0XHViMmU0IFx1ZDA2Y1x1YWM3MFx1YjA5OCBcdWFjMTlcdWFjZTAsIEtcdWJjZjRcdWIyZTQgXHVjNzkxXHVhYzcwXHViMDk4IFx1YWMxOVx1Yzc0MCBcdWMyMTggS1x1YWMxY1x1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuIFx1Yzc3NCBcdWMyMmJcdWM3OTBcdWIyOTQgXHVhYzAxIFx1YjNkOVx1YzYwMVx1YzBjMVx1Yzc1OCBcdWNkOTRcdWNjOWMgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YzkxMSwgXHVhYzAwXHVjN2E1IFx1YzcwNFx1YzVkMCBcdWM3ODhcdWIyOTQgXHViM2Q5XHVjNjAxXHVjMGMxXHVjNzU4IFx1YmM4OFx1ZDYzOFx1Yzc3NFx1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWNjYWJcdWM5ZjggXHVjOTA0XHVjNWQwIFx1YWMwMSBcdWQ1NTlcdWMwZGRcdWM3NzQgTVx1YmQ4NFx1YzVkMCBcdWMyZGNcdWNjYWRcdWQ1NThcdWIyOTQgXHViM2Q5XHVjNjAxXHVjMGMxIFx1YmM4OFx1ZDYzOFx1Yjk3YyBcdWFjZjVcdWJjMzFcdWM3M2NcdWI4NWMgXHVhZDZjXHViZDg0XHVkNTc0XHVjMTFjIFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiIzMTE3IiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiWU9VVFVCRSIsImRlc2NyaXB0aW9uIjoiPHA+TiBzdHVkZW50cyBhcmUgYm9yZWQgaW4gY29tcHV0ZXIgY2xhc3Mgc28gdGhleSB3YXRjaCBmdW5ueSB2aWRlbyBjbGlwcyBvbiBZb3VUdWJlLiZuYnNwOzxcL3A+XHJcblxyXG48cD5UaGUgc2l0ZSBjb250YWlucyBLIHBvcHVsYXIgY2xpcHMsIG51bWJlcmVkIDEgdGhyb3VnaCBOLiBXaGVuIGEgdmlkZW8gY2xpcCBpcyB3YXRjaGVkLCBhIGxpc3Qgb2Ygc2ltaWxhciB2aWRlbyBjbGlwcyBpcyBkaXNwbGF5ZWQgb24gdGhlIHNpZGUuJm5ic3A7PFwvcD5cclxuXHJcbjxwPkV2ZXJ5IHN0dWRlbnQgcGlja3MgYSB2aWRlbyBjbGlwIGZyb20gdGhlIG1haW4gcGFnZSBhbmQgc3RhcnRzIHdhdGNoaW5nIGl0LiBBZnRlciBleGFjdGx5IG9uZSBtaW51dGUgZXZlcnkgc3R1ZGVudCBnZXRzIGJvcmVkIG9mIGhpcyBvciBoZXIgdmlkZW8gY2xpcCwgc28gaGUgb3BlbnMgdGhlIGZpcnN0IHZpZGVvIGNsaXAgZnJvbSB0aGUgbGlzdCBvZiBzaW1pbGFyIGNsaXBzIG9uIHRoZSBzaWRlIChldmVuIGlmIGhlIGFscmVhZHkgd2F0Y2hlZCB0aGF0IGNsaXApLiZuYnNwOzxcL3A+XHJcblxyXG48cD5Xcml0ZSBhIHByb2dyYW0gdGhhdCBkZXRlcm1pbmVzIGZvciBlYWNoIHN0dWRlbnQgd2hpY2ggdmlkZW8gY2xpcCBoZSB3aWxsIGJlIHdhdGNoaW5nIGR1cmluZyB0aGUgTS10aCBtaW51dGUgb2YgdGhlIGNsYXNzLiZuYnNwOzxcL3A+XHJcbiIsImlucHV0IjoiPHA+VGhlIGZpcnN0IGxpbmUgY29udGFpbnMgdGhyZWUgaW50ZWdlcnMgTiwgSyBhbmQgTSAoMSAmbGU7IE4sIEsgJmxlOyAxMDAgMDAwKSAoMSAmbHQ7IE0gJmxlOyAxIDAwMCAwMDAgMDAwKSwgdGhlIG51bWJlcnMgb2Ygc3R1ZGVudHMsIHZpZGVvIGNsaXBzIGFuZCBtaW51dGVzLiZuYnNwOzxcL3A+XHJcblxyXG48cD5UaGUgc2Vjb25kIGxpbmUgY29udGFpbnMgTiBpbnRlZ2VycywgZWFjaCBiZXR3ZWVuIDEgYW5kIEssIHRoZSBpbmRpY2VzIG9mIHZpZGVvIGNsaXBzIHRoZSBzdHVkZW50cyBzdGFydCB3YXRjaGluZy4mbmJzcDs8XC9wPlxyXG5cclxuPHA+VGhlIHRoaXJkIGxpbmUgY29udGFpbnMgSyBpbnRlZ2VycywgZWFjaCBiZXR3ZWVuIDEgYW5kIEssIHRoZSBpbmRleCBvZiB0aGUgZmlyc3Qgc2ltaWxhciBjbGlwIGZvciBlYWNoIHZpZGVvIGNsaXAuJm5ic3A7PFwvcD5cclxuIiwib3V0cHV0IjoiPHA+T3V0cHV0IE4gaW50ZWdlcnMsIHRoZSBpbmRpY2VzIG9mIHZpZGVvIGNsaXBzIHRoYXQgc3R1ZGVudHMgd2lsbCBiZSB3YXRjaGluZyBkdXJpbmcgdGhlIE0tdGggbWludXRlLjxcL3A+XHJcblxyXG48cD4mbmJzcDs8XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

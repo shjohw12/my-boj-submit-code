@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 27396</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 27396</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>알파벳 대소문자로 구성된 문자열 \(S\)가 주어진다. 문자열 \(S\)에 대한 \(n\)개의 질의가 저장된 질의 목록 \(A\)가 주어진다. 질의 목록 \(A\)에 저장된 \(n\)개의 질의는 아래 두 가지 유형으로 구분된다. 첫 번째가 유형 \(1\)을 나타내고 두 번째가 유형 \(2\)를 나타낸다.</p>
+<ul>
+<li>\(1\ i_1\ i_2\) : 문자열 \(S\)에 존재하는 모든 문자 \(i_1\)을 문자 \(i_2\)로 변경한다. 문자열 \(S\)에 문자 \(i_1\)이 없으면 문자열 \(S\)는 변경되지 않는다.</li>
+<li>\(2\) : 현재까지 주어진 유형 \(1\)을 순서대로 문자열 \(S\)에 적용한 경우 변경된 문자열 \(S\)를 출력한다.</li>
+</ul>
+<p>질의 목록 \(A\)에 저장된 첫 번째 질의부터 \(n\)번째 질의까지 순서대로 처리하면서 유형 \(2\)에 대한 결과를 출력하자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 문자열 \(S\)와 정수 \(n\)이 순서대로 주어진다.</p>
+<p>다음 줄부터 \(n\)개의 줄에 걸쳐서 질의 목록 \(A\)에 저장된 \(n\)개의 질의가 첫 번째 질의부터 마지막 질의까지 순서대로 주어진다. 한 줄에 하나의 질의가 주어진다. 유형 \(1\)은 정수 \(1\), 문자 \(i_1,\ i_2\)가 공백을 사이에 두고 순서대로 주어진다. 유형 \(2\)는 정수 \(2\)가 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄부터 유형 \(2\)의 질의 결과를 순서대로 출력한다. 한 줄에 하나의 질의 결과를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>\(1\ \le\ \)문자열 \(S\) 길이\(\ \le\ 100,000\)</li>
+<li>문자열 \(S\)는 알파벳 대소문자로 구성되어 있다.</li>
+<li>\(1\ \le\ n\ \le\ 300,000\)</li>
+<li>질의 목록 \(A\)에 저장된 질의는 유형 \(1\)과 유형 \(2\)만 존재한다.</li>
+<li>질의 목록 \(A\)에는 유형 \(2\)의 질의가 \(1\)개 이상 저장되어 있다.</li>
+<li>\(1\ \le\ \)유형 \(2\)로 출력되는 문자의 총수\(\ \le\ 10^7\)</li>
+<li>유형 \(2\)로 출력되는 문자의 총수에서 줄바꿈 문자는 문자로 세지 않는다.</li>
+<li>\(i_1,\ i_2\)는 알파벳 대소문자이다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>10</td><td class="subtask-body"><p>\(1\ \le\ \)문자열 \(S\) 길이\(\ \le\ 100\)</p>
+<p>\(1\ \le\ n\ \le\ 1,000\)</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>20</td><td class="subtask-body"><p>\(1\ \le\ \)문자열 \(S\) 길이\(\ \le\ 1,000\)</p>
+<p>\(1\ \le\ n\ \le\ 300,000\)</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>70</td><td class="subtask-body"><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">abac 8
+2
+1 a d
+1 d c
+2
+1 A b
+1 c c
+2
+1 c Z
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">abac
+cbcc
+cbcc
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>첫 번째 질의는 유형 \(2\)다. 아직 주어진 유형 \(1\)이 없으므로 입력으로 주어진 \(S\ =\) <code>"abac"</code>를 그대로 출력한다.</p>
+<p>두 번째 질의는 유형 \(1\)이다. \(S\ =\) <code>"abac"</code>에 존재하는 모든 문자 <code>'a'</code>를 <code>'d'</code>로 변경한다. \(S\ =\) <code>"dbdc"</code>가 된다.</p>
+<p>세 번째 질의는 유형 \(1\)이다. \(S\ =\) <code>"dbdc"</code>에 존재하는 모든 문자 <code>'d'</code>를 <code>'c'</code>로 변경한다. \(S\ =\) <code>"cbcc"</code>가 된다.</p>
+<p>네 번째 질의는 유형 \(2\)다. 현재까지 주어진 유형 \(1\)을 입력 문자열 \(S\)에 순서대로 적용하면 문자열 \(S\ =\) <code>"cbcc"</code>가 된다.</p>
+<p>다섯 번째 질의는 유형 \(1\)이다. 문자열 \(S\ =\) <code>"cbcc"</code>에 존재하는 모든 문자 <code>'A'</code>를 <code>'b'</code>로 변경한다. 문자열 \(S\)에 문자 <code>'A'</code>가 없으므로 문자열 \(S\)는 변경되지 않는다.</p>
+<p>여섯 번째 질의는 유형 \(1\)이다. 문자열 \(S\ =\) <code>"cbcc"</code>)에 존재하는 모든 문자 <code>'c'</code>를 <code>'c'</code>로 변경한다. 동일한 문자로 변경하므로 문자열 \(S\)는 변경되지 않는다.</p>
+<p>일곱 번째 질의는 유형 \(2\)다. 현재까지 주어진 유형 \(1\)을 입력 문자열 \(S\)에 순서대로 적용하면 문자열 \(S\ =\) <code>"cbcc"</code>가 된다.</p>
+<p>여덟 번째 질의는 유형 \(1\)이다. 문자열 \(S\ =\) <code>"cbcc"</code>에 존재하는 모든 문자 <code>'c'</code>를 <code>'Z'</code>로 변경한다. 문자열 \(S\ =\) <code>"ZbZZ"</code>가 된다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+#include <stdio.h>
+using namespace std;
+#define SIZE 10001
+
+int A[SIZE];
+int n, m;
+int main()
+{
+    scanf("%d %d", &n, &m);
+    for (int i = 1; i <= m; i++) scanf(" %d", A+i);
+    int left = 0, right = n;
+    long long half, cnt;
+    while (1) {
+        half = (left + right) / 2;
+        cnt = m;
+        for (int i = 1; i <= m; i++) {
+            cnt += (half / A[i]);
+        }
+        if (left == half) break;
+        if (cnt < n) left = half;
+        else if (cnt > n) right = half;
+        else {
+            for (int i = m; i >= 1; i--) {
+                if (half % A[i] == 0) {
+                    printf("%d", i);
+                    return 0;
+                }
+            }
+        }
+    }
+    half++;
+    for (int i = 1; i <= m; i++) {
+        if (half % A[i] == 0) {
+            if ((++cnt) == n) {
+                printf("%d", i);
+                return 0;
+            }
+        }
+    }
+    return 0;
+}

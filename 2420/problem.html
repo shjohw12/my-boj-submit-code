@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 2420</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 2420</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>사파리월드는 인터넷으로만 존재하는 미스테리한 나라이다. 사파리월드에는 2개의 서브도메인이 seunghwan.royal.gov.sw와 kyuhyun.royal.gov.sw 이 있는데, 이것이 couple.royal.gov.sw으로 합쳐질 것이다. 그러나 도메인 관리 센터 SWNIC(센터장: 김동규)에는 엄격한 룰이 있다. 두 서브도메인을 합칠 때, 유명도의 차이가 너무 차이나지 않을 경우에만 두 서브도메인을 결혼시키는 것이다. 서브도메인의 유명도는 정수이다. 두 서브도메인의 유명도가 주어졌을 때, 그 차이를 구하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 두 도메인의 유명도 N과 M이 주어진다. (-2,000,000,000 ≤ N, M ≤ 2,000,000,000)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 두 유명도의 차이 (|N-M|)을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">-2 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">7
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjI0MjAiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWMwYWNcdWQzMGNcdWI5YWNcdWM2ZDRcdWI0ZGMiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YzBhY1x1ZDMwY1x1YjlhY1x1YzZkNFx1YjRkY1x1YjI5NCBcdWM3NzhcdWQxMzBcdWIxMzdcdWM3M2NcdWI4NWNcdWI5Y2MgXHVjODc0XHVjN2FjXHVkNTU4XHViMjk0IFx1YmJmOFx1YzJhNFx1ZDE0Y1x1YjlhY1x1ZDU1YyBcdWIwOThcdWI3N2NcdWM3NzRcdWIyZTQuIFx1YzBhY1x1ZDMwY1x1YjlhY1x1YzZkNFx1YjRkY1x1YzVkMFx1YjI5NCAyXHVhYzFjXHVjNzU4IFx1YzExY1x1YmUwY1x1YjNjNFx1YmE1NFx1Yzc3OFx1Yzc3NCBzZXVuZ2h3YW4ucm95YWwuZ292LnN3XHVjNjQwIGt5dWh5dW4ucm95YWwuZ292LnN3IFx1Yzc3NCBcdWM3ODhcdWIyOTRcdWIzNzAsIFx1Yzc3NFx1YWM4M1x1Yzc3NCBjb3VwbGUucm95YWwuZ292LnN3XHVjNzNjXHViODVjIFx1ZDU2OVx1Y2NkMFx1YzljOCBcdWFjODNcdWM3NzRcdWIyZTQuIFx1YWRmOFx1YjdlY1x1YjA5OCBcdWIzYzRcdWJhNTRcdWM3NzggXHVhZDAwXHViOWFjIFx1YzEzY1x1ZDEzMCBTV05JQyhcdWMxM2NcdWQxMzBcdWM3YTU6IFx1YWU0MFx1YjNkOVx1YWRkYylcdWM1ZDBcdWIyOTQgXHVjNWM0XHVhY2E5XHVkNTVjIFx1YjhmMFx1Yzc3NCBcdWM3ODhcdWIyZTQuIFx1YjQ1MCBcdWMxMWNcdWJlMGNcdWIzYzRcdWJhNTRcdWM3NzhcdWM3NDQgXHVkNTY5XHVjZTYwIFx1YjU0YywgXHVjNzIwXHViYTg1XHViM2M0XHVjNzU4IFx1Y2MyOFx1Yzc3NFx1YWMwMCBcdWIxMDhcdWJiMzQgXHVjYzI4XHVjNzc0XHViMDk4XHVjOWMwIFx1YzU0YVx1Yzc0NCBcdWFjYmRcdWM2YjBcdWM1ZDBcdWI5Y2MgXHViNDUwIFx1YzExY1x1YmUwY1x1YjNjNFx1YmE1NFx1Yzc3OFx1Yzc0NCBcdWFjYjBcdWQ2M2NcdWMyZGNcdWQwYTRcdWIyOTQgXHVhYzgzXHVjNzc0XHViMmU0LiBcdWMxMWNcdWJlMGNcdWIzYzRcdWJhNTRcdWM3NzhcdWM3NTggXHVjNzIwXHViYTg1XHViM2M0XHViMjk0IFx1YzgxNVx1YzIxOFx1Yzc3NFx1YjJlNC4gXHViNDUwIFx1YzExY1x1YmUwY1x1YjNjNFx1YmE1NFx1Yzc3OFx1Yzc1OCBcdWM3MjBcdWJhODVcdWIzYzRcdWFjMDAgXHVjOGZjXHVjNWI0XHVjODRjXHVjNzQ0IFx1YjU0YywgXHVhZGY4IFx1Y2MyOFx1Yzc3NFx1Yjk3YyBcdWFkNmNcdWQ1NThcdWIyOTQgXHVkNTA0XHViODVjXHVhZGY4XHViN2E4XHVjNzQ0IFx1Yzc5MVx1YzEzMVx1ZDU1OFx1YzJkY1x1YzYyNC48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1Y2NhYlx1YzlmOCBcdWM5MDRcdWM1ZDAgXHViNDUwIFx1YjNjNFx1YmE1NFx1Yzc3OFx1Yzc1OCBcdWM3MjBcdWJhODVcdWIzYzQgTlx1YWNmYyBNXHVjNzc0IFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gKC0yLDAwMCwwMDAsMDAwICZsZTsmbmJzcDtOLCBNICZsZTsmbmJzcDsyLDAwMCwwMDAsMDAwKTxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlx1Y2NhYlx1YzlmOCBcdWM5MDRcdWM1ZDAgXHViNDUwIFx1YzcyMFx1YmE4NVx1YjNjNFx1Yzc1OCBcdWNjMjhcdWM3NzQgKHxOLU18KVx1Yzc0NCBcdWNkOWNcdWI4MjVcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMjQyMCIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6Ik1ha2UgYSBEaWZmZXJlbmNlIiwiZGVzY3JpcHRpb24iOiI8cD5UaGUgVW5pdGVkIFBpbmdkb20gKFVQKSBpcyBhIG15c3RlcmlvdXMgY291bnRyeSB0aGF0IGV4aXN0cyBvbiB0aGUgSW50ZXJuZXQgb25seS4gSW4gdGhlIFVQLCB0aGUgdHdvIHN1YmRvbWFpbnMga2F0ZS5yb3lhbC5nb3YudXAgYW5kIHdpbGxpYW0ucm95YWwuZ292LnVwIHNoYWxsIGJlIHVuaXRlZCB0byBjb3VwbGUucm95YWwuZ292LnVwLiBIb3dldmVyLCBhY2NvcmRpbmcgdG8gdGhlIHN0cmljdCBydWxlcyBvZiB0aGUgZG9tYWluIGFkbWluaXN0cmF0aW9uIGNlbnRlciBVUE5JQywgdHdvIHN1YmRvbWFpbnMgbWF5IGdldCAmbGRxdW87bWFycmllZCZyZHF1bzsgb25seSBpZiB0aGVpciBwb3B1bGFyaXR5IHZhbHVlcyBhcmUgbm90IHRvbyBkaWZmZXJlbnQuIFRoZSBwb3B1bGFyaXR5IHZhbHVlIG9mIGEgc3ViZG9tYWluIGlzIGFuIGludGVnZXIgbnVtYmVyLjxcL3A+XHJcblxyXG48cD5HaXZlbiB0aGUgcG9wdWxhcml0eSB2YWx1ZXMgb2YgdHdvIHN1YmRvbWFpbnMsIGNvbXB1dGUgdGhlaXIgcG9wdWxhcml0eSBkaWZmZXJlbmNlLCB3aGljaCBpcyB0aGUgYWJzb2x1dGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBwb3B1bGFyaXR5IHZhbHVlcy48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlRoZSBcdWZiMDFyc3QgYW5kIG9ubHkgaW5wdXQgbGluZSBjb250YWlucyB0aGUgdHdvIHBvcHVsYXJpdHkgdmFsdWVzIE4gYW5kIE0uPFwvcD5cclxuXHJcbjxwPi0yJm1pZGRvdDsxLDAwMCwwMDAsMDAwICZsZTsgTiAmbGU7IDImbWlkZG90OzEsMDAwLDAwMCwwMDAuPGJyIFwvPlxyXG4tMiZtaWRkb3Q7MSwwMDAsMDAwLDAwMCAmbGU7IE0gJmxlOyAyJm1pZGRvdDsxLDAwMCwwMDAsMDAwLjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlRoZSBcdWZiMDFyc3QgYW5kIG9ubHkgb3V0cHV0IGxpbmUgbXVzdCBjb250YWluIHRoZSBwb3B1bGFyaXR5IGRpZmZlcmVuY2UgfE4gLSBNfC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

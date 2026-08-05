@@ -1,0 +1,20 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let ab = lines[0].split(' ');
+
+let a = parseInt(ab[0]);
+let b = parseInt(ab[1]);
+let c = parseInt(lines[1]);
+
+a = a * 60 + b + c;
+
+a %= 24 * 60;
+
+let ans = '';
+
+ans += parseInt(a / 60) + ' ';
+ans += a % 60;
+
+console.log(ans);

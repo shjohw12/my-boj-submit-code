@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 13068</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 13068</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>We are going to a funfair where there are n games G<sub>1</sub>, . . . , G<sub>n</sub>. We want to play k games out of the n games, and we can choose the order in which we play them—note that we cannot play any game more than once. We have to specify these k games and their order before starting any game.</p>
+<p>At each point in time, we have some amount of money, which we use in playing the games. At the beginning, we have x<sub>0</sub> Oshloobs of money. If before playing game G<sub>i</sub>, we have x Oshloobs and we win in G<sub>i</sub>, our money increases to x+A<sub>i</sub> for some A<sub>i</sub> ≥ 0. If we have x Oshloobs before playing game G<sub>i</sub> and we lose in G<sub>i</sub>, we lose L<sub>i</sub> percent of x. The probability that we win game G<sub>i</sub> (independently of other games) is P<sub>i</sub> percents.</p>
+<p>The goal is to play k of the games in such an order to maximize the expected amount of money we end up with after playing all k selected games in that order.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>There are multiple test cases in the input. The first line of each test case contains three space-separated integers n, k, and x<sub>0</sub> (1 ≤ k ≤ n ≤ 100, 0 ≤ x<sub>0</sub> ≤ 10<sup>6</sup>). Each of the next n lines specifies the properties of game G<sub>i</sub> with three space-separated integers A<sub>i</sub>, L<sub>i</sub>, and P<sub>i</sub> (0 ≤ A<sub>i</sub>, L<sub>i</sub>, P<sub>i</sub> ≤ 100). The input terminates with a line containing 0 0 0 which should not be processed.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each test case, output a single line containing the maximum expected amount of our final money rounded to exactly two digits after the decimal point.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2 2 100
+10 0 50
+100 10 20
+2 1 100
+10 0 50
+100 10 20
+0 0 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">117.00
+112.00
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

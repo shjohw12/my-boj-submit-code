@@ -1,0 +1,87 @@
+#include <stdio.h>
+using namespace std;
+#define SIZE (100000)
+#define R (1000000007)
+
+// N : 1
+// C : 2
+// C-N : 3
+// N-C : 4
+int A[SIZE];
+bool visited[SIZE];
+int n;
+long long res = 0;
+
+void f(int idx, int nc, int len)
+{
+    visited[idx] = true;
+    if (nc == 4) {
+        long long sum = 1;
+        res = (res + 1) % R;
+        for (int i = len; i >= 1; i--) {
+            sum = (sum * i) % R;
+            res = (res + sum) % R;
+        }
+        visited[idx] = false;
+        return;
+    }
+    if (len == 0) {
+        visited[idx] = false;
+        return;
+    }
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            int next = A[i];
+            if (next != nc) {
+                if ((next == 4) || (nc == 1)) nc = 4;
+                else {
+                    if (nc == 2) nc = 3;
+                    else {
+                        if (next == 2) nc = 4;
+                    }
+                }
+            }
+            f(i, nc, len-1);
+        }
+    }
+    visited[idx] = false;
+}
+
+int main()
+{
+    scanf("%d ", &n);
+    for (int i = 0; i < n; i++) {
+        char c;
+        int nc = 0;
+        while ((c = getchar()) != '\n') {
+            if (nc == 4) continue;
+            if (c == 'N') {
+                switch (nc) {
+                    case 0:
+                        nc = 1;
+                        break;
+                    case 2:
+                        nc = 3;
+                        break;
+                }
+            }
+            else if (c == 'C') {
+                switch (nc) {
+                    case 0:
+                        nc = 2;
+                        break;
+                    case 1:
+                        nc = 4;
+                        break;
+                    case 3:
+                        nc = 4;
+                        break;
+                }
+            }
+        }
+        A[i] = nc;
+    }
+    for (int i = 0; i < n; i++) f(i, A[i], n-1);
+    printf("%d", res);
+    return 0;
+}

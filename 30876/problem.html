@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 30876</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 30876</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Southern Fuegian Railway는 세상에서 가장 남쪽에 있는 철도이다.</p>
+<p>Southern Fuegian Railway는 $x$축의 양의 방향을 동쪽으로 하는 $2$차원 좌표평면으로 나타내어진다.</p>
+<p>Southern Fuegian Railway는 $N$개의 역과 역 사이를 잇는 $N-1$개의 철로로 구성되어 있다. $i$번째 역은 $(x_i,y_i)$에 있으며, $j$번째 철로는 $j$번 역과 $j+1$번 역 사이를 잇는 선분이다. $(1 \le i \le N;$ $1 \le j \le N-1)$</p>
+<p>Southern Fuegian Railway를 보러 간 선아는 세상에서 가장 남쪽에 있는 철도가 지나는 가장 남쪽 점이 어디일지 궁금해졌다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 역의 개수 $N$이 주어진다. $(1\le N\le 1\, 000)$</p>
+<p>두 번째 줄부터 $N$개의 줄에 걸쳐서, 역의 좌표를 의미하는 두 정수 $x_i,y_i$가 공백으로 구분되어 주어진다. $(|x_i|,|y_i|\le 1\, 000)$</p>
+<p>두 역이 같은 위치에 있는 경우는 주어지지 않는다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄에 Southern Fuegian Railway가 지나는 가장 남쪽에 있는 점의 $x$좌표와 $y$좌표를 공백으로 구분하여 출력한다. 이 점이 유일한 경우만 입력으로 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4
+10 5
+6 -3
+3 2
+4 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">6 -3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjMwODc2IiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiVHJlbiBkZWwgRmluIGRlbCBNdW5kbyIsImRlc2NyaXB0aW9uIjoiPHA+U291dGhlcm4gRnVlZ2lhbiBSYWlsd2F5XHViMjk0IFx1YzEzOFx1YzBjMVx1YzVkMFx1YzExYyBcdWFjMDBcdWM3YTUgXHViMGE4XHVjYWJkXHVjNWQwIFx1Yzc4OFx1YjI5NCBcdWNjYTBcdWIzYzRcdWM3NzRcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlNvdXRoZXJuIEZ1ZWdpYW4gUmFpbHdheVx1YjI5NCAkeCRcdWNkOTVcdWM3NTggXHVjNTkxXHVjNzU4IFx1YmMyOVx1ZDVhNVx1Yzc0NCBcdWIzZDlcdWNhYmRcdWM3M2NcdWI4NWMgXHVkNTU4XHViMjk0ICQyJFx1Y2MyOFx1YzZkMCBcdWM4OGNcdWQ0NWNcdWQzYzlcdWJhNzRcdWM3M2NcdWI4NWMgXHViMDk4XHVkMGMwXHViMGI0XHVjNWI0XHVjOWM0XHViMmU0LjxcL3A+XHJcblxyXG48cD5Tb3V0aGVybiBGdWVnaWFuIFJhaWx3YXlcdWIyOTQgJE4kXHVhYzFjXHVjNzU4IFx1YzVlZFx1YWNmYyBcdWM1ZWQgXHVjMGFjXHVjNzc0XHViOTdjIFx1Yzc4N1x1YjI5NCAkTi0xJFx1YWMxY1x1Yzc1OCBcdWNjYTBcdWI4NWNcdWI4NWMgXHVhZDZjXHVjMTMxXHViNDE4XHVjNWI0IFx1Yzc4OFx1YjJlNC4gJGkkXHViYzg4XHVjOWY4IFx1YzVlZFx1Yzc0MCAkKHhfaSx5X2kpJFx1YzVkMCBcdWM3ODhcdWM3M2NcdWJhNzAsICRqJFx1YmM4OFx1YzlmOCBcdWNjYTBcdWI4NWNcdWIyOTQgJGokXHViYzg4IFx1YzVlZFx1YWNmYyAkaisxJFx1YmM4OCBcdWM1ZWQgXHVjMGFjXHVjNzc0XHViOTdjIFx1Yzc4N1x1YjI5NCBcdWMxMjBcdWJkODRcdWM3NzRcdWIyZTQuICQoMSBcXGxlIGkgXFxsZSBOOyQgJDEgXFxsZSBqIFxcbGUgTi0xKSQ8XC9wPlxyXG5cclxuPHA+U291dGhlcm4gRnVlZ2lhbiBSYWlsd2F5XHViOTdjIFx1YmNmNFx1YjdlYyBcdWFjMDQgXHVjMTIwXHVjNTQ0XHViMjk0IFx1YzEzOFx1YzBjMVx1YzVkMFx1YzExYyBcdWFjMDBcdWM3YTUgXHViMGE4XHVjYWJkXHVjNWQwIFx1Yzc4OFx1YjI5NCBcdWNjYTBcdWIzYzRcdWFjMDAgXHVjOWMwXHViMDk4XHViMjk0IFx1YWMwMFx1YzdhNSBcdWIwYThcdWNhYmQgXHVjODEwXHVjNzc0IFx1YzViNFx1YjUxNFx1Yzc3Y1x1YzljMCBcdWFkODFcdWFlMDhcdWQ1NzRcdWM4NGNcdWIyZTQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWNjYWIgXHViYzg4XHVjOWY4IFx1YzkwNFx1YzVkMCBcdWM1ZWRcdWM3NTggXHVhYzFjXHVjMjE4ICROJFx1Yzc3NCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuICQoMVxcbGUgTlxcbGUgMVxcLCAwMDApJDxcL3A+XHJcblxyXG48cD5cdWI0NTAgXHViYzg4XHVjOWY4IFx1YzkwNFx1YmQ4MFx1ZDEzMCAkTiRcdWFjMWNcdWM3NTggXHVjOTA0XHVjNWQwIFx1YWM3OFx1Y2NkMFx1YzExYywgXHVjNWVkXHVjNzU4IFx1Yzg4Y1x1ZDQ1Y1x1Yjk3YyBcdWM3NThcdWJiZjhcdWQ1NThcdWIyOTQgXHViNDUwIFx1YzgxNVx1YzIxOCAkeF9pLHlfaSRcdWFjMDAgXHVhY2Y1XHViYzMxXHVjNzNjXHViODVjIFx1YWQ2Y1x1YmQ4NFx1YjQxOFx1YzViNCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuICQofHhfaXwsfHlfaXxcXGxlIDFcXCwgMDAwKSQ8XC9wPlxyXG5cclxuPHA+XHViNDUwIFx1YzVlZFx1Yzc3NCBcdWFjMTlcdWM3NDAgXHVjNzA0XHVjZTU4XHVjNWQwIFx1Yzc4OFx1YjI5NCBcdWFjYmRcdWM2YjBcdWIyOTQgXHVjOGZjXHVjNWI0XHVjOWMwXHVjOWMwIFx1YzU0YVx1YjI5NFx1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWNjYWIgXHViYzg4XHVjOWY4IFx1YzkwNFx1YzVkMCBTb3V0aGVybiBGdWVnaWFuIFJhaWx3YXlcdWFjMDAgXHVjOWMwXHViMDk4XHViMjk0IFx1YWMwMFx1YzdhNSBcdWIwYThcdWNhYmRcdWM1ZDAgXHVjNzg4XHViMjk0IFx1YzgxMFx1Yzc1OCAkeCRcdWM4OGNcdWQ0NWNcdWM2NDAgJHkkXHVjODhjXHVkNDVjXHViOTdjIFx1YWNmNVx1YmMzMVx1YzczY1x1Yjg1YyBcdWFkNmNcdWJkODRcdWQ1NThcdWM1ZWMgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LiBcdWM3NzQgXHVjODEwXHVjNzc0IFx1YzcyMFx1Yzc3Y1x1ZDU1YyBcdWFjYmRcdWM2YjBcdWI5Y2MgXHVjNzg1XHViODI1XHVjNzNjXHViODVjIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC48XC9wPlxyXG5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMSIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMzA4NzYiLCJwcm9ibGVtX2xhbmciOiIxIiwidGl0bGUiOiJUcmVuIGRlbCBGaW4gZGVsIE11bmRvIiwiZGVzY3JpcHRpb24iOiI8cD5Tb3V0aGVybiBGdWVnaWFuIFJhaWx3YXkgaXMgdGhlIHNvdXRoZXJubW9zdCByYWlsd2F5IGluIHRoZSB3b3JsZC48XC9wPlxyXG5cclxuPHA+U291dGhlcm4gRnVlZ2lhbiBSYWlsd2F5IGlzIHJlcHJlc2VudGVkIG9uIGEgdHdvLWRpbWVuc2lvbmFsIGNvb3JkaW5hdGUgcGxhbmUgd2l0aCB0aGUgcG9zaXRpdmUgZGlyZWN0aW9uIG9mIHRoZSAkeCQtYXhpcyBwb2ludGluZyBlYXN0LjxcL3A+XHJcblxyXG48cD5Tb3V0aGVybiBGdWVnaWFuIFJhaWx3YXkgY29uc2lzdHMgb2YgJE4kIHN0YXRpb25zIGFuZCAkTi0xJCByYWlscm9hZHMgY29ubmVjdGluZyB0aGUgc3RhdGlvbnMuIFRoZSAkaSQtdGggc3RhdGlvbiBpcyBsb2NhdGVkIGF0IHRoZSBjb29yZGluYXRlICQoeF9pLHlfaSkkLCBhbmQgdGhlICRqJC10aCByYWlscm9hZCBjb25uZWN0cyBzdGF0aW9uICRqJCBhbmQgJGorMSQgaW4gYSBzdHJhaWdodCBsaW5lLiAkKDEgXFxsZSBpIFxcbGUgTjskICQxIFxcbGUgaiBcXGxlIE4tMSkkPFwvcD5cclxuXHJcbjxwPlNlb25haCB3ZW50IHRvIHNlZSB0aGUgU291dGhlcm4gRnVlZ2lhbiBSYWlsd2F5IGFuZCBpcyBub3cgY3VyaW91cyBhYm91dCB3aGVyZSB0aGUgc291dGhlcm5tb3N0IHBvaW50IGlzIHRoYXQgdGhpcyZuYnNwO3NvdXRoZXJubW9zdCByYWlsd2F5Jm5ic3A7cGFzc2VzLjxcL3A+XHJcbiIsImlucHV0IjoiPHA+VGhlIGZpcnN0IGxpbmUgY29udGFpbnMgYSBzaW5nbGUgaW50ZWdlciAkTiQsIGRlbm90aW5nIHRoZSBudW1iZXIgb2Ygc3RhdGlvbnMuICQoMVxcbGUgTlxcbGUgMVxcLCAwMDApJDxcL3A+XHJcblxyXG48cD5FYWNoIG9mIHRoZSBuZXh0ICROJCBsaW5lcyBvZiBpbnB1dCBjb250YWlucyB0d28gc3BhY2Utc2VwYXJhdGVkIGludGVnZXJzICR4X2kkIGFuZCAkeV9pJCwgZGVub3RpbmcgdGhlIGNvb3JkaW5hdGVzIG9mIHRoZSBzdGF0aW9uLiAkKHx4X2l8LHx5X2l8XFxsZSAxXFwsIDAwMCkkPFwvcD5cclxuXHJcbjxwPkl0IGlzIGd1YXJhbnRlZWQgdGhhdCBubyB0d28gc3RhdGlvbnMgaGF2ZSB0aGUgc2FtZSBjb29yZGluYXRlcy48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5QcmludCB0aGUgJHgkIGFuZCAkeSQgY29vcmRpbmF0ZXMgb2YgdGhlIHNvdXRoZXJubW9zdCBwb2ludCB0aGF0IFNvdXRoZXJuIEZ1ZWdpYW4gUmFpbHdheSBwYXNzZXMsIHNlcGFyYXRlZCBieSBhIHNwYWNlLiBJdCBpcyBndWFyYW50ZWVkIHRoYXQgb25seSBkYXRhIHdpdGggYSB1bmlxdWUgYW5zd2VyIGlzIGdpdmVuIGFzIGlucHV0LjxcL3A+XHJcblxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

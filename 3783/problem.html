@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 3783</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 3783</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>
+	어떤 양의 정수가 주어졌을 때, 이 수의 세제곱근을 구하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>
+	첫째 줄에 테스트 케이스의 개수 T가 주어진다. 테스트 케이스는 한 줄로 구성되어 있다. 세제곱근을 구하고자 하는 수가 한 줄에 하나씩 입력으로 주어지며, 이 수는 150자리 이하이다. 수는 0으로 시작할 수도 있다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>
+	각 테스트 케이스에 대해서, 입력으로 주어진 수의 세제곱근을 소수점 10째짜리까지 출력한다. 이때, 반올림을 하는 것이 아니고, 버림을 해야 한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+1
+8
+1000
+2
+33076161
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1.0000000000
+2.0000000000
+10.0000000000
+1.2599210498
+321.0000000000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjM3ODMiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWMxMzhcdWM4MWNcdWFjZjFcdWFkZmMiLCJkZXNjcmlwdGlvbiI6IjxwPlxyXG5cdFx1YzViNFx1YjVhNCBcdWM1OTFcdWM3NTggXHVjODE1XHVjMjE4XHVhYzAwIFx1YzhmY1x1YzViNFx1Yzg0Y1x1Yzc0NCBcdWI1NGMsIFx1Yzc3NCBcdWMyMThcdWM3NTggXHVjMTM4XHVjODFjXHVhY2YxXHVhZGZjXHVjNzQ0IFx1YWQ2Y1x1ZDU1OFx1YjI5NCBcdWQ1MDRcdWI4NWNcdWFkZjhcdWI3YThcdWM3NDQgXHVjNzkxXHVjMTMxXHVkNTU4XHVjMmRjXHVjNjI0LjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHJcblx0XHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMCBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHVjNzU4IFx1YWMxY1x1YzIxOCBUXHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1YjI5NCBcdWQ1NWMgXHVjOTA0XHViODVjIFx1YWQ2Y1x1YzEzMVx1YjQxOFx1YzViNCBcdWM3ODhcdWIyZTQuIFx1YzEzOFx1YzgxY1x1YWNmMVx1YWRmY1x1Yzc0NCBcdWFkNmNcdWQ1NThcdWFjZTBcdWM3OTAgXHVkNTU4XHViMjk0IFx1YzIxOFx1YWMwMCBcdWQ1NWMgXHVjOTA0XHVjNWQwIFx1ZDU1OFx1YjA5OFx1YzUyOSBcdWM3ODVcdWI4MjVcdWM3M2NcdWI4NWMgXHVjOGZjXHVjNWI0XHVjOWMwXHViYTcwLCBcdWM3NzQgXHVjMjE4XHViMjk0IDE1MFx1Yzc5MFx1YjlhYyBcdWM3NzRcdWQ1NThcdWM3NzRcdWIyZTQuIFx1YzIxOFx1YjI5NCAwXHVjNzNjXHViODVjIFx1YzJkY1x1Yzc5MVx1ZDU2MCBcdWMyMThcdWIzYzQgXHVjNzg4XHViMmU0LjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlxyXG5cdFx1YWMwMSBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHVjNWQwIFx1YjMwMFx1ZDU3NFx1YzExYywgXHVjNzg1XHViODI1XHVjNzNjXHViODVjIFx1YzhmY1x1YzViNFx1YzljNCBcdWMyMThcdWM3NTggXHVjMTM4XHVjODFjXHVhY2YxXHVhZGZjXHVjNzQ0IFx1YzE4Y1x1YzIxOFx1YzgxMCAxMFx1YzlmOFx1YzlkY1x1YjlhY1x1YWU0Y1x1YzljMCBcdWNkOWNcdWI4MjVcdWQ1NWNcdWIyZTQuIFx1Yzc3NFx1YjU0YywgXHViYzE4XHVjNjJjXHViOWJjXHVjNzQ0IFx1ZDU1OFx1YjI5NCBcdWFjODNcdWM3NzQgXHVjNTQ0XHViMmM4XHVhY2UwLCBcdWJjODRcdWI5YmNcdWM3NDQgXHVkNTc0XHVjNTdjIFx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiIzNzgzIiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiQ3ViZSBSb290IiwiZGVzY3JpcHRpb24iOiI8cD5Zb3VyIHRhc2sgaXMgdG8gY2FsY3VsYXRlIHRoZSBjdWJlIHJvb3Qgb2YgYSBnaXZlbiBwb3NpdGl2ZSBpbnRlZ2VyLiBXZSBjYW4gbm90IHJlbWVtYmVyIHdoeSBleGFjdGx5IHdlIG5lZWQgdGhpcywgYnV0IGl0IGhhcyBzb21ldGhpbmcgaW4gY29tbW9uIHdpdGggYSBwcmluY2VzcywgYSB5b3VuZyBwZWFzYW50LCBraXNzaW5nIGFuZCBoYWxmIG9mIGEga2luZ2RvbSAoYSBodWdlIG9uZSwgd2UgY2FuIGFzc3VyZSB5b3UpLjxcL3A+XHJcblxyXG48cD5Xcml0ZSBhIHByb2dyYW0gdG8gc29sdmUgdGhpcyBjcnVjaWFsIHRhc2suPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5UaGUgaW5wdXQgZmlsZSBjb25zaXN0cyBvZiBsYXJnZSBwb3NpdGl2ZSBpbnRlZ2VycyBvZiB1cCB0byAxNTAgZGVjaW1hbCBkaWdpdHMuIEVhY2ggbnVtYmVyIGlzIG9uIGl0cyBvd24gc2VwYXJhdGUgbGluZSBvZiB0aGUgaW5wdXQgZmlsZS4gVGhlIGlucHV0IGZpbGUgbWF5IGNvbnRhaW4gZW1wdHkgbGluZXMuIE51bWJlcnMgY2FuIGJlIHByZWNlZGVkIG9yIGZvbGxvd2VkIGJ5IHdoaXRlc3BhY2VzIGJ1dCBubyBsaW5lIGV4Y2VlZHMgMjU1IGNoYXJhY3RlcnMuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+Rm9yIGVhY2ggbnVtYmVyIGluIHRoZSBpbnB1dCBmaWxlIHlvdXIgcHJvZ3JhbSBzaG91bGQgb3V0cHV0IGEgbGluZSBjb25zaXN0aW5nIG9mIHR3byB2YWx1ZXMgc2VwYXJhdGVkIGJ5IHNpbmdsZSBzcGFjZS4gVGhlIHNlY29uZCB2YWx1ZSBpcyB0aGUgY3ViZSByb290IG9mIHRoZSBnaXZlbiBudW1iZXIsIHRydW5jYXRlZCAobm90IHJvdW5kZWQhKSBhZnRlciB0aGUgMTB0aCBkZWNpbWFsIHBsYWNlLiBGaXJzdCB2YWx1ZSBpcyBhIGNoZWNrc3VtIG9mIGFsbCBwcmludGVkIGRpZ2l0cyBvZiB0aGUgY3ViZSByb290LCBjYWxjdWxhdGVkIGFzIHRoZSBzdW0gb2YgdGhlIHByaW50ZWQgZGlnaXRzIG1vZHVsbyAxMC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

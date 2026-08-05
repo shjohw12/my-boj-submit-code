@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int A[2000][2000];
+int visited[2000];
+int cnt = 0;
+int N;
+
+void f(int n)
+{
+    cnt++;
+    if (cnt == 5) {
+        printf("1");
+        exit(0);
+    }
+    visited[n] = 1;
+
+    for (int i = 0; i < N; i++) {
+        if (visited[i]) continue;
+
+        if (A[n][i]) {
+            f(i);
+            visited[i] = 0;
+            cnt--;
+        }
+    }
+}
+
+int main()
+{
+    int M;
+
+    scanf("%d %d", &N, &M);
+
+    while (M--) {
+        int t1, t2;
+        scanf("%d %d", &t1, &t2);
+        A[t1][t2] = 1;
+        A[t2][t1] = 1;
+    }
+
+    for (int i = 0; i < N; i++) {
+        f(i);
+        visited[i] = 0;
+        cnt--;
+    }
+
+    printf("0");
+    return 0;
+}

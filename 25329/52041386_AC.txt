@@ -1,0 +1,43 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+let dic = {};
+
+for (let i = 1; i <= n; i++) {
+    let [a, b] = lines[i].split(' ');
+    dic[b] = 0;
+}
+
+for (let i = 1; i <= n; i++) {
+    let [a, b] = lines[i].split(' ');
+    let [h, m] = a.split(':').map((x) => parseInt(x));
+    
+    dic[b] += h * 60 + m;
+}
+
+let ord = [];
+
+for (let key in dic) {
+    let t = dic[key];
+    let v = 10;
+    
+    if (t > 100) {
+        t -= 100;
+        v += parseInt((t + 49) / 50) * 3;
+    }
+    
+    ord.push([v, key]);
+}
+
+ord.sort((a, b) => {
+    if (a[0] != b[0]) {
+        return b[0] - a[0];
+    }
+    return a[1] < b[1] ? -1 : 1;
+});
+
+ord.forEach((x) => {
+   console.log(x[1] + ' ' + x[0]); 
+});

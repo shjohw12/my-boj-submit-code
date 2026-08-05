@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 3003</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 3003</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>동혁이는 오래된 창고를 뒤지다가 낡은 체스판과 피스를 발견했다.</p>
+<p>체스판의 먼지를 털어내고 걸레로 닦으니 그럭저럭 쓸만한 체스판이 되었다. 하지만, 검정색 피스는 모두 있었으나, 흰색 피스는 개수가 올바르지 않았다.</p>
+<p>체스는 총 16개의 피스를 사용하며, 킹 1개, 퀸 1개, 룩 2개, 비숍 2개, 나이트 2개, 폰 8개로 구성되어 있다.</p>
+<p>동혁이가 발견한 흰색 피스의 개수가 주어졌을 때, 몇 개를 더하거나 빼야 올바른 세트가 되는지 구하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 동혁이가 찾은 흰색 킹, 퀸, 룩, 비숍, 나이트, 폰의 개수가 주어진다. 이 값은 0보다 크거나 같고 10보다 작거나 같은 정수이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 입력에서 주어진 순서대로 몇 개의 피스를 더하거나 빼야 되는지를 출력한다. 만약 수가 양수라면 동혁이는 그 개수 만큼 피스를 더해야 하는 것이고, 음수라면 제거해야 하는 것이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">0 1 2 2 2 7
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1 0 0 0 0 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2 1 2 1 2 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">-1 0 0 1 0 7
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjMwMDMiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWQwYjksIFx1ZDAzOCwgXHViOGU5LCBcdWJlNDRcdWMyMGQsIFx1YjA5OFx1Yzc3NFx1ZDJiOCwgXHVkM2YwIiwiZGVzY3JpcHRpb24iOiI8cD5cdWIzZDlcdWQ2MDFcdWM3NzRcdWIyOTQgXHVjNjI0XHViNzk4XHViNDFjIFx1Y2MzZFx1YWNlMFx1Yjk3YyBcdWI0YTRcdWM5YzBcdWIyZTRcdWFjMDAgXHViMGExXHVjNzQwIFx1Y2NiNFx1YzJhNFx1ZDMxMFx1YWNmYyBcdWQ1M2NcdWMyYTRcdWI5N2MgXHViYzFjXHVhY2FjXHVkNTg4XHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWNjYjRcdWMyYTRcdWQzMTBcdWM3NTggXHViYTNjXHVjOWMwXHViOTdjIFx1ZDEzOFx1YzViNFx1YjBiNFx1YWNlMCBcdWFjNzhcdWI4MDhcdWI4NWMgXHViMmU2XHVjNzNjXHViMmM4IFx1YWRmOFx1YjdlZFx1YzgwMFx1YjdlZCBcdWM0ZjhcdWI5Y2NcdWQ1NWMgXHVjY2I0XHVjMmE0XHVkMzEwXHVjNzc0IFx1YjQxOFx1YzVjOFx1YjJlNC4gXHVkNTU4XHVjOWMwXHViOWNjLCBcdWFjODBcdWM4MTVcdWMwYzkgXHVkNTNjXHVjMmE0XHViMjk0IFx1YmFhOFx1YjQ1MCBcdWM3ODhcdWM1YzhcdWM3M2NcdWIwOTgsIFx1ZDc3MFx1YzBjOSBcdWQ1M2NcdWMyYTRcdWIyOTQgXHVhYzFjXHVjMjE4XHVhYzAwIFx1YzYyY1x1YmMxNFx1Yjk3NFx1YzljMCBcdWM1NGFcdWM1NThcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1Y2NiNFx1YzJhNFx1YjI5NCBcdWNkMWQgMTZcdWFjMWNcdWM3NTggXHVkNTNjXHVjMmE0XHViOTdjIFx1YzBhY1x1YzZhOVx1ZDU1OFx1YmE3MCwgXHVkMGI5IDFcdWFjMWMsIFx1ZDAzOCAxXHVhYzFjLCBcdWI4ZTkgMlx1YWMxYywgXHViZTQ0XHVjMjBkIDJcdWFjMWMsIFx1YjA5OFx1Yzc3NFx1ZDJiOCAyXHVhYzFjLCBcdWQzZjAgOFx1YWMxY1x1Yjg1YyBcdWFkNmNcdWMxMzFcdWI0MThcdWM1YjQgXHVjNzg4XHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWIzZDlcdWQ2MDFcdWM3NzRcdWFjMDAgXHViYzFjXHVhY2FjXHVkNTVjIFx1ZDc3MFx1YzBjOSBcdWQ1M2NcdWMyYTRcdWM3NTggXHVhYzFjXHVjMjE4XHVhYzAwIFx1YzhmY1x1YzViNFx1Yzg0Y1x1Yzc0NCBcdWI1NGMsIFx1YmE4NyBcdWFjMWNcdWI5N2MgXHViMzU0XHVkNTU4XHVhYzcwXHViMDk4IFx1YmU3Y1x1YzU3YyBcdWM2MmNcdWJjMTRcdWI5NzggXHVjMTM4XHVkMmI4XHVhYzAwIFx1YjQxOFx1YjI5NFx1YzljMCBcdWFkNmNcdWQ1NThcdWIyOTQgXHVkNTA0XHViODVjXHVhZGY4XHViN2E4XHVjNzQ0IFx1Yzc5MVx1YzEzMVx1ZDU1OFx1YzJkY1x1YzYyNC48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1Y2NhYlx1YzlmOCBcdWM5MDRcdWM1ZDAgXHViM2Q5XHVkNjAxXHVjNzc0XHVhYzAwIFx1Y2MzZVx1Yzc0MCBcdWQ3NzBcdWMwYzkgXHVkMGI5LCBcdWQwMzgsIFx1YjhlOSwgXHViZTQ0XHVjMjBkLCBcdWIwOThcdWM3NzRcdWQyYjgsIFx1ZDNmMFx1Yzc1OCBcdWFjMWNcdWMyMThcdWFjMDAgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiBcdWM3NzQgXHVhYzEyXHVjNzQwIDBcdWJjZjRcdWIyZTQgXHVkMDZjXHVhYzcwXHViMDk4IFx1YWMxOVx1YWNlMCAxMFx1YmNmNFx1YjJlNCBcdWM3OTFcdWFjNzBcdWIwOTggXHVhYzE5XHVjNzQwIFx1YzgxNVx1YzIxOFx1Yzc3NFx1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWNjYWJcdWM5ZjggXHVjOTA0XHVjNWQwIFx1Yzc4NVx1YjgyNVx1YzVkMFx1YzExYyBcdWM4ZmNcdWM1YjRcdWM5YzQgXHVjMjFjXHVjMTFjXHViMzAwXHViODVjIFx1YmE4NyBcdWFjMWNcdWM3NTggXHVkNTNjXHVjMmE0XHViOTdjIFx1YjM1NFx1ZDU1OFx1YWM3MFx1YjA5OCBcdWJlN2NcdWM1N2MgXHViNDE4XHViMjk0XHVjOWMwXHViOTdjIFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC4gXHViOWNjXHVjNTdkIFx1YzIxOFx1YWMwMCBcdWM1OTFcdWMyMThcdWI3N2NcdWJhNzQgXHViM2Q5XHVkNjAxXHVjNzc0XHViMjk0IFx1YWRmOCBcdWFjMWNcdWMyMTggXHViOWNjXHVkMDdjIFx1ZDUzY1x1YzJhNFx1Yjk3YyBcdWIzNTRcdWQ1NzRcdWM1N2MgXHVkNTU4XHViMjk0IFx1YWM4M1x1Yzc3NFx1YWNlMCwgXHVjNzRjXHVjMjE4XHViNzdjXHViYTc0IFx1YzgxY1x1YWM3MFx1ZDU3NFx1YzU3YyBcdWQ1NThcdWIyOTQgXHVhYzgzXHVjNzc0XHViMmU0LjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IktvcmVhbiJ9LHsicHJvYmxlbV9pZCI6IjMwMDMiLCJwcm9ibGVtX2xhbmciOiIxIiwidGl0bGUiOiJCSUpFTEUiLCJkZXNjcmlwdGlvbiI6IjxwPk1pcmtvIGhhcyBmb3VuZCBhbiBvbGQgY2hlc3Nib2FyZCBhbmQgYSBzZXQgb2YgcGllY2VzIGluIGhpcyBhdHRpYy4gVW5mb3J0dW5hdGVseSwgdGhlIHNldCBjb250YWlucyBvbmx5IHdoaXRlIHBpZWNlcywgYW5kIGFwcGFyZW50bHkgYW4gaW5jb3JyZWN0IG51bWJlciBvZiB0aGVtLiBBIHNldCBvZiBwaWVjZXMgc2hvdWxkIGNvbnRhaW46Jm5ic3A7PFwvcD5cclxuXHJcbjx1bD5cclxuXHQ8bGk+T25lIGtpbmcmbmJzcDs8XC9saT5cclxuXHQ8bGk+T25lIHF1ZWVuJm5ic3A7PFwvbGk+XHJcblx0PGxpPlR3byByb29rcyZuYnNwOzxcL2xpPlxyXG5cdDxsaT5Ud28gYmlzaG9wcyZuYnNwOzxcL2xpPlxyXG5cdDxsaT5Ud28ga25pZ2h0cyZuYnNwOzxcL2xpPlxyXG5cdDxsaT5FaWdodCBwYXducyZuYnNwOzxcL2xpPlxyXG48XC91bD5cclxuXHJcbjxwPk1pcmtvIHdvdWxkIGxpa2UgdG8ga25vdyBob3cgbWFueSBwaWVjZXMgb2YgZWFjaCB0eXBlIGhlIHNob3VsZCBhZGQgb3IgcmVtb3ZlIHRvIG1ha2UgYSB2YWxpZCBzZXQuJm5ic3A7PFwvcD5cclxuIiwiaW5wdXQiOiI8cD5UaGUgaW5wdXQgY29uc2lzdHMgb2YgNiBpbnRlZ2VycyBvbiBhIHNpbmdsZSBsaW5lLCBlYWNoIGJldHdlZW4gMCBhbmQgMTAgKGluY2x1c2l2ZSkuIFRoZSBudW1iZXJzIGFyZSwgaW4gb3JkZXIsIHRoZSBudW1iZXJzIG9mIGtpbmdzLCBxdWVlbnMsIHJvb2tzLCBiaXNob3BzLCBrbmlnaHRzIGFuZCBwYXducyBpbiB0aGUgc2V0IE1pcmtvIGZvdW5kLiZuYnNwOzxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPk91dHB1dCBzaG91bGQgY29uc2lzdCBvZiA2IGludGVnZXJzIG9uIGEgc2luZ2xlIGxpbmU7IHRoZSBudW1iZXIgb2YgcGllY2VzIG9mIGVhY2ggdHlwZSBNaXJrbyBzaG91bGQgYWRkIG9yIHJlbW92ZS4gSWYgYSBudW1iZXIgaXMgcG9zaXRpdmUsIE1pcmtvIG5lZWRzIHRvIGFkZCB0aGF0IG1hbnkgcGllY2VzLiBJZiBhIG51bWJlciBpcyBuZWdhdGl2ZSwgTWlya28gbmVlZHMgdG8gcmVtb3ZlIHBpZWNlcy4mbmJzcDs8XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

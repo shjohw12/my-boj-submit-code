@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23840</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23840</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>서준이는 아빠로부터 생일선물로 세계 지도를 받아서 매우 기뻤다. 세계 지도에서 최단 경로를 찾는 프로그램을 개발해서 아빠께 감사의 마음을 전달하려고 한다. 세계 지도는 도시를 정점으로 갖고 도시 간의 도로를 간선으로 갖는 무방향성 그래프이며(undirected graph), 도로의 길이가 간선의 가중치이다. 출발 정점 <em>X</em>에서 출발해서 <em>P</em>개의 중간 정점 <strong>모두를 </strong>반드시 거친 후 도착 정점 <em>Z</em>에 도달하는 최단 거리를 구해서 우리 서준이를 도와주자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 정점의 수 <em>N</em>(10 ≤ <em>N</em> ≤ 100,000), 간선의 수 <em>M</em>(10 ≤ <em>M</em> ≤ 300,000)이 주어진다.</p>
+<p>다음 <em>M</em>개 줄에 간선 정보 <em><code>u v w</code></em>가 주어지며 도시 <em>u</em>와 도시 <em>v</em> 사이의 가중치가 정수 <em>w</em>인 양방향 도로를 나타낸다. (1 ≤ <em>u</em>, <em>v</em> ≤ <em>N</em>, <em>u</em> ≠ <em>v</em>, 1 ≤ <em>w</em> ≤ 1,000,000)</p>
+<p>다음 줄에 <em><code>X Z</code></em>가 주어진다. (1 ≤ <em>X</em>, <em>Z</em> ≤ <em>N</em>, <em>X</em> ≠ <em>Z</em>)</p>
+<p>다음 줄에 <em>P</em>가 주어진다. (3 ≤ <em>P</em> ≤ min(20, <em>N</em> - 3))</p>
+<p>다음 줄에 <em>P</em>개의 서로 다른 중간 정점 <em>Y</em>(1 ≤ <em>Y</em> ≤ <em>N</em>, <em>X</em> ≠ <em>Y</em> ≠ <em>Z</em>)가 빈칸을 사이에 두고 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>출발 정점 <em>X</em>에서 출발해서 모든 <em>P</em>개의 중간 정점을 반드시 거친 후 도착 정점 <em>Z</em>에 도달하는 최단 거리를 출력한다. 도착 정점 <em>Z</em>에 도착할 수 없는 경우 -1을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">10 16
+1 2 1
+1 3 100
+1 4 100
+1 5 100
+2 3 100
+2 6 1
+3 4 100
+3 6 100
+3 7 1
+4 5 100
+4 7 100
+4 8 1
+5 9 1
+6 10 1
+7 10 1
+9 10 1
+1 10
+3
+2 5 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">11
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>1번 - 2번 - 6번 - 10번 - 7번 - 3번 - 7번 - 10번 - 9번 - 5번 - 9번 - 10번 순서로 방문하는 게 최단 거리이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int A[2000][2000];
+int B[4][2];
+int cnt = 0;
+int N;
+
+void f(int n)
+{
+    if (cnt == 4) {
+        printf("1");
+        exit(0);
+    }
+
+    for (int i = 0; i < N; i++) {
+        if (n == i) continue;
+
+        if (A[n][i]) {
+            int already_exist = 0;
+            for (int j = 0; j < cnt; j++) {
+                if (((B[j][0] == n) && (B[j][1] == i)) || ((B[j][0] == i) && (B[j][1] == n))) {
+                    already_exist = 1;
+                    break;
+                }
+            }
+            if (already_exist) continue;
+            
+            B[cnt][0] = n;
+            B[cnt++][1] = i;
+            f(i);
+            B[--cnt][0] = 0;
+            B[cnt][1] = 0;
+        }
+    }
+}
+
+int main()
+{
+    int M;
+
+    scanf("%d %d", &N, &M);
+
+    while (M--) {
+        int t1, t2;
+        scanf("%d %d", &t1, &t2);
+        A[t1][t2] = 1;
+        A[t2][t1] = 1;
+    }
+
+    for (int i = 0; i < N; i++) {
+        f(i);
+    }
+
+    printf("0");
+    return 0;
+}

@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <math.h>
+using namespace std;
+#define SIZE 2000001
+
+int P[SIZE];
+int A[SIZE];
+
+int main()
+{
+    for (int i = 2; i < SIZE; i++) {
+        if (P[i]) continue;
+        for (int j = i*2; j < SIZE; j++) {
+            if (!P[j]) P[j] = i;
+        }
+    }
+    int n;
+    scanf("%d", &n);
+    int res = n;
+    while (n--) {
+        int t;
+        scanf(" %d", &t);
+        A[t]++;
+        if (P[t] != 0) {
+            int lim = sqrt(t);
+            for (int i = P[t]; i <= lim; i++) {
+                if (t % i == 0) {
+                    A[i]++;
+                    if (t != i * i) A[t / i]++;
+                }
+            }
+        }
+    }
+    for (int i = 2; i < SIZE; i++) {
+        int cur = A[i];
+        if ( (cur > 1) && (cur*i > res) ) res = cur*i;
+    }
+    printf("%d", res);
+    return 0;
+}

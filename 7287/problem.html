@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 7287</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 7287</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>자신이 백준 온라인 저지(BOJ)에서 맞은 문제의 수와 아이디를 그대로 출력하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>이 문제는 입력이 없다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 줄에 자신이 맞은 문제의 수, 둘째 줄에 아이디를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1"></pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">123
+Your_ICPC_Team_Name
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjcyODciLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWI0ZjFcdWI4NWQiLCJkZXNjcmlwdGlvbiI6IjxwPlx1Yzc5MFx1YzJlMFx1Yzc3NCBcdWJjMzFcdWM5MDAgXHVjNjI4XHViNzdjXHVjNzc4IFx1YzgwMFx1YzljMChCT0opXHVjNWQwXHVjMTFjIFx1YjlkZVx1Yzc0MCBcdWJiMzhcdWM4MWNcdWM3NTggXHVjMjE4XHVjNjQwIFx1YzU0NFx1Yzc3NFx1YjUxNFx1Yjk3YyBcdWFkZjhcdWIzMDBcdWI4NWMgXHVjZDljXHViODI1XHVkNTU4XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWM3OTFcdWMxMzFcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWM3NzQgXHViYjM4XHVjODFjXHViMjk0IFx1Yzc4NVx1YjgyNVx1Yzc3NCBcdWM1YzZcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+XHVjY2FiIFx1YzkwNFx1YzVkMCBcdWM3OTBcdWMyZTBcdWM3NzQgXHViOWRlXHVjNzQwIFx1YmIzOFx1YzgxY1x1Yzc1OCBcdWMyMTgsIFx1YjQ1OFx1YzlmOCBcdWM5MDRcdWM1ZDAgXHVjNTQ0XHVjNzc0XHViNTE0XHViOTdjIFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiI3Mjg3IiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiUmVnaXN0cmF0aW9uIiwiZGVzY3JpcHRpb24iOiI8cD5QcmludCBvdXQgeW91ciBJQ1BDIHRlYW0gbnVtYmVyIGFuZCB0ZWFtIG5hbWUuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5ObyBpbnB1dCBpcyBnaXZlbiBmb3IgdGhpcyBwcm9ibGVtLjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPllvdXIgcHJvZ3JhbSBpcyB0byB3cml0ZSB0byBzdGFuZGFyZCBvdXRwdXQuIFByaW50IGV4YWN0bHkgdHdvIGxpbmVzLiBUaGUgZmlyc3QgbGluZSBzaG91bGQgY29udGFpbiB5b3VyIHRlYW0gbnVtYmVyLCBhbmQgdGhlIHNlY29uZCBsaW5lIHNob3VsZCBjb250YWluIHlvdXIgZnVsbCB0ZWFtIG5hbWUsIGV2ZW4gaWYgeW91ciB0ZWFtIG5hbWUgY29udGFpbnMgb25lIG9yIG1vcmUgYmxhbmtzIChhIGNoYXJhY3RlciBvZiBBU0NJSSAzMikuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMSIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiRW5nbGlzaCJ9XQ==</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

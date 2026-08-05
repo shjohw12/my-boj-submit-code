@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24397</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24397</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>중앙대학교의 자랑스러운 청룡 푸앙이는 요즘 즐겨 듣는 노래가 있다. 〈Show me the 중앙〉에 나온 '말해 xor NO!' 라는 노래이다. 노래에 심취한 푸앙이는 노래의 제목대로 '말해 xor NO!'를 계산하기 위해 <em>N</em>장의 '말해' 카드와 <em>M</em>장의 'NO!' 카드를 만들었다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview"/></p>
+<p>정수 <em>n</em>이 쓰여 있는 '말해' 카드와 <em>m</em>이 쓰여 있는 'NO!' 카드를 하나씩 뽑았을 때, 두 카드에 대한 '말해 xor NO!' 연산의 값은 <em>n</em> xor <em>m</em>으로 정의한다.</p>
+<p>올해 <em>K</em>살이 되는 푸앙이는 '말해 xor NO!' 연산을 한 결과가 자신의 나이보다 작은 경우의 수가 얼마나 있는지 궁금해졌다. 푸앙이를 위해 경우의 수를 계산하는 프로그램을 만들어주자!</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 '말해' 카드의 개수 <em>N</em>(1 ≤ <em>N</em> ≤ 100,000)과 'NO!' 카드의 개수 <em>M</em>(1 ≤ <em>M</em> ≤ 100,000), 푸앙이의 나이 <em>K</em>(​1 ≤<em> K </em>≤ 10<sup>9</sup>)가 주어진다. 다음 줄에는 '말해' 카드에 적힌 수<em> a<sub>1</sub></em>, <em>a<sub>2</sub></em>, ..., <em>a<sub>N</sub></em>이 공백으로 구분되어 주어진다. 마지막 줄에는 'NO!' 카드에 적힌 수<em> b<sub>1</sub></em>, <em>b<sub>2</sub></em>, ..., <em>b<sub>M</sub></em>이 공백으로 구분되어 주어진다.<em> </em>(1 ≤<em> a<sub>i</sub>, b<sub>i </sub></em>≤ 10<sup>9</sup>)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 bitwise xor 연산을 한 값이 K보다 작은 카드 쌍의 개수를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 5 6
+1 2 3 4 5
+3 4 5 6 7
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">17
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">5 5 5
+1 2 3 4 5
+1 1 1 1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">20
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>xor 연산의 정의는 <a href="https://en.wikipedia.org/wiki/Bitwise_operation#XOR">여기</a>에서 확인할 수 있다.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

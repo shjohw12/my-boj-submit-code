@@ -1,0 +1,35 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let ans = 0;
+
+for (var c of lines[0]) {
+    ans += 2;
+    if (c <= 'C') {
+        ans += 1;
+    }
+    else if (c <= 'F') {
+        ans += 2;
+    }
+    else if (c <= 'I') {
+        ans += 3;
+    }
+    else if (c <= 'L') {
+        ans += 4;
+    }
+    else if (c <= 'O') {
+        ans += 5;
+    }
+    else if (c <= 'S') {
+        ans += 6;
+    }
+    else if (c <= 'V') {
+        ans += 7;
+    }
+    else {
+        ans += 8;
+    }
+}
+
+console.log(ans);

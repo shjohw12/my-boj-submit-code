@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 17582</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 17582</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>You are given an undirected complete graph. Every pair of the nodes in the graph is connected by an edge, colored either red or black. Each edge is associated with an integer value called <em>penalty.</em></p>
+<p>By repeating certain operations on the given graph, a “spanning tree” should be formed with only the red edges. That is, the number of red edges should be made exactly one less than the number of nodes, and all the nodes should be made connected only via red edges, directly or indirectly. If two or more such trees can be formed, one with the least sum of penalties of red edges should be chosen.</p>
+<p>In a single operation step, you choose one of the nodes and flip the colors of <i>all</i> the edges connected to it: Red ones will turn to black, and black ones to red.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 997px; height: 321px;"/></p>
+<p style="text-align: center;">Fig. F-1 The first dataset of Sample Input and its solution</p>
+<p>For example, the leftmost graph of Fig. F-1 illustrates the first dataset of Sample Input. By flipping the colors of all the edges connected to the node 3, and then flipping all the edges connected to the node 2, you can form a spanning tree made of red edges as shown in the rightmost graph of the figure.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+<i>n</i>
+<i>e</i><sub>1,2</sub> <i>e</i><sub>1,3</sub> ... <i>e</i><sub>1,<i>n</i>-1</sub> <i>e</i><sub>1,<i>n</i></sub>
+<i>e</i><sub>2,3</sub> <i>e</i><sub>2,4</sub> ... <i>e</i><sub>2,<i>n</i></sub>
+...
+<i>e</i><sub><i>n</i>-1,<i>n</i></sub>
+</pre>
+<p>The integer <i>n</i> (2 ≤ <i>n</i> ≤ 300) is the number of nodes. The nodes are numbered from 1 to <i>n</i>. The integer <i>e</i><sub><i>i</i>,<i>k</i></sub> (1 ≤ |<i>e</i><sub><i>i</i>,<i>k</i></sub>| ≤ 10<sup>5</sup>) denotes the penalty and the initial color of the edge between the node <i>i</i> and the node <i>k</i>. Its absolute value |<i>e</i><sub><i>i</i>,<i>k</i></sub>| represents the penalty of the edge. <i>e</i><sub><i>i</i>,<i>k</i></sub> &gt; 0 means that the edge is initially red, and <i>e</i><sub><i>i</i>,<i>k</i></sub> &lt; 0 means it is black.</p>
+<p>The end of the input is indicated by a line containing a zero. The number of datasets does not exceed 50.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each dataset, print the sum of edge penalties of the red spanning tree with the least sum of edge penalties obtained by the above-described operations. If a red spanning tree can never be made by such operations, print <code>-1</code>.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4
+3 3 1
+2 6
+-4
+3
+1 -10
+100
+5
+-2 -2 -2 -2
+-1 -1 -1
+-1 -1
+1
+4
+-4 7 6
+2 3
+-1
+0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">7
+11
+-1
+9
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

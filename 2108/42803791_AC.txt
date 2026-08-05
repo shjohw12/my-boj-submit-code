@@ -1,0 +1,41 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+let arr = [];
+
+let cnt = Array(8080).fill(0);
+
+for (let i = 1; i <= n; i++) {
+    let a = parseInt(lines[i]);
+    arr.push(a);
+    ++cnt[a + 4040];
+}
+
+arr.sort((a, b) => a - b);
+
+let mx = -1;
+let flag = false;
+let ans;
+
+for (let i = 0; i < 8080; i++) {
+    if (cnt[i] > mx) {
+        mx = cnt[i];
+        ans = i - 4040;
+        flag = false;
+    }
+    else if (cnt[i] == mx && flag == false) {
+        ans = i - 4040;
+        flag = true;
+    }
+}
+
+
+let sum = arr.reduce((a, b) => a + b, 0);
+
+console.log(parseInt(Math.round(sum / n)));
+console.log(arr[parseInt(n / 2)]);
+console.log(ans);
+console.log(arr[n - 1] - arr[0]);

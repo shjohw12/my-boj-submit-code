@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 17505</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 17505</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>링고는 1이상 <em>N</em>이하의 정수가 한 번씩 모두 등장하는 길이가 <em>N</em>인 순열 [<em>p<sub>1</sub></em>, <em>p<sub>2</sub></em>, ..., <em>p<sub>N</sub></em>]을 좋아합니다.</p>
+<p>그 중에서 반전의 개수가 <em>K</em>인 순열을 제일 좋아합니다.</p>
+<p>순열에서 반전이란 <em>i</em> &lt; <em>j</em> 이면서 <em>p<sub>i</sub></em> &gt; <em>p<sub>j</sub></em> 를 만족하는 (<em>i</em>, <em>j</em>) 쌍을 말합니다.</p>
+<p>예를 들어 순열 [3, 1, 4, 5, 2] 는 길이가 5 이며 반전의 개수는 4개 {(1, 2), (1, 5), (3, 5), (4, 5)} 입니다.</p>
+<p>링고를 위해 링고가 제일 좋아하는 순열을 하나 찾아주세요.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 <em>N</em>과 <em>K</em> (1 ≤ <em>N</em> ≤ 314,159, 0 ≤ <em>K</em> ≤ <em>N×(N-1)/2</em>) 가 공백을 두고 주어집니다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄에 문제의 조건을 만족하는 <em>p<sub>1</sub></em>, <em>p<sub>2</sub></em>, ..., <em>p<sub>N</sub></em> 을 공백을 사이에 두고 출력합니다.</p>
+<p>만약 그러한 순열이 존재하지 않는다면 첫 번째 줄에 "<code>-1</code>" 하나만 출력하고 더 이상 아무것도 출력하지 않아야 합니다.</p>
+<p>만약 그러한 순열이 여러 가지인 경우 하나만 출력합니다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 4
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">3 1 4 5 2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">13 78
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">13 12 11 10 9 8 7 6 5 4 3 2 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

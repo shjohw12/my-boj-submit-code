@@ -1,0 +1,28 @@
+const { lookupService } = require('dns');
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let arr = lines[0].split(' ').map(x => parseInt(x));
+
+let ic = true;
+let dc = true;
+
+for (let i = 1; i < arr.length; i++) {
+    if (arr[i - 1] < arr[i]) {
+        dc = false;
+    }
+    else {
+        ic = false;
+    }
+}
+
+if (ic) {
+    console.log("ascending");
+}
+else if (dc) {
+    console.log("descending");
+}
+else {
+    console.log("mixed");
+}

@@ -1,0 +1,58 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let TC = parseInt(lines[0]);
+
+let ans = '';
+
+let line = 1;
+
+let arr = Array.from(Array(50), () => Array(50).fill(false));
+
+const dx = [-1, 0, 0, 1];
+const dy = [0, -1, 1, 0];
+
+let N, M;
+
+let valid = (x, y) => {
+    return x >= 0 && x < N && y >= 0 && y < M && arr[x][y] == true;
+}
+
+let dfs = (x, y) => {
+    arr[x][y] = false;
+
+    for (let d = 0; d < 4; d++) {
+        let nx = x + dx[d], ny = y + dy[d];
+        if (valid(nx, ny)) {
+            dfs(nx, ny);
+        }
+    }
+}
+
+while (TC--) {
+    let [m, n, k] = lines[line++].split(' ');
+
+    N = n; M = m;
+    while (k--) {
+        let [b, a] = lines[line++].split(' ');
+        arr[a][b] = true;
+    }
+
+    let res = 0;
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < m; j++) {
+            if (arr[i][j] == true) {
+                dfs(i, j);
+                ++res;
+            }
+        }
+    }
+
+    ans += res + '\n';
+}
+
+
+
+console.log(ans);

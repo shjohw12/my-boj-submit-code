@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main()
+{
+    int n = 0, ret = 0, st = 0;
+
+    char c;
+    while ((c = getchar()) != '\n') {
+        if (st) {
+            if (c == '(') {
+                n++;
+            }
+            else { // razer
+                ret += n;
+                st = 0;
+            }
+        }
+
+        else {
+            if (c == '(') {
+                st = 1;
+            }
+            else {
+                n--;
+                ret++;
+            }
+        }
+    }
+    printf("%d", ret);
+    return 0;
+}

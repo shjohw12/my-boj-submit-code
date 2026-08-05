@@ -1,0 +1,76 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define pb push_back
+#define fi first
+#define se second
+typedef long long ll;
+typedef pair <int, int> pii;
+typedef pair <ll, ll> pll;
+const int nmax = 105;
+
+int A[nmax][nmax];
+vector <pii> adj[nmax][nmax];
+int cap[nmax][nmax][nmax][nmax], flow[nmax][nmax][nmax][nmax];
+int main() {
+    int n, m;
+    scanf("%d %d", &n,&m);
+    for (int i = 1; i <= n; i++) {
+        getchar();
+        for (int j = 1; j <= m; j++) {
+            char c = getchar();
+            if (c == 'K') A[i][j] = 2;
+            else if (c == 'H') A[i][j] = 3;
+            else if (c == '.') A[i][j] = 1;
+        }
+    }
+    pii sc, sk;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (!A[i][j]) continue;
+            if (A[i][j] == 2) sc = {i,j};
+            else if (A[i][j] == 3) sk = {i, j};
+            string s1 = "0211", s2 = "1102";
+            for (int k = 0; k < 4; k++) {
+                int a = A[i+s1[k]-'1'][j+s2[k]-'1'];
+                if (A[i][j]==2 && a==3) {
+                    printf("-1");
+                    return 0;
+                }
+                if (!a || a==2) continue;
+                else {
+                    cap[i][j][i+s1[k]-'1'][j+s2[k]-'1'] = 1;
+                    adj[i][j].pb({i+s1[k]-'1', j+s2[k]-'1'});
+                }
+            }
+        }
+    }
+    int res = 0;
+    while (1) {
+        pii prev[nmax][nmax];
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) prev[i][j] = {-1, -1};
+        }
+        queue <pii> q;
+        q.push(sc);
+        while (!q.empty() && prev[sk.fi][sk.se] == make_pair(-1, -1)) {
+            pii cur = q.front();
+            q.pop();
+            for (pii next : adj[cur.fi][cur.se]) {
+                if (cap[cur.fi][cur.se][next.fi][next.se] - flow[cur.fi][cur.se][next.fi][next.se] > 0
+                && prev[next.fi][next.se] == make_pair(-1, -1)) {
+                    q.push({next.fi, next.se});
+                    prev[next.fi][next.se] = {cur.fi, cur.se};
+                    if (next == sk) break;
+                }
+            }
+        }
+        if (prev[sk.fi][sk.se] == make_pair(-1, -1)) break;
+        for (pii p = sk; p != sc; p = prev[p.fi][p.se]) {
+            flow[prev[p.fi][p.se].fi][prev[p.fi][p.se].se][p.fi][p.se] += 1;
+            flow[p.fi][p.se][prev[p.fi][p.se].fi][prev[p.fi][p.se].se] -= 1;
+        }
+        res += 1;
+    }
+    printf("%d\n", res);
+    return 0;
+}

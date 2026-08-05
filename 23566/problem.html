@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23566</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23566</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>A group of scientists analyzed an ant nest where several ant colonies live. They found that the ant nest is a tree structure in which each node represents the physical place where an ant colony lives, and each edge represents a tunnel connecting two ant colonies. The most interesting thing is that each colony has exactly one color and it sometimes changes its color. The color change mechanism depends on the closest pair of colonies with a certain color $c$ among the colonies lying on the path between two given colonies $A$ and $B$. The distance between two colonies is the number of tunnels of the path connecting them, that is, the number of edges of the path connecting two corresponding nodes in the tree structure.</p>
+<p>For example, Figure A.1 (a) shows a tree structure with five ant colonies numbered 1 to 5 of colors <span class="color">1</span>, <span class="color">2</span>, <span class="color">2</span>, <span class="color">2</span>, <span class="color">1</span>, labelled in orange above the colonies, in order from colony 1 to colony 5, respectively. For color <span class="color">2</span> and two colonies 2 and 5, the closest pair of colonies with color <span class="color">2</span> on the path between colony 2 and colony 5 is the pair (colony 2, colony 3). But for colony 2 and colony 4, the closest pair with color <span class="color">2</span> is the pair (colony 3, colony 4).</p>
+<p>Suppose now that the current color <span class="color">2</span> of colony 3 changes to color <span class="color">3</span> as shown in Figure A.1 (b). Then there is no closest pair of colonies with color 2 on the path between colony 2 and colony 5 because only one colony has color <span class="color">2</span>. The closest pair with color <span class="color">2</span> for colony 2 and colony 4 becomes (colony 2, colony 4).</p>
+<p>Given colors of ant colonies, a tree structure of the ant nest, and an ordered list of update commands for the color change and query commands for the closest pair, write a program to find the closest pair of colonies with color $c$ between the two colonies $A$ and $B$ for each query $(A, B, c)$.</p>
+<table class="table table-bordered td-center">
+<tbody>
+<tr>
+<td><img alt="" src="images/preview" style="width: 153px; height: 164px;"/></td>
+<td><img alt="" src="images/preview_1" style="width: 153px; height: 164px;"/></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;">Figure A.1 An ant nest with five colonies. The numbers in orange represent colony colors.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>Your program is to read from standard input. The input starts with a line containing two integers, $n$ and $a$ ($2 ≤ n ≤ 100,000$, $2 ≤ q ≤ 100,000$), where $n$ is the number of ant colonies and $q$ is the number of update and query commands. Ant colonies are numbered from $1$ to $n$, and colors are identified with integers from $\{1, 2, \cdots , n\}$. The next line consists of $n$ positive integers representing colors for ant colonies, in order from colony $1$ to colony $n$. In the following $n-1$ lines, the $i$-th line contains a pair of integers $a_i$, $b_i$ ($1 ≤ a_i , b_i ≤ n$, $a_i ≠ b_i$) specifying the numbers of two ant colonies connected by a tunnel, which corresponds to an edge in the tree structure. In the following $q$ lines, the $i$-th line has a form of $(S, A, c)$ or $(S, A, B, c)$, where $S$ is a single uppercase character either ‘<code>U</code>’ or ‘<code>Q</code>’, representing the update and the query, respectively. In the case that $S =$ <code>U</code>, it has the form of $(S, A, c)$ which is an update command to change (update) the current color of colony $A$ to color $c$ ($1 ≤ A, c ≤ n$). In the case of $S =$ <code>Q</code>, it has the form of $(S, A, B, c)$ which is a query command to output the distance of the closest pair of colonies with color $c$ on the path between colony $A$ and colony $B$ ($1 ≤ A, B, c ≤ n$). These commands must be executed in the order given in the input.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>Your program is to write to standard output. For every query $(S, A, B, c)$ with $S =$ <code>Q</code>, print exactly one line containing the distance of the closest pair of colonies with color $c$ on the path between colonies $A$ and $B$ under the current status of the ant nest. If there is no pair with color $c$ between them, print <code>-1</code>.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 5
+1 2 2 2 1
+1 2
+3 1
+3 4
+3 5
+Q 2 5 2
+Q 2 4 2
+U 3 3
+Q 2 5 2
+Q 2 4 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+1
+-1
+3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">4 6
+2 1 1 1
+1 2
+1 3
+1 4
+Q 2 3 1
+Q 2 4 1
+Q 3 4 1
+U 1 1
+Q 2 3 1
+Q 2 4 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">2
+2
+2
+1
+1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>The first sample corresponds to Figure A.1.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 10573</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 10573</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>증가하는 수는 수의 각 자리가 증가하거나 같은 경우이다.</p>
+<p>예를 들어서, 다음 세 가지 수를 보자.</p>
+<ul>
+<li>123</li>
+<li>101</li>
+<li>1111000001111</li>
+</ul>
+<p>123은 1&lt;2&lt;3이므로 증가하는 수이다. 하지만 101은 1&gt;0&lt;1이고, 1111000001111은 1=1=1=1&gt;0=0=0=0=0&lt;1=1=1=1이므로 증가하는 수가 아니다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력은 테스트 케이스의 수로 시작한다.</p>
+<p>각 테스트 케이스에는 한 자연수만 있다. 자연수는 80자리 수를 넘지 않는다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>각 테스트 케이스별로 판단한다.</p>
+<p>수가 증가하는 수가 아니면, -1을 출력한다.</p>
+<p>그 수가 증가하는 수이면, 그 수보다 작은 증가하는 정수의 개수를 출력한다.</p>
+<p>각 테스트 케이스별 출력은 64-bit 길이여야 한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+11
+123
+101
+1111
+99999
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">10
+65
+-1
+220
+2001
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>모든 자리 수가 같으면, 증가하는 수이다.</p>
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjEwNTczIiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiXHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOCIsImRlc2NyaXB0aW9uIjoiPHA+XHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOFx1YjI5NCBcdWMyMThcdWM3NTggXHVhYzAxIFx1Yzc5MFx1YjlhY1x1YWMwMCBcdWM5OWRcdWFjMDBcdWQ1NThcdWFjNzBcdWIwOTggXHVhYzE5XHVjNzQwIFx1YWNiZFx1YzZiMFx1Yzc3NFx1YjJlNC48XC9wPlxyXG5cclxuPHA+XHVjNjA4XHViOTdjIFx1YjRlNFx1YzViNFx1YzExYywgXHViMmU0XHVjNzRjIFx1YzEzOCBcdWFjMDBcdWM5YzAgXHVjMjE4XHViOTdjIFx1YmNmNFx1Yzc5MC48XC9wPlxyXG5cclxuPHVsPlxyXG5cdDxsaT4xMjM8XC9saT5cclxuXHQ8bGk+MTAxPFwvbGk+XHJcblx0PGxpPjExMTEwMDAwMDExMTE8XC9saT5cclxuPFwvdWw+XHJcblxyXG48cD4xMjNcdWM3NDAgMSZsdDsyJmx0OzNcdWM3NzRcdWJiYzBcdWI4NWMgXHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOFx1Yzc3NFx1YjJlNC4gXHVkNTU4XHVjOWMwXHViOWNjIDEwMVx1Yzc0MCAxJmd0OzAmbHQ7MVx1Yzc3NFx1YWNlMCwgMTExMTAwMDAwMTExMVx1Yzc0MCAxPTE9MT0xJmd0OzA9MD0wPTA9MCZsdDsxPTE9MT0xXHVjNzc0XHViYmMwXHViODVjJm5ic3A7XHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOFx1YWMwMCBcdWM1NDRcdWIyYzhcdWIyZTQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWM3ODVcdWI4MjVcdWM3NDAgXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1Yzc1OCBcdWMyMThcdWI4NWMgXHVjMmRjXHVjNzkxXHVkNTVjXHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWFjMDEgXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1YzVkMFx1YjI5NCBcdWQ1NWMgXHVjNzkwXHVjNWYwXHVjMjE4XHViOWNjIFx1Yzc4OFx1YjJlNC4gXHVjNzkwXHVjNWYwXHVjMjE4XHViMjk0IDgwXHVjNzkwXHViOWFjIFx1YzIxOFx1Yjk3YyBcdWIxMThcdWM5YzAgXHVjNTRhXHViMjk0XHViMmU0LjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlx1YWMwMSBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHViY2M0XHViODVjIFx1ZDMxMFx1YjJlOFx1ZDU1Y1x1YjJlNC48XC9wPlxyXG5cclxuPHA+XHVjMjE4XHVhYzAwIFx1Yzk5ZFx1YWMwMFx1ZDU1OFx1YjI5NCBcdWMyMThcdWFjMDAgXHVjNTQ0XHViMmM4XHViYTc0LCAtMVx1Yzc0NCBcdWNkOWNcdWI4MjVcdWQ1NWNcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1YWRmOCBcdWMyMThcdWFjMDAgXHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOFx1Yzc3NFx1YmE3NCwgXHVhZGY4IFx1YzIxOFx1YmNmNFx1YjJlNCBcdWM3OTFcdWM3NDAgXHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzgxNVx1YzIxOFx1Yzc1OCBcdWFjMWNcdWMyMThcdWI5N2MgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LjxcL3A+XHJcblxyXG48cD5cdWFjMDEgXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1YmNjNCBcdWNkOWNcdWI4MjVcdWM3NDAgNjQtYml0IFx1YWUzOFx1Yzc3NFx1YzVlY1x1YzU3YyBcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IjxwPlx1YmFhOFx1YjRlMCBcdWM3OTBcdWI5YWMgXHVjMjE4XHVhYzAwIFx1YWMxOVx1YzczY1x1YmE3NCwgXHVjOTlkXHVhYzAwXHVkNTU4XHViMjk0IFx1YzIxOFx1Yzc3NFx1YjJlNC48XC9wPlxyXG4iLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IktvcmVhbiJ9LHsicHJvYmxlbV9pZCI6IjEwNTczIiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiUmFtcCBOdW1iZXIiLCJkZXNjcmlwdGlvbiI6IjxwPkEgUmFtcCBOdW1iZXIgaXMgYSBudW1iZXIgd2hvc2UgZGlnaXRzIG9ubHkgcmlzZSBvciBzdGF5IHRoZSBzYW1lOyB0aGV5IG5ldmVyIGZhbGwuPFwvcD5cclxuXHJcbjx1bD5cclxuXHQ8bGk+MTIzIGlzIGEgcmFtcCBudW1iZXIuPFwvbGk+XHJcblx0PGxpPjEwMSBpcyBub3QgYSByYW1wIG51bWJlci48XC9saT5cclxuXHQ8bGk+MTExMTAwMDAwMTExMSBpcyBub3QgYSByYW1wIG51bWJlci48XC9saT5cclxuPFwvdWw+XHJcblxyXG48cD5HaXZlbiBhIHBvc2l0aXZlIGludGVnZXIgbiwgaWYgaXQgaXMgYSByYW1wIG51bWJlciwgcHJpbnQgdGhlIG51bWJlciBvZiByYW1wIG51bWJlcnMgbGVzcyB0aGFuIGl0LiBJZiBpdCBpcyBub3QgYSByYW1wIG51bWJlciwgcHJpbnQgLTEuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5JbnB1dCB3aWxsIHN0YXJ0IHdpdGggYSBzaW5nbGUgbGluZSBnaXZpbmcgdGhlIG51bWJlciBvZiB0ZXN0IGNhc2VzLiBFYWNoIHRlc3QgY2FzZSB3aWxsIGJlIGEgc2luZ2xlIHBvc2l0aXZlIGludGVnZXIgb24gYSBzaW5nbGUgbGluZSwgd2l0aCB1cCB0byA4MCBkaWdpdHMuIFRoZSByZXN1bHQgd2lsbCBhbHdheXMgZml0IGludG8gYSA2NC1iaXQgbG9uZy48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5Gb3IgZWFjaCB0ZXN0IGNhc2UsIHByaW50IC0xIGlmIHRoZSBpbnB1dCBpcyBub3QgYSByYW1wIG51bWJlci4gUHJpbnQgdGhlIG51bWJlciBvZiByYW1wIG51bWJlcnMgbGVzcyB0aGFuIHRoZSBpbnB1dCB2YWx1ZSBpZiB0aGUgaW5wdXQgdmFsdWUgaXMgYSByYW1wIG51bWJlci48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

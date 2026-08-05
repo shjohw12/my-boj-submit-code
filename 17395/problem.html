@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 17395</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 17395</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>당신에게 자연수 <em>x</em><sub>0</sub>와 <em>N</em>이 주어졌다. 지금부터 당신은 이 자연수<em> x</em><sub>0</sub>를 <em>N</em>번의 '변환'을 통해 0으로 바꿀 것이다. 변환이란, 양의 정수를 이진법으로 표기하여, 1개 이상의 1을 0으로 바꾸는 작업이다. 예를 들어 9를 이진법으로 나타내면 1001<sub>(2)</sub>인데, 9는 0(<u>0</u>00<u>0</u><sub>(2)</sub>), 1(<u>0</u>001<sub>(2)</sub>), 또는 8(100<u>0</u><sub>(2)</sub>)로 변환될 수 있다. 바뀐 자릿수는 밑줄로 표기되었다. 여러분의 목표는 <em>x<sub>i</sub></em>를 변환하여 <em>x</em><sub><em>i</em>+1</sub>를 만드는 과정을 반복해, <em>x<sub>N</sub></em>을 0으로 만드는 것이다.</p>
+<p>위 조건을 만족하는 수열 <em>X</em> = <em>x</em><sub>0</sub>, <em>x</em><sub>1</sub>, <em>x</em><sub>2</sub>, ..., <em>x<sub>N</sub></em>는 존재하지 않을 수도 있지만, 여러 개가 존재할 수도 있다. 만약 존재한다면, 각 수열별로 인접한 원소들의 차들의 집합 <em>D</em>(<em>X</em>) = {<em>x</em><sub>0</sub>-<em>x</em><sub>1</sub>, <em>x</em><sub>1</sub>-<em>x</em><sub>2</sub>, ..., <em>x<sub>N</sub></em><sub>-1</sub>-<em>x</em><sub><em>N</em></sub>}를 정의하자. 이 집합의 원소들의 최대값과 최소값의 차이를 최소화하도록, 수열 <em>X</em>를 만들고자 한다. 즉, 가능한 모든 수열 <em>X<sub>i</sub></em> 중 (<em>D</em>(<em>X<sub>i</sub></em>)에 속한 원소의 최댓값 - <em>D</em>(<em>X<sub>i</sub></em>)에 속한 원소의 최솟값)이 최소가 되는 <em>X<sub>i</sub></em>를 찾고자 한다.</p>
+<p>이상해보일 수 있는 문제지만, 당신은 대답해야 한다. 과연 1초안에 답할 수 있을까?</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 변환할 자연수와 변환 횟수를 의미하는 두 자연수 <em>x</em><sub>0</sub>과 <em>N</em>이 공백으로 구분되어 주어진다. (1 ≤ <em>x</em><sub>0</sub> ≤ 10<sup>16</sup>, 1 ≤ <em>N</em> ≤ 50)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>만약 조건을 만족하는 수열이 존재하지 않으면 첫 번째 줄에 <code>-1</code>을 출력한다.</p>
+<p>조건을 만족하는 수열이 존재한다면, 수열의 원소를 의미하는 <em>N</em>개의 정수 <em>x</em><sub>1</sub>, <em>x</em><sub>2</sub>, ..., <em>x<sub>N</sub></em>을 공백으로 구분하여 출력한다.</p>
+<p>조건을 만족하는 수열이 여러 개 존재한다면, 아무 것이나 출력해도 좋다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">23 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">16 0
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>x<sub>0</sub> = 23 = 10111<sub>(2)</sub>, x<sub>1</sub> = 16 = 10<u>000</u><sub>(2)</sub>, x<sub>2</sub> = 0 = <u>0</u>0000<sub>(2)</sub> 로 수열을 구성하면 인접한 원소의 차의 최대값과 최소값의 차이는 16 - 7 = 9가 되며, 이보다 작게 만들 수 있는 방법은 존재하지 않는다. 또 다른 답으로는 x<sub>0</sub> = 23, x<sub>1</sub> = 7, x<sub>2</sub> = 0이 있다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">48 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">-1
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>주어진 조건을 만족하는 x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>, x<sub>4</sub>, x<sub>5</sub>는 존재하지 않는다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

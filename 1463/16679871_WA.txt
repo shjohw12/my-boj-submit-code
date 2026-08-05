@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+int a[1000000] = {0,};
+
+void init(int n, int prev)
+{
+    if ((n * 2 < 1000000) && (a[n * 2] == 0))  {
+        a[n * 2] = prev + 1;
+        init(n * 2, prev + 1);
+    }
+
+    if ((n * 3 < 1000000) && (a[n * 3] == 0)) {
+        a[n * 3] = prev + 1;
+        init(n * 3, prev + 1);
+    }
+}
+
+int count(int n)
+{
+    if (n == 1) return 0;
+
+    if (a[n]) return a[n];
+
+    int x = count(n - 1) + 1;
+
+    if (n % 3 == 0) {
+        int y = count(n / 3) + 1;
+
+        if (x > y) x = y;
+
+        return a[n] = x;
+    }
+
+    if (n % 2 == 0) {
+        int z = count(n / 2) + 1;
+
+        if (x > z) x = z;
+
+        return a[n] = x;
+    }
+
+    return a[n] = x;
+}
+
+int main()
+{
+    init(1, 0);
+
+    int n;
+    scanf("%d", &n);
+
+    printf("%d", count(n));
+
+    return 0;
+}

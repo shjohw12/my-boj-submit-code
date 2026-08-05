@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 21868</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 21868</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<blockquote>
+<p>$\displaystyle \lim_{x \to x_0} f(x) = L$ : For a given $\epsilon &gt; 0$, there exists a $\delta &gt; 0$ such that $0 &lt; \left| x- x_0 \right| &lt; \delta$, then $\left| f(x) - L \right| &lt; \epsilon$</p>
+</blockquote>
+<p>이공계 대학생들은 대학교에 입학하면 반드시 입실론-델타 논법을 배운다. 위의 식은 입실론-델타 논법을 이용한 극한의 정의다.</p>
+<p>21학번 신입생들이 수강하고 있는 연세대학교 공학수학 I의 2차 퀴즈가 저번 주에 있었다. 국렬이는 연세대학교 신입생들에게 극한의 정의에 관한 내용을 되새겨주기 위해서 이 문제를 출제했다.</p>
+<p>문제는 간단하다. 양수 $\epsilon$과 정수 $x_0$, 그리고 일차 이하의 다항함수 $f(x)$가 주어졌을 때, $\displaystyle \lim_{x \to x_0} f(x)$의 값인 $L$을 찾고, $\left| f(x) - L \right| &lt; \epsilon$을 만족하는 양수 $\delta$의 최댓값을 구해보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에는 양수 $\epsilon$을 분수로 표현했을 때의 분자와 분모가 공백으로 구분되어 주어진다. 각 분자와 분모는 $1$ 이상 $10\,000$ 이하의 자연수다.</p>
+<p>두 번째 줄에는 일차 이하의 다항함수 $f(x)$의 $x$의 계수와 상수가 공백으로 구분되어 주어진다. $x$의 계수와 상수는 $-10\,000$ 이상 $10\,000$ 이하의 정수다.</p>
+<p>마지막 줄에는 정수 $x_0$이 주어진다. ($-10,000 \le x_0 \le 10,000$)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫 번째 줄에 극한값 $L$을 출력한다.</p>
+<p>두 번째 줄에 양수 $\delta$의 최댓값을 분수로 표현했을 때의 분자와 분모를 공백으로 구분해서 출력한다. 해당 분수가 기약분수일 필요는 없으나, 분자와 분모는 $10^8$ 이하의 자연수여야 한다. 만약에 양수 $\delta$의 최댓값이 존재하지 않거나 최댓값을 분수로 표현했을 때의 분자, 분모를 $10^8$ 이하의 자연수로 표현할 수 없다면 <span style="color:#e74c3c;"><code>0 0</code></span>을 출력한다.</p>
+<p>답이 여러 가지 존재하는 경우, 그 중 하나만 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1 1
+1 1
+1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+1 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

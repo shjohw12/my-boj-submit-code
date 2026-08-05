@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 2231</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 2231</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>어떤 자연수 N이 있을 때, 그 자연수 N의 분해합은 N과 N을 이루는 각 자리수의 합을 의미한다. 어떤 자연수 M의 분해합이 N인 경우, M을 N의 생성자라 한다. 예를 들어, 245의 분해합은 256(=245+2+4+5)이 된다. 따라서 245는 256의 생성자가 된다. 물론, 어떤 자연수의 경우에는 생성자가 없을 수도 있다. 반대로, 생성자가 여러 개인 자연수도 있을 수 있다.</p>
+<p>자연수 N이 주어졌을 때, N의 가장 작은 생성자를 구해내는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 자연수 N(1 ≤ N ≤ 1,000,000)이 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 답을 출력한다. 생성자가 없는 경우에는 0을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">216
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">198
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjIyMzEiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWJkODRcdWQ1NzRcdWQ1NjkiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YzViNFx1YjVhNCBcdWM3OTBcdWM1ZjBcdWMyMTggTlx1Yzc3NCBcdWM3ODhcdWM3NDQgXHViNTRjLCBcdWFkZjggXHVjNzkwXHVjNWYwXHVjMjE4IE5cdWM3NTggXHViZDg0XHVkNTc0XHVkNTY5XHVjNzQwIE5cdWFjZmMgTlx1Yzc0NCBcdWM3NzRcdWI4ZThcdWIyOTQgXHVhYzAxIFx1Yzc5MFx1YjlhY1x1YzIxOFx1Yzc1OCBcdWQ1NjlcdWM3NDQgXHVjNzU4XHViYmY4XHVkNTVjXHViMmU0LiBcdWM1YjRcdWI1YTQgXHVjNzkwXHVjNWYwXHVjMjE4IE1cdWM3NTggXHViZDg0XHVkNTc0XHVkNTY5XHVjNzc0IE5cdWM3NzggXHVhY2JkXHVjNmIwLCBNXHVjNzQ0IE5cdWM3NTggXHVjMGRkXHVjMTMxXHVjNzkwXHViNzdjIFx1ZDU1Y1x1YjJlNC4gXHVjNjA4XHViOTdjIFx1YjRlNFx1YzViNCwgMjQ1XHVjNzU4IFx1YmQ4NFx1ZDU3NFx1ZDU2OVx1Yzc0MCAyNTYoPTI0NSsyKzQrNSlcdWM3NzQgXHViNDFjXHViMmU0LiBcdWI1MzBcdWI3N2NcdWMxMWMgMjQ1XHViMjk0IDI1Nlx1Yzc1OCBcdWMwZGRcdWMxMzFcdWM3OTBcdWFjMDAgXHViNDFjXHViMmU0LiBcdWJiM2NcdWI4NjAsIFx1YzViNFx1YjVhNCBcdWM3OTBcdWM1ZjBcdWMyMThcdWM3NTggXHVhY2JkXHVjNmIwXHVjNWQwXHViMjk0IFx1YzBkZFx1YzEzMVx1Yzc5MFx1YWMwMCBcdWM1YzZcdWM3NDQgXHVjMjE4XHViM2M0IFx1Yzc4OFx1YjJlNC4gXHViYzE4XHViMzAwXHViODVjLCBcdWMwZGRcdWMxMzFcdWM3OTBcdWFjMDAgXHVjNWVjXHViN2VjIFx1YWMxY1x1Yzc3OCBcdWM3OTBcdWM1ZjBcdWMyMThcdWIzYzQgXHVjNzg4XHVjNzQ0IFx1YzIxOCBcdWM3ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1Yzc5MFx1YzVmMFx1YzIxOCBOXHVjNzc0IFx1YzhmY1x1YzViNFx1Yzg0Y1x1Yzc0NCBcdWI1NGMsIE5cdWM3NTggXHVhYzAwXHVjN2E1IFx1Yzc5MVx1Yzc0MCBcdWMwZGRcdWMxMzFcdWM3OTBcdWI5N2MgXHVhZDZjXHVkNTc0XHViMGI0XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWM3OTFcdWMxMzFcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5cdWNjYWJcdWM5ZjggXHVjOTA0XHVjNWQwIFx1Yzc5MFx1YzVmMFx1YzIxOCBOKDEgJmxlOyBOICZsZTsgMSwwMDAsMDAwKVx1Yzc3NCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+XHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMCBcdWIyZjVcdWM3NDQgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LiBcdWMwZGRcdWMxMzFcdWM3OTBcdWFjMDAgXHVjNWM2XHViMjk0IFx1YWNiZFx1YzZiMFx1YzVkMFx1YjI5NCAwXHVjNzQ0IFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiIyMjMxIiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiRGlnaXQgR2VuZXJhdG9yIiwiZGVzY3JpcHRpb24iOiI8cD5Gb3IgYSBwb3NpdGl2ZSBpbnRlZ2VyIE4sIHRoZSBkaWdpdC1zdW0gb2YgTiBpcyBkZWZpbmVkIGFzIHRoZSBzdW0gb2YgTiBpdHNlbGYgYW5kIGl0cyBkaWdpdHMuIFdoZW4gTSBpcyB0aGUgZGlnaXRzdW0gb2YgTiwgd2UgY2FsbCBOIGEgZ2VuZXJhdG9yIG9mIE0uPFwvcD5cclxuXHJcbjxwPkZvciBleGFtcGxlLCB0aGUgZGlnaXQtc3VtIG9mIDI0NSBpcyAyNTYgKD0gMjQ1ICsgMiArIDQgKyA1KS4gVGhlcmVmb3JlLCAyNDUgaXMgYSBnZW5lcmF0b3Igb2YgMjU2LjxcL3A+XHJcblxyXG48cD5Ob3Qgc3VycHJpc2luZ2x5LCBzb21lIG51bWJlcnMgZG8gbm90IGhhdmUgYW55IGdlbmVyYXRvcnMgYW5kIHNvbWUgbnVtYmVycyBoYXZlIG1vcmUgdGhhbiBvbmUgZ2VuZXJhdG9yLiBGb3IgZXhhbXBsZSwgdGhlIGdlbmVyYXRvcnMgb2YgMjE2IGFyZSAxOTggYW5kIDIwNy48XC9wPlxyXG5cclxuPHA+WW91IGFyZSB0byB3cml0ZSBhIHByb2dyYW0gdG8gZmluZCB0aGUgc21hbGxlc3QgZ2VuZXJhdG9yIG9mIHRoZSBnaXZlbiBpbnRlZ2VyLjxcL3A+XHJcbiIsImlucHV0IjoiPHA+WW91ciBwcm9ncmFtIGlzIHRvIHJlYWQgZnJvbSBzdGFuZGFyZCBpbnB1dC4gVGhlIGlucHV0IGNvbnNpc3RzIG9mIFQgdGVzdCBjYXNlcy4gVGhlIG51bWJlciBvZiB0ZXN0IGNhc2VzIFQgaXMgZ2l2ZW4gaW4gdGhlIGZpcnN0IGxpbmUgb2YgdGhlIGlucHV0LiBFYWNoIHRlc3QgY2FzZSB0YWtlcyBvbmUgbGluZSBjb250YWluaW5nIGFuIGludGVnZXIgTiwgMSAmbGU7IE4gJmxlOyAxMDAsMDAwLjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPllvdXIgcHJvZ3JhbSBpcyB0byB3cml0ZSB0byBzdGFuZGFyZCBvdXRwdXQuIFByaW50IGV4YWN0bHkgb25lIGxpbmUgZm9yIGVhY2ggdGVzdCBjYXNlLiBUaGUgbGluZSBpcyB0byBjb250YWluIGEgZ2VuZXJhdG9yIG9mIE4gZm9yIGVhY2ggdGVzdCBjYXNlLiBJZiBOIGhhcyBtdWx0aXBsZSBnZW5lcmF0b3JzLCBwcmludCB0aGUgc21hbGxlc3QuIElmIE4gZG9lcyBub3QgaGF2ZSBhbnkgZ2VuZXJhdG9ycywgcHJpbnQgMC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

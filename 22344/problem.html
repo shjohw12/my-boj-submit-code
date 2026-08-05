@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 22344</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 22344</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>N개의 정점과 M개의 간선으로 구성된 무방향 단순 연결 그래프가 있다. 그래프의 정점들에는 1 이상 N 이하의 서로 다른 자연수 번호가 붙어 있고, 간선들에는 1 이상 M 이하의 서로 다른 자연수 번호가 붙어 있다.</p>
+<p>j (1 ≤ j ≤ M)번 간선은 a<sub>j</sub>번 정점과 b<sub>j</sub>번 정점을 연결하며, 정수 가중치 c<sub>j</sub>가 붙어 있다.</p>
+<p>당신은 모든 정점에 정수 가중치를 부여해야 한다. i (1 ≤ i ≤ N)번 정점에 부여할 가중치를 x<sub>i</sub>라고 하자.</p>
+<p>정점에 가중치를 부여하는 총 비용은 각 정점의 가중치의 절댓값의 합, 즉 |x<sub>1</sub>| + |x<sub>2</sub>| + · · · + |x<sub>N</sub>|과 같다.</p>
+<p>그래프의 균형이 맞으려면, 각 간선이 연결하고 있는 두 정점의 가중치의 합이 간선의 가중치와 같아야 한다. 즉, 모든 j (1 ≤ j ≤ M)에 대해, x<sub>a<sub>j</sub></sub> + x<sub>b<sub>j</sub></sub>이 c<sub>j</sub>와 같아야 한다.</p>
+<p>예를 들어, 아래와 같이 5개의 정점과 4개의 간선으로 이루어진 그래프를 생각하자. 그림에서 정점을 나타 내는 원 안에 적힌 수는 정점의 번호이고, 간선을 나타내는 선에 적힌 수는 간선에 붙은 가중치이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 132px; height: 249px;"/></p>
+<p>아래의 그림과 같이 각 정점에 [2, -7, 3, -5, 0]의 가중치를 부여해서, 각 간선이 연결하고 있는 두 정점의 가중치의 합이 간선의 가중치와 같게 할 수 있다. 아래 그림에서 정점을 나타내는 원 안에 적힌 수는 정점의 가중치이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 132px; height: 245px;"/></p>
+<p>총 비용은 |2| + | − 7| + |3| + | − 5| + |0| = 2 + 7 + 3 + 5 + 0 = 17이다. 총 비용을 17보다 작게 할 수 있는 방법은 없기 때문에, 위 방법은 총 비용을 최소화하는 방법이다.</p>
+<p>아래와 같이 각 정점에 [6, -3, -1, -9, 4]의 가중치를 부여해도 균형이 맞는 그래프가 되지만, 이 경우 총 비용은 17보다 큰 23이 되기 때문에 아래 방법은 총 비용을 최소화하는 방법이 아니다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_2" style="width: 132px; height: 251px;"/></p>
+<p>그래프의 균형이 맞도록 정점에 가중치를 부여하는 것이 <strong>가능한지 확인</strong>하고, 가능하다면 그 중 <strong>총 비용을 최소화</strong>하는 방법을 하나 구하는 프로그램을 작성하라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 N과 M이 순서대로 공백을 사이에 두고 주어진다.</p>
+<p>다음 M개의 줄에 각 간선에 대한 정보가 주어진다. 이 중 j (1 ≤ j ≤ M)번째 줄에는 세 정수 a<sub>j</sub>, b<sub>j</sub>, c<sub>j</sub>가 공백 하나씩을 사이로 두고 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>만약 그래프의 균형이 맞도록 정점에 정수 가중치를 부여하는 방법이 존재한다면:</p>
+<ul>
+<li>첫째 줄에 <code>Yes</code>를 출력한다. 출력은 대소문자를 구분하지 않는다.</li>
+<li>둘째 줄에 각 정점에 부여한 가중치를 나타내는 N개의 정수 x<sub>1</sub>, x<sub>2</sub>, . . ., x<sub>N</sub>을 공백 하나씩 사이에 두고 출력한다. 그래프의 균형이 맞도록 하면서 총 비용을 최소화하는 방법이 여럿 존재한다면, 그러한 방법들 가운데 어떤 것을 출력해도 된다.</li>
+</ul>
+<p>만약 그래프의 균형이 맞도록 정점에 정수 가중치를 부여하는 방법이 존재하지 않는다면:</p>
+<ul>
+<li>첫째 줄에 <code>No</code>를 출력한다. 출력은 대소문자를 구분하지 않는다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>2 ≤ N ≤ 100 000</li>
+<li>1 ≤ M ≤ 200 000</li>
+<li>모든 j (1 ≤ j ≤ M)에 대해:
+	<ul>
+<li>1 ≤ a<sub>j</sub> ≤ N, 1 ≤ b<sub>j</sub> ≤ N</li>
+<li>a<sub>j</sub> ≠ b<sub>j</sub>. 즉, 서로 같은 두 정점을 연결하는 간선은 없다.</li>
+<li>−1 000 000 ≤ c<sub>j</sub> ≤ 1 000 000</li>
+</ul>
+</li>
+<li>모든 j, k (1 ≤ j &lt; k ≤ M)에 대해, {a<sub>j</sub>, b<sub>j</sub>} ≠ {a<sub>k</sub>, b<sub>k</sub>}. 즉, 서로 다른 두 정점 쌍 (a, b)를 잇는 간선은 많아야 한 개 존재한다.</li>
+<li>그래프는 <strong>연결 그래프</strong>이다. 즉, 그래프에서 어떤 두 정점을 골라도, 간선들을 통해 두 정점을 직, 간접 적으로 잇는 경로가 존재한다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>6</td><td class="subtask-body"><p>N = 3, M = 3이고, 세 개의 간선은 1번과 2번, 2번과 3번, 3번과 1번 정점을 각각 잇고 있다.</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>10</td><td class="subtask-body"><p>N ≤ 1, 000이고, M = N − 1이고, j번 간선(1 ≤ j ≤ M)은 j번 정점과 j + 1번 정점을 잇고 있다.</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>11</td><td class="subtask-body"><p>M = N − 1이고, j번째 간선(1 ≤ j ≤ M)은 j번 정점과 j + 1번 정점을 잇고 있다.</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>12</td><td class="subtask-body"><p>M = N − 1이다.</p>
+</td></tr><tr data-subtask-id="5"><td>5</td><td>13</td><td class="subtask-body"><p>M = N이고, 모든 정점은 정확히 서로 다른 두 개의 간선과 이어져 있다.</p>
+</td></tr><tr data-subtask-id="6"><td>6</td><td>29</td><td class="subtask-body"><p>N ≤ 1 000이다.</p>
+</td></tr><tr data-subtask-id="7"><td>7</td><td>19</td><td class="subtask-body"><p>추가 제약 조건 없음.</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3 3
+1 2 5
+2 3 4
+3 1 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">Yes
+2 3 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">5 4
+1 3 5
+2 3 -4
+4 2 -12
+5 3 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">Yes
+2 -7 3 -5 0
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>노트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>|x|는 x &lt; 0이면 −x, x ≥ 0이면 x인 절댓값 기호이다.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

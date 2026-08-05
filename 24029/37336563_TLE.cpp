@@ -1,0 +1,397 @@
+/* pragma */
+#pragma GCC optimize("Ofast")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4,avx,avx2")
+#include<bits/stdc++.h>
+// #define int ll
+#define sz(x) int((x).size())
+#define all(x) (x).begin(),(x).end()
+using namespace std;
+using ll = long long;
+using pi = pair<int, int>;
+const int inf = 0x3f3f3f3f3f3f3f3f;
+const int minf = 0xc0c0c0c0c0c0c0c0;
+
+#ifdef LOCAL
+ostream &operator<<(ostream &os, pair<auto, auto> v) {
+    os << '(' << v.first << ' ' << v.second << ')';
+    return os;
+}
+ostream &operator<<(ostream &os, tuple<auto, auto, auto> v) {
+    os << '(' << get<0>(v) << ' ' << get<1>(v) << ' ' << get<2>(v) << ')';
+    return os;
+}
+ostream &operator<<(ostream &os, tuple<auto, auto, auto, auto> v) {
+    os << '(' << get<0>(v) << ' ' << get<1>(v) << ' ' << get<2>(v) << ' ' << get<3>(v) << ')';
+    return os;
+}
+ostream &operator<<(ostream &os, tuple<auto, auto, auto, auto, auto> v) {
+    os << '(' << get<0>(v) << ' ' << get<1>(v) << ' ' << get<2>(v) << ' ' << get<3>(v) << ' ' << get<4>(v) << ')';
+    return os;
+}
+ostream &operator<<(ostream &os, vector<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, deque<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, list<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, set<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, set<auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, multiset<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, multiset<auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, map<auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto [x, y] : v) {
+        if (flag) {
+            os << ", ";
+        }
+        flag = true;
+        os << x << ": " << y;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, map<auto, auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto [x, y] : v) {
+        if (flag) {
+            os << ", ";
+        }
+        flag = true;
+        os << x << ": " << y;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, unordered_set<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, unordered_multiset<auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto x : v) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << x;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, unordered_map<auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    for (auto [x, y] : v) {
+        if (flag) {
+            os << ", ";
+        }
+        flag = true;
+        os << x << ": " << y;
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, stack<auto> v) {
+    bool flag = false;
+    os << '[';
+    while (sz(v)) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << v.top();
+        v.pop();
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, queue<auto> v) {
+    bool flag = false;
+    os << '[';
+    while (sz(v)) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << v.front();
+        v.pop();
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, priority_queue<auto> v) {
+    bool flag = false;
+    os << '[';
+    while (sz(v)) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << v.top();
+        v.pop();
+    }
+    os << ']';
+    return os;
+}
+ostream &operator<<(ostream &os, priority_queue<auto, auto, auto> v) {
+    bool flag = false;
+    os << '[';
+    while (sz(v)) {
+        if (flag) {
+            os << ' ';
+        }
+        flag = true;
+        os << v.top();
+        v.pop();
+    }
+    os << ']';
+    return os;
+}
+void debug_out() { cerr << endl; }
+template<typename Head, typename... Tail>
+void debug_out(Head H, Tail... T) {
+    cerr << H;
+    if (sizeof...(T)) {
+        cerr << ", ";
+    }
+    debug_out(T...);
+}
+#define debug(...) cerr << #__VA_ARGS__ << " = ", debug_out(__VA_ARGS__)
+#else
+#define debug(...) 0xF
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+vector<int> adj[200200];
+
+
+int D = 0;
+int root = -1;
+
+void getd(int cur, int d = 0, int p = -1) {
+    if (d > D) {
+        D = d;
+        root = cur;
+    }
+
+    for (auto nxt : adj[cur]) {
+        if (nxt == p) {
+            continue;
+        }
+        getd(nxt, d + 1, cur);
+    }
+}
+
+int res[200200];
+
+
+unordered_set<int> se[200200];
+int delta[200200];
+
+
+void mmax(int &x, int y) {
+    x = max(x, y);
+}
+
+void solve(int cur, int p = -1) {
+    se[cur].insert(0);
+
+    unordered_map<int, int> cnt;
+
+    for (auto nxt : adj[cur]) {
+        if (nxt == p) {
+            continue;
+        }
+        solve(nxt, cur);
+
+        for (auto x : se[nxt]) {
+            int mx = ++cnt[x + delta[nxt] + 1];
+
+            mmax(res[2 * (x + delta[nxt] + 1)], mx);
+        }
+
+
+        if (sz(se[nxt]) < sz(se[cur])) {
+            for (auto x : se[nxt]) {
+                se[cur].insert(x + 1 + delta[nxt] - delta[cur]);
+            }
+        }
+        else {
+            for (auto x : se[cur]) {
+                se[nxt].insert(x - 1 + delta[cur] - delta[nxt]);
+            }
+            swap(se[cur], se[nxt]);
+            swap(delta[cur], delta[nxt]);
+
+            ++delta[cur];
+        }
+    }
+}
+
+
+
+signed main() {
+#ifdef LOCAL
+    freopen("debug.txt", "w", stderr);
+    freopen("output.txt", "w", stdout);
+#endif
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    cout << fixed << setprecision(20);
+
+
+
+
+    int n; cin >> n;
+    for (int i = 1; i < n; i++) {
+        int a, b; cin >> a >> b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+    }
+
+    getd(1);
+    assert(~root);
+
+    D = 0;
+    getd(root);
+
+    debug(D);
+
+    for (int i = 1; i <= n; i++) {
+        if (i <= D) {
+            res[i] = 2;
+        }
+        else {
+            res[i] = 1;
+        }
+    }
+
+
+    solve(1);
+
+    for (int i = 1; i <= n; i++) {
+        cout << res[i] << '\n';
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return 0;
+}

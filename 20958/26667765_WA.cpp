@@ -1,0 +1,72 @@
+#include<bits/stdc++.h>
+#define int long long
+#define sz(x) (int)(x).size()
+#define all(x) (x).begin(),(x).end()
+#define pb push_back
+#define mp make_pair
+#define mt make_tuple
+#define x first
+#define y second
+using namespace std;
+using pi = pair<int,int>;
+const int inf = 0x3f3f3f3f3f3f3f3f;
+const int minf = 0xc0c0c0c0c0c0c0c0;
+const int N = 1428571;
+
+int mindiv[N+5];
+int inv[N+5];
+
+signed main() {
+    ios::sync_with_stdio(0); cin.tie(0);
+    vector<int> prime; prime.pb(2);
+    inv[2] = 0;
+    for (int i=2; i<=N; i+=2) mindiv[i] = 2;
+    for (int i=3; i<=N; i+=2) {
+        if (mindiv[i]) continue;
+        inv[i] = sz(prime);
+        prime.pb(mindiv[i]=i);
+        for (int j=i*i; j<=N; j+=i*2) {
+            if (!mindiv[j]) mindiv[j] = i;
+        }
+    }
+    int n,m; cin>>n>>m;
+    int A[50050];
+    for (int i=1; i<=n; i++) {
+        cin>>A[i];
+        if (A[i]%7 || A[i]%49==0) {
+            cout<<-1<<'\n';
+            return 0;
+        }
+        A[i]/=7;
+    }
+    vector<int> v(n+5, 1);
+    vector<int> ddiv(sz(prime), 0);
+    int res = 0;
+    for (int i=1; i<=n; i++) {
+        while (v[i] > 1) {
+            int md = mindiv[v[i]];
+            while (v[i]%md==0) {
+                v[i]/=md;
+                --ddiv[inv[md]];
+            }
+        }
+        int cur = 1;
+        while (A[i] > 1) {
+            int md = mindiv[A[i]];
+            int cnt = 0;
+            while (A[i]%md==0) {
+                A[i]/=md;
+                ++cnt;
+            }
+            int dif = cnt - ddiv[inv[md]];
+            if (dif > 0) {
+                res += dif;
+                ddiv[inv[md]] += dif;
+            }
+            while (cnt--) cur *= md;
+        }
+        if (m+i <= n) v[m+i] = cur;
+    }
+    cout<<res<<'\n';
+    return 0;
+}

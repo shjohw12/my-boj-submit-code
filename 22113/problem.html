@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 22113</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 22113</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>창영이는 매일 버스를 이용해 출퇴근을 한다.</p>
+<p>창영이가 사는 도시에는 <em>N</em>개의 버스가 있고, <em>S</em>번 버스에서 <em>E</em>번 버스로 환승하기 위해서는 <em>A<sub>S,E</sub></em>원이 필요하다.</p>
+<p>창영이가 출근하기 위해 이용하는 <em>M</em>개의 버스가 환승하는 순서대로 주어지고, 모든 버스끼리의 환승 요금이 주어진다.</p>
+<p>창영이가 한 번 출근하는데 지불해야하는 <strong>환승 요금의 합</strong>을 구해보자. <strong>최초에 탑승할 때 지불하는 버스 요금은 제외</strong>한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 도시에 존재하는 버스의 개수 <em>N</em>, 창영이가 이용하는 버스의 개수 <em>M</em>이 주어진다.</p>
+<p>둘째 줄에 창영이가 이용하는 <em>M</em>개 버스의 번호가 순서대로 주어진다. 버스 번호는 중복되지 않는다.</p>
+<p>셋째 줄부터 <em>N</em>개의 줄에 걸쳐 버스의 환승 요금에 대한 정보가 주어진다. S번째 줄의 E번째 수는 <em>A<sub>S,E</sub></em>를 의미한다. <em>A<sub>S,E</sub></em>는 <em>A<sub>E,S</sub></em>와 다를 수 있다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>주어진 <em>M</em>개의 버스를 순서대로 환승하며 탑승했을 때 필요한 환승 요금의 총합을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>2 ≤ <em>N</em> ≤ 100</li>
+<li>1 ≤ <em>M</em> ≤ <em>N</em></li>
+<li>1 ≤ <em>A</em><sub><em>S,E</em></sub> ≤ 1,000 (1 ≤ <em>S, E</em> ≤ <em>N</em>)</li>
+<li>버스의 번호는 1 이상 <em>N</em> 이하의 자연수</li>
+<li>창영이는 같은 버스를 여러 번 이용하지 않는다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4 3
+3 1 2
+0 2 3 4
+5 0 7 8
+1 2 0 4
+5 6 7 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+long long a[1001] = {0,};
+
+long long f(int n)
+{
+    if (a[n]) return a[n];
+
+    return (a[n] = ((f(n - 1) % 10007) + (f(n - 2) % 10007)) % 10007);
+}
+
+int main()
+{
+    a[1] = 1;
+    a[2] = 2;
+
+    int n;
+    scanf("%d", &n);
+    printf("%d", f(n));
+
+    return 0;
+}

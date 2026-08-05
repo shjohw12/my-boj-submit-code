@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24514</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24514</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>수학과인 영진이는 연속하는 수를 좋아한다. 영진이는 아래와 같이 두 가지 수를 정의하였다.</p>
+<p>$X_K(N)$ : $1$부터 $N$까지의 연속하는 $K$진법 수를 이어 만든 수</p>
+<p>(ex. $X_3(2) = 12, X_3(4) = 121011, X_7(2) = 12, X_7(4) = 1234$)</p>
+<p>$YJ_K$ : $X_K(1)$부터 $X_K(10^{100})$까지의 수를 이어 만든 수</p>
+<p>(ex. $YJ_3 = X_3(1)X_3(2)X_3(3)X_3(4)\cdots = 1121210121011\cdots$, $YJ_7 = X_7(1)X_7(2)X_7(3)X_7(4)\cdots = 1121231234\cdots$)</p>
+<p>영진이는 수학과 신입생 환영회에 참가해 후배들에게 $YJ_K$의 $N$번째 자리에 오는 숫자를 맞히지 못하면 술을 마셔야 한다고 하였다.</p>
+<p>신입생 세원이는 살아서 집에 돌아가고 싶다. 세원이를 위해 $YJ_K$의 $N$번째 숫자를 찾아서 알려주자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 줄에 영진이의 질문 횟수 $T$와 $K$가 공백을 사이에 두고 주어진다. ($1 \le T &lt; 100, 2 \le K &lt; 10$)</p>
+<p>다음 줄부터 $T$개의 줄에 $N$이 주어진다. ($1 \le N &lt; 2\times10^{9}$)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>각 질문에서 $YJ_K$의 $N$번째 숫자를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2 7
+5
+6
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+3
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>$X_7(1) = 1, X_7(2) = 12, X_7(3) = 123, X_7(4) = 1234, X_7(5) = 12345$ </p>
+<p>$YJ_7 = X_7(1)X_7(2)X_7(3)X_7(4)X_7(5)\cdots = 112123123412345\cdots$</p>
+<p>$YJ_7$의 $5$번째 숫자는 $2$, $6$번째 숫자는 $3$이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2 3
+5
+6
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">2
+1
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>$X_3(1) = 1, X_3(2) = 12, X_3(3) = 1210, X_3(4) = 121011$</p>
+<p>$YJ_3 = X_3(1)X_3(2)X_3(3)X_3(4)\cdots = 1121210121011\cdots$</p>
+<p>$YJ_3$의 $5$번째 숫자는 $2$, $6$번째 숫자는 $1$이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">2 2
+3
+4
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">1
+0
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_3">
+<div class="problem-text" id="problem_sample_explain_3">
+<p>$X_2(1) = 1, X_2(2) = 110, X_2(3) = 11011, X_2(4) = 11011100$</p>
+<p>$YJ_2 = X_2(1)X_2(2)X_2(3)X_2(4)\cdots = 11101101111011100\cdots$</p>
+<p>$YJ_2$의 $3$번째 숫자는 $1$, $4$번째 숫자는 $0$이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

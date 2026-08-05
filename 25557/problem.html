@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25557</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25557</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>원욱이와 성제는 수 맞히기 게임을 하고 있다. 게임은 다음과 같이 진행된다.</p>
+<ol>
+<li>원욱이가 $x$ 이상 $y$ 이하의 정수 중에서 하나를 선택한다. 선택한 정수를 $k$라고 하자. 성제는 $x$와 $y$가 얼마인지는 알지만, $k$의 값은 모른다.</li>
+<li>성제가 $x$ 이상 $y$ 이하의 정수 중 하나를 부른다. 이것을 질문 $1$회로 간주한다. 만약 부른 정수가 $k$와 같다면 즉시 게임이 끝난다.</li>
+<li>성제가 부른 정수가 $k$와 다르다면 원욱이는 성제에게 부른 정수가 $k$보다 큰지 작은지 알려준다.</li>
+<li>게임이 끝날 때까지 2, 3번 과정을 반복한다.</li>
+</ol>
+<p>여러 번 게임을 한 후, 성제는 질문 횟수를 줄이기 위해 다음과 같은 전략을 세웠다.</p>
+<ul>
+<li>$k$가 될 수 있는 범위가 $a$ 이상 $b$ 이하일 때, 구간 $[\max(a,\lceil\frac{a+b}{2}-1\rceil),\min(b,\lfloor\frac{a+b}{2}+1\rfloor)]$에서 임의로 정수 하나를 뽑아서 그 수를 부른다. 구간에서 각각의 정수가 뽑힐 확률은 동일하다.</li>
+</ul>
+<p>여러분은 성제의 전략이 얼마나 효과가 있는지 알아내야 한다. 주어지는 $x$, $y$, $k$에 대하여 게임이 끝날 때까지 성제가 한 질문 횟수의 기댓값을 구하자!</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 게임의 횟수 $N$이 입력된다. $(1 \le N \le 100\,000)$</p>
+<p>다음 $N$개의 줄에는 각 게임에서 정해진 세 정수 $x$, $y$, $k$가 입력된다. $(-1\,200 \le x \le k \le y \le 1\,200)$</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>$N$개의 줄에 각 게임에서 성제가 한 질문 횟수의 기댓값을 하나씩 출력한다. 출력한 답과 정답의 절대/상대 오차가 $10^{-7}$ 이하이면 정답이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+2 6 3
+7 9 8
+-1 0 0
+4 8 4
+5 5 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2.1666666667
+2
+1.5
+2.4444444444
+1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

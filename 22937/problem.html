@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 22937</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 22937</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>중앙대학교 신입생 푸앙이는 기초컴퓨터프로그래밍 교수님의 과제로 소수점까지 계산해주는 계산기를 만들었다. 마감 1시간 전 푸앙이는 이 계산기가 소수점 아래 6번째 자리까지 밖에 정확하게 계산해주지 못한다는 것을 눈치챘다. 하지만 교수님은 소수점 아래 18번째 자리까지 계산하면 가산점을 준다고 하셨고 푸앙이는 이 가산점을 얻어 A+를 받고 싶어 한다.</p>
+<p>푸앙이를 도와 A+를 받을 수 있게 해주자!</p>
+<p>N개의 줄에 각각 2개의 소수가 주어진다.</p>
+<p>두 소수의 곱을 소수점 18번째 자리까지 정확하게 출력하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 N(1 ≤ N ≤1000)이 주어진다.</p>
+<p>둘째 줄부터 N개의 줄에는 소수 A, B(-4 ≤ A, B ≤ 4)가 주어진다.</p>
+<p>소수 A, B는 항상 소수점 9번째 자리까지 주어진다. ex) 1.000000000, -0.000000001</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>두 소수의 곱을 소수점 18번째 자리까지 정확하게 출력하시오.</p>
+<p>답은 항상 소수점 18번째 자리까지 출력해야 한다. ex) 1.000000000000000000</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+-2.191956222 -0.683960516
+-1.291834802 3.782364395
+-1.598010574 -2.335316422
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1.499211508648530552
+-4.886189959306674790
+3.731860335991846228
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">10
+-2.172553565 -1.244524445
+-1.657717583 -1.359125652
+2.966396874 -0.280475498
+-2.418245262 -1.999745225
+2.754341475 -1.176239263
+-1.354440277 -0.737219668
+3.677042302 -0.840169475
+-1.401401708 1.772821560
+0.408919935 -0.554763559
+3.867584500 2.556471486
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">2.703796019714396425
+2.253046490826739116
+-0.832001640500793252
+4.835874415563373950
+-3.239764586604332925
+0.998520011335768036
+-3.089338700424131450
+-2.484435162163224480
+-0.226853878486648665
+9.887369493945567000
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>0E-18 와 같은 지수 표기법(Exponential Notation)을 사용하지 않고 출력하는 것에 유의하시오.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

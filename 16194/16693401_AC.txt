@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int p[1001] = {0,};
+int a[1001] = {0,};
+
+int f(int n)
+{
+    if (n == 0) return 0;
+    if (a[n]) return a[n];
+
+    int min = 10001;
+
+    for (int i = 1; i <= n; i++) {
+        int tmp = f(n - i) + p[i];
+        if (tmp < min) min = tmp;
+    }
+
+    return a[n] = min;
+}
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+    for (int i = 1; i <= n; i++) {
+        scanf("%d", (p + i));
+    }
+
+    a[1] = p[1];
+    printf("%d", f(n));
+
+    return 0;
+}

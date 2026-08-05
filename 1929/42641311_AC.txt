@@ -1,0 +1,35 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let mn = lines[0].split(' ');
+
+let m = parseInt(mn[0]);
+let n = parseInt(mn[1]);
+
+const nPrime = new Array(1001001).fill(false);
+
+for (let i = 4; i < 1001001; i += 2) {
+    nPrime[i] = true;
+}
+
+for (let i = 3; i < 1001001; i += 2) {
+    if (nPrime[i]) {
+        continue;
+    }
+    for (let j = i * i; j < 1001001; j += i * 2) {
+        nPrime[j] = true;
+    }
+}
+
+let ans = '';
+
+nPrime[1] = true;
+
+for (let i = m; i <= n; i++) {
+    if (nPrime[i] == false) {
+        ans += parseInt(i) + '\n';
+    }
+}
+
+console.log(ans);

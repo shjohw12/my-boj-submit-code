@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 27232</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 27232</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>준석이는 청소 업체에 다니고 있다. 준석이가 청소할 장소는 $1$번부터 $N$번까지 차례로 번호가 붙은 일렬의 $N$개의 구역으로 나누어져 있다. $i$번 구역은 $i-1$번과 $i+1$번 구역과 인접해 있어, 두 인접한 구역 사이를 이동하려면 $1$만큼 걸어야 한다.</p>
+<p>각 구역에는 우선순위가 있다. $i$번 구역의 우선순위 $A_i$는 $1$이상 $N$이하의 정수로 이 값이 클수록 우선순위가 높다. 임의의 두 구역의 우선순위는 항상 다르다.</p>
+<p>준석이는 오늘 이 구역 중 $K$개의 구역을 먼저 청소하려고 한다. 단, 준석이가 청소하는 $K$개의 구역은 반드시 연속해야 한다. 또한 청소할 때 선택한 구역들 내에서는 우선순위가 높은 구역부터 낮은 구역 순서대로 이동하며 청소해야 한다.</p>
+<p>두 구역이 멀리 떨어져 있으면 이동하는 시간이 오래 걸리기 때문에, 준석이는 이동 거리의 합이 최소화되도록 연속한 $K$개의 구역을 선택하려고 한다. 이동 거리가 최소가 되도록 구역을 선택했을 때 총 이동 거리를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 청소할 구역의 길이 $N$과 오늘 청소할 구역의 개수 $K$가 공백으로 구분되어 주어진다.</p>
+<p>둘째 줄에 각 구역의 우선순위 $A_1,A_2,\cdots ,A_N$이 공백으로 구분되어 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>$K$개의 구역을 선택했을 때 가능한 총 이동 거리 중 최솟값을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$1\leq K\leq N\leq 500\, 000$</li>
+<li>$1\leq A_i\leq N$</li>
+<li>$i\neq j$ 이면 $A_i\neq A_j$이다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 3
+3 2 4 1 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">3
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<ul>
+<li>$1$번 구역부터 $3$번 구역까지 청소한다면 $3-1-2$ 순서로 이동하게 되고, 이동 거리는 $3$이다.</li>
+<li>$2$번 구역부터 $4$번 구역까지 청소한다면 $3-2-4$ 순서로 이동하게 되고, 이동 거리는 $3$이다.</li>
+<li>$3$번 구역부터 $5$번 구역까지 청소한다면 $5-3-4$ 순서로 이동하게 되고, 이동 거리는 $3$이다.</li>
+</ul>
+<p>모든 경우의 이동 거리가 $3$으로 동일하므로 정답은 $3$이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">8 4
+4 3 2 5 8 1 6 7
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">4
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<ul>
+<li>$1$번 구역부터 $4$번 구역까지 청소한다면 $4-1-2-3$ 순서로 이동하게 되고, 이동 거리는 $5$이다.</li>
+<li>$2$번 구역부터 $5$번 구역까지 청소한다면 $5-4-2-3$ 순서로 이동하게 되고, 이동 거리는 $4$이다.</li>
+<li>$3$번 구역부터 $6$번 구역까지 청소한다면 $5-4-3-6$ 순서로 이동하게 되고, 이동 거리는 $5$이다.</li>
+<li>$4$번 구역부터 $7$번 구역까지 청소한다면 $5-7-4-6$ 순서로 이동하게 되고, 이동 거리는 $7$이다.</li>
+<li>$5$번 구역부터 $8$번 구역까지 청소한다면 $5-8-7-6$ 순서로 이동하게 되고, 이동 거리는 $5$이다.</li>
+</ul>
+<p>이 중 $2$번 구역부터 $5$번 구역까지 청소하는 경우가 이동 거리가 가장 작으므로 정답은 $4$이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">3 1
+1 2 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">0
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

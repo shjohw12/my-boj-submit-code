@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 14970</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 14970</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>The programming contest named <em>Concours de Programmation Comtemporaine Interuniversitaire</em> (CPCI) has a judging system similar to that of ICPC; contestants have to submit correct outputs for two different inputs to be accepted as a correct solution. Each of the submissions should include the program that generated the output. A pair of submissions is judged to be a correct solution when, in addition to the correctness of the outputs, they include an identical program.</p>
+<p>Many contestants, however, do not stop including a different version of their programs in their second submissions, after modifying a single string literal in their programs representing the input file name, attempting to process different input. The organizers of CPCI are exploring the possibility of showing a special error message for such <em>close</em> submissions, indicating contestants what's wrong with such submissions. Your task is to detect such close submissions.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The input consists of at most 100 datasets, each in the following format.</p>
+<pre>
+<em>s</em><sub>1</sub> 
+<em>s</em><sub>2</sub> 
+</pre>
+<p>Each of <em>s</em><sub>1</sub> and <em>s</em><sub>2</sub> is a string written in a line, with the length between 1 and 200, inclusive. They are the first and the second submitted programs respectively. A program consists of lowercase letters (<code>a</code>, <code>b</code>, ..., <code>z</code>), uppercase letters (<code>A</code>, <code>B</code>, ..., <code>Z</code>), digits (<code>0</code>, <code>1</code>, ..., <code>9</code>), double quotes (<code>"</code>), and semicolons (<code>;</code>). When double quotes occur in a program, there are always even number of them.</p>
+<p>The end of the input is indicated by a line containing one ‘<code>.</code>’ (period).</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each dataset, print the judge result in a line.</p>
+<p>If the given two programs are identical, print <code>IDENTICAL</code>. If two programs differ with only one corresponding string literal, print <code>CLOSE</code>. Otherwise, print <code>DIFFERENT</code>. A string literal is a possibly empty sequence of characters between an odd-numbered occurrence of a double quote and the next occurrence of a double quote.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">print"hello";print123
+print"hello";print123
+read"B1input";solve;output;
+read"B2";solve;output;
+read"C1";solve;output"C1ans";
+read"C2";solve;output"C2ans";
+""""""""
+"""42"""""
+slow"program"
+fast"code"
+"super"fast"program"
+"super"faster"program"
+X""
+X
+I"S""CREAM"
+I"CE""CREAM"
+11"22"11
+1"33"111
+.
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">IDENTICAL
+CLOSE
+DIFFERENT
+CLOSE
+DIFFERENT
+DIFFERENT
+DIFFERENT
+CLOSE
+DIFFERENT
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

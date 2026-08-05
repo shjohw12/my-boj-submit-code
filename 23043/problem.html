@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23043</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23043</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p><strong>이 문제는 인터랙티브 문제입니다.</strong></p>
+<p>$N$개의 정점으로 이루어진 트리 $T$가 있다. 처음에 $T$의 간선들은 주어지지 않는다.</p>
+<p>여러분은 $T$의 간선들을 모두 알아내야 한다. 이를 위해 채점 시스템에 다음의 질의를 할 수 있다.</p>
+<ul>
+<li>자연수 $K$와 서로 다른 $K$개의 정점 $u_1$, $\cdots$, $u_K$를 선택한다. ($1 \le K \le N$)</li>
+</ul>
+<p>이 질의에 대해 채점 시스템은 다음 조건을 만족하는 정점 $v$의 개수를 알려준다.</p>
+<ul>
+<li>$u_i$와 $u_j$를 잇는 최단 경로 위에 $v$가 있도록 하는 $i$, $j$($1 \le i \le j \le K$)가 존재한다.</li>
+</ul>
+<p>질의를 $11\,111$회 이하로 사용해 모든 간선들을 알아내야 한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력의 첫 줄에 $T$의 정점의 수 $N$이 주어진다. $(2 \le N \le 1\,000)$</p>
+<p>이후 인터랙션이 시작된다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output" style="display: none;">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_interaction1">
+<div class="headline">
+<h2>질의를 하는 방법</h2>
+</div>
+<div class="problem-text" id="problem_custom_interaction1">
+<p>$T$의 간선들을 알아내기 위해 채점 시스템에 다음과 같은 질의를 할 수 있다.</p>
+<ul>
+<li>첫 줄에 $K$를 출력한다.</li>
+<li>다음 줄에 $u_1$, $\cdots$, $u_K$를 공백으로 구분하여 출력한다.</li>
+</ul>
+<p>출력 후에는 표준 출력 버퍼를 flush해 주어야 한다. 언어별로 표준 출력 버퍼를 flush하는 방법은 다음과 같다.</p>
+<ul>
+<li>C: <code>fflush(stdout)</code></li>
+<li>C++: <code>std::cout &lt;&lt; std::flush</code></li>
+<li>Java: <code>System.out.flush()</code></li>
+<li>Python: <code>sys.stdout.flush()</code></li>
+<li>Kotlin: <code>System.out.flush()</code></li>
+</ul>
+<p>각각의 질의 이후에는 채점 시스템이 질의에 대한 답을 줄 것이다. 표준 입력으로 정수 하나를 입력받아 질의의 답을 얻을 수 있다.</p>
+<p>단, 질의를 $11\,112$회 이상 사용했거나 잘못된 형식의 질의를 했다면 <strong>틀렸습니다</strong>를 받는다. 프로그램을 즉시 종료하지 않을 경우 다른 결과를 받을 수 있음에 유의하라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_interaction2">
+<div class="headline">
+<h2>알아낸 간선들을 출력하는 방법</h2>
+</div>
+<div class="problem-text" id="problem_custom_interaction2">
+<p>모든 간선들을 알아냈다면 이를 출력하고 프로그램을 종료해야 한다. 간선들을 출력하는 방법은 다음과 같다.</p>
+<ul>
+<li>첫째 줄에 <code>!</code>를 출력한다.</li>
+<li>다음 $(N-1)$개의 줄에 걸쳐 각 간선이 잇는 두 정점의 번호를 공백으로 구분하여 출력한다.</li>
+</ul>
+<p>$T$의 모든 간선들을 정확히 구했다면 <strong>맞았습니다</strong>를 받는다. 그렇지 않다면 <strong>틀렸습니다</strong>를 받는다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+
+
+3
+
+
+5
+
+
+2
+
+
+4
+
+
+3
+
+
+
+
+
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">
+
+2
+4 5
+
+3
+5 3 4
+
+2
+1 2
+
+3
+5 4 1
+
+3
+2 4 5
+
+!
+3 1
+2 4
+2 1
+5 2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

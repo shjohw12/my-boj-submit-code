@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25008</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25008</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>영어 소문자로 구성된 두 문자열 $A$와 $B$에 대해서 다음의 조건이 만족될 때, 두 문자열은 “<strong>사실상 같다</strong>”고 한다.</p>
+<ol>
+<li>$A$와 $B$의 길이가 같다.</li>
+<li>모든 가능한 정수 $i$와 $j$에 대해 $A$의 $i$번째와 $j$번째 글자가 같으면 $B$의 $i$번째와 $j$번째 글자도 같다.</li>
+<li>모든 가능한 정수 $i$와 $j$에 대해 $A$의 $i$번째와 $j$번째 글자가 다르면 $B$의 $i$번째와 $j$번째 글자도 다르다.</li>
+</ol>
+<p>예를 들어, $A = $<code>aba</code>와 $B = $<code>pqp</code>는 사실상 같은 문자열들이다. 하지만, $A = $<code>abca</code>와 $B =$<code>abcb</code>는 사실상 같은 문자열의 쌍이 아니다.</p>
+<p>문자열 $T$와 $P$를 받아서 $T$의 연속된 부분문자열들 중 $P$와 사실상 같은 부분문자열의 개수를 계산하는 프로그램을 작성하라.</p>
+<p>예를 들어, $T =$<code>abababbab</code>이고 $P =$<code>pqp</code>인 경우 $T$의 왼쪽부터 <code>aba</code>, <code>bab</code>, <code>aba</code>, <code>bab</code>, <code>bab</code>의 $5$개의 부분문자열이 $P$와 사실상 같은 것들임을 알 수 있다. 여러분은 다음 함수를 작성하여야 한다.</p>
+<ul>
+<li><code>int findP( char T [], char P [], int N, int M )</code> : <code>T</code>는 길이 <code>N+1</code>인 배열(문자열)이다. <code>P</code>는 길이 <code>M+1</code>인 배열이다. <code>T</code>와 <code>P</code>에는 각각 길이 <code>N</code>과 <code>M</code>인 영어 소문자 문자열이 저장되어 있다. <code>T</code>와 <code>P</code>의 마지막 위치에는 ‘<code>\0</code>’이 저장되어 있다. <code>findP</code>는 <code>T</code>의 연속된 부분문자열들 중 <code>P</code>와 사실상 같은 부분문자열의 개수를 리턴해야 한다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_implementation">
+<div class="headline">
+<h2>구현 세부사항</h2>
+</div>
+<div class="problem-text" id="problem_custom_implementation">
+<p>여러분은 <code>match.cpp</code>라는 이름의 정확히 하나의 파일을 제출해야 한다. 이 파일에는 다음의 함수 가 구현되어 있어야 한다.</p>
+<ul>
+<li><code>int findP( char T [], char P [], int N, int M )</code></li>
+</ul>
+<p>이 함수는 위에서 설명한 것과 같이 동작하여야 한다. 물론 다른 함수들을 만들어서 내부적으로 사용할 수 있다. 제출한 코드는 입출력을 수행하거나 다른 파일에 접근하여서는 안된다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_grader">
+<div class="headline">
+<h2>Grader 예시</h2>
+</div>
+<div class="problem-text" id="problem_custom_grader">
+<p>주어지는 grader는 다음과 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>line $1$: 문자열 $T$</li>
+<li>line $2$: 문자열 $P$</li>
+</ul>
+<p>주어진 grader는 여러분의 코드가 <code>findP()</code> 함수에서 리턴한 값을 한 줄에 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input" style="display: none;">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output" style="display: none;">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$1 ≤ N ≤ 1\,000\,000$, $1 ≤ M ≤ N$.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>8</td><td class="subtask-body"><p>$N = M$</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>5</td><td class="subtask-body"><p>$1 ≤ N ≤ 100$</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>12</td><td class="subtask-body"><p>$1 ≤ N ≤ 2\,000$</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>75</td><td class="subtask-body"><p>원래 제한 조건 이외의 추가적인 제한 조건이 없음</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_example">
+<div class="headline">
+<h2>입력 예</h2>
+</div>
+<div class="problem-text" id="problem_custom_example">
+<pre>
+abababbab
+pqp</pre>
+<p>위의 입력에서 여러분의 코드가 동작하는 방식에 따른 실행 예를 아래에 보인다.</p>
+<table class="table table-bordered th-center">
+<thead>
+<tr>
+<th>호출</th>
+<th>리턴 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>findP( "abababbab", "pqp", 9 , 3 )</code></td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="custom_attachment">
+<div class="headline">
+<h2>첨부</h2>
+</div>
+<div class="problem-text" id="problem_custom_attachment">
+<ul>
+<li><a href="https://upload.acmicpc.net/bec22081-5b00-4615-bbdb-cf4e216926ad/">match_public.tar</a></li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

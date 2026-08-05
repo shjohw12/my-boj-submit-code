@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 22348</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 22348</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>건물 옥상에 헬리콥터가 착륙할 수 있도록 헬기 착륙장을 만들려고 한다.</p>
+<ul>
+<li>헬기 착륙장은 아래와 같은 조건들을 모두 만족해야 한다.</li>
+<li>헬기 착륙장은 k (k ≥ 1)개의 동심원들로 구성된다.</li>
+<li>헬기 착륙장을 구성하는 각 원의 반지름은 1, 2, . . ., k (1 이상 k 이하의 서로 다른 자연수)이다.</li>
+<li>각 원의 둘레는 한 가지 색의 페인트로 색칠되어야 한다.</li>
+</ul>
+<p>헬기 착륙장의 크기란 동심원 중 반지름이 가장 큰 원의 반지름이며, 위의 조건에서 동심원의 개수 k와 같음을 알 수 있다.</p>
+<p>두 헬기 착륙장이 서로 다르다는 것은, 착륙장의 크기가 서로 다르거나, 크기는 같지만 동심원에 칠해진 색의 조합이 다른 것을 의미한다.</p>
+<p>반지름이 r인 원의 둘레를 색칠하기 위해서는 정확히 r통의 페인트가 필요하다.</p>
+<p>예를 들어, 빨강 페인트가 3통, 파랑 페인트가 4통 있을 때, 이 페인트를 이용하여 만들 수 있는 서로 다른 헬기 착륙장은 아래 그림에서 보인 것처럼 9가지가 있다. X 표시는 동심원의 중심을 나타낸다.</p>
+<table class="table table-bordered td-middle">
+<tbody>
+<tr>
+<td>크기: 1</td>
+<td><img alt="" src="images/preview" style="width: 334px; height: 40px;"/></td>
+</tr>
+<tr>
+<td>크기: 2</td>
+<td><img alt="" src="images/preview_1" style="width: 336px; height: 72px;"/></td>
+</tr>
+<tr>
+<td>크기: 3</td>
+<td><img alt="" src="images/preview_2" style="width: 338px; height: 106px;"/></td>
+</tr>
+</tbody>
+</table>
+<p>참고로, 크기가 3인 착륙장 중 아래 그림에서 보인 것처럼 그리려면 빨강 페인트 4=1+3통, 파랑 페인트 2통이 필요한데, 주어진 빨강 페인트 3통으로는 부족하므로 이와 같은 착륙장은 만들 수 없다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_3" style="width: 108px; height: 106px;"/></p>
+<p>현재 당신은 빨강 페인트 a통과 파랑 페인트 b통을 갖고 있다. 이들만을 이용해 만들 수 있는 서로 다른 헬기 착륙장의 개수를 10<sup>9</sup> + 7로 나눈 나머지를 구하는 프로그램을 작성하라.</p>
+<p>하나의 입력에서 T개의 테스트 케이스를 해결해야 한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에는 테스트 케이스의 수 T 가 주어진다.</p>
+<p>다음 T개의 줄에는 테스트 케이스들이 한 줄에 하나씩 주어진다. 각 줄에는 두 정수 a와 b가 공백 하나를 사이로 두고 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>각 테스트 케이스에 대해, 한 줄에 하나씩, 빨강 페인트 a통과 파랑 페인트 b통만을 이용해 만들 수 있는 서로 다른 헬기 착륙장의 수를 10<sup>9</sup> + 7로 나눈 나머지를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>1 ≤ T ≤ 10 000</li>
+<li>1 ≤ a, b ≤ 50 000</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>3</td><td class="subtask-body"><p>T = 1. a, b ≤ 6.</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>17</td><td class="subtask-body"><p>T = 1. a, b ≤ 100.</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>21</td><td class="subtask-body"><p>T = 1. a, b ≤ 1 000.</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>23</td><td class="subtask-body"><p>T = 1. a, b ≤ 5 000.</p>
+</td></tr><tr data-subtask-id="5"><td>5</td><td>26</td><td class="subtask-body"><p>T = 1.</p>
+</td></tr><tr data-subtask-id="6"><td>6</td><td>10</td><td class="subtask-body"><p>추가 제약 조건 없음.</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+3 4
+10 5
+7 12
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">9
+25
+40
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

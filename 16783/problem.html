@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 16783</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 16783</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>JOI Kingdom is famous for producing gold. In JOI Kingdom, once in every year, they use a bulldozer to mine gold.</p>
+<p>The land of JOI Kingdom is described as a plane with xy-coordinates. There are N spots in the land. The i-th spot (1 ≤ i ≤ N) is (X<sub>i</sub>, Y<sub>i</sub>). Each spot has either gold or rock, but not both.</p>
+<p>If the spot i has gold, when we mine it once, we obtain gold of value V<sub>i</sub>. If the spot i has rock, when we mine it once, we obtain rock. The cost to discard it is C<sub>i</sub>.</p>
+<p>We use a bulldozer for mining in the following way. First, we choose two parallel lines in the xy-plane. Then, we mine all gold and rock, once for each, in the area between two parallel lines (including gold or rock lying on them).</p>
+<p>The profit of JOI Kingdom is the total value of gold in the area for mining minus the total cost to discard rock in the same area. We want to maximize the profit of JOI Kingdom.</p>
+<p>Write a program which calculates the maximum profit of JOI Kingdom.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line of input contains an integer N, the number of spots where we can take gold or rock.</li>
+<li>The i-th line (1 ≤ i ≤ N) of the following N lines contains three space separated integers X<sub>i</sub>, Y<sub>i</sub>, W<sub>i</sub>.
+	<ul>
+<li>If W<sub>i</sub> ≥ 1, the i-th spot (X<sub>i</sub>, Y<sub>i</sub>) has gold. When we mine it once, we obtain gold of value V<sub>i</sub> = W<sub>i</sub>.</li>
+<li>If W<sub>i</sub> ≤ −1, the i-th spot (X<sub>i</sub>, Y<sub>i</sub>) has rock. When we mine it once, we obtain rock, and the cost to discard it is C<sub>i</sub> = −W<sub>i</sub>.</li>
+<li>W<sub>i</sub> ≠ 0 is satisfied.</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>Write one line to the standard output. The output contains the maximum profit of JOI Kingdom.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<p>All input data satisfy the following conditions.</p>
+<ul>
+<li>1 ≤ N ≤ 2 000.</li>
+<li>−1 000 000 000 ≤ X<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ N).</li>
+<li>−1 000 000 000 ≤ Y<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ N).</li>
+<li>1 ≤ |W<sub>i</sub>| ≤ 1 000 000 000.</li>
+<li>(X<sub>i</sub>, Y<sub>i</sub>) ≠ (X<sub>j</sub>, Y<sub>j</sub>) (1 ≤ i &lt; j ≤ N).</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask1">
+<div class="headline">
+<h2>서브태스크 1 (5점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask1">
+<ul>
+<li>N ≤ 100.</li>
+<li>Y<sub>i</sub> = 0 (1 ≤ i ≤ N). In other words, all spots lie on the x-axis.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask2">
+<div class="headline">
+<h2>서브태스크 2 (20점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask2">
+<ul>
+<li>N ≤ 100.</li>
+<li>No three distinct spots lie on a line.</li>
+<li>Let L be a line on the xy-plane passing through two distinct spots. Let L′ be another line, different from L, on the xy-plane passing through two distinct spots. Then, L and L′ are not parallel to each other.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask3">
+<div class="headline">
+<h2>서브태스크 3 (35점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask3">
+<ul>
+<li>No three distinct spots lie on a line.</li>
+<li>Let L be a line on the xy-plane passing through two distinct spots. Let L′ be another line, different from L, on the xy-plane passing through two distinct spots. Then, L and L′ are not parallel to each other.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask4">
+<div class="headline">
+<h2>서브태스크 4 (20점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask4">
+<ul>
+<li>No three distinct spots lie on a line.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask5">
+<div class="headline">
+<h2>서브태스크 5 (20점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask5">
+<p>There are no additional constraints.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+-5 5 -2
+2 5 10
+1 4 -2
+4 -5 4
+-2 2 7
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">19
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>In Sample Input 1, the positions of gold and rock in JOI Kingdom are as follows.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 468px; height: 479px;"/></p>
+<p>In this sample input, we can take gold or rock at the spots 2, 3, 4, 5. Then the profit of JOI Kingdom is 19. This is the maximum profit of JOI Kingdom.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">6
+0 0 6
+1 0 -2
+2 0 8
+0 1 -2
+1 1 5
+2 1 -2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">15
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>In Sample Input 2, the spots 1, 2, 3 lie on a line. Also, the spots 4, 5, 6 lie on a line.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">5
+0 0 2
+4 0 2
+3 2 -1
+1 2 2
+1 1 -1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">5
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_3">
+<div class="problem-text" id="problem_sample_explain_3">
+<p>In Sample Input 3, no three distinct spots lie on a line. Let L be a line passing through the spots 1 and 2, and let L′ be a line passing through the spots 3 and 4. Then, L and L′ are parallel to each other.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput4">
+<div class="headline">
+<h2>예제 입력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-4">2
+0 0 -1
+1 0 -1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput4">
+<div class="headline">
+<h2>예제 출력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-4">0
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_4">
+<div class="problem-text" id="problem_sample_explain_4">
+<p>It is possible to choose the area without any gold or rock. In Sample Input 4, the maximum profit is 0.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput5">
+<div class="headline">
+<h2>예제 입력 5
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-5" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-5">15
+10 3 30
+5 10 -17
+4 -5 14
+0 -3 -9
+-2 3 17
+6 9 -19
+-9 -6 -14
+-2 -3 10
+-3 -3 30
+8 1 -28
+9 -9 -5
+7 -5 -24
+-8 -10 5
+-7 2 20
+10 -3 -13
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput5">
+<div class="headline">
+<h2>예제 출력 5
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-5" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-5">107
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

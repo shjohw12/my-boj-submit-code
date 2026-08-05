@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23060</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23060</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>체스판의 세계에는 귀여운 백마인 백남이가 살고 있다. 백남이는 방학을 맞아 체스판 여행을 떠나려고 한다.</p>
+<p>백남이가 생각 중인 계획은 다음과 같은 규칙을 따른다.</p>
+<ul>
+<li>체스판의 총 크기는 $N\times N$이다.</li>
+<li>체스판에 있는 모든 칸을 방문해야 한다.</li>
+<li>같은 칸을 여러 번 방문할 수 있다. 하지만 칸을 방문한 총 횟수는 $2N^2$ 이하여야 한다.</li>
+<li>백남이가 이동하는 방법의 수는 8가지이며, 다음과 같다.</li>
+</ul>
+<p style="text-align: center;"><img alt="" src="images/preview" style="height: 500px; width: 500px;"><br/>
+ </img></p>
+<p>MBTI가 N(직관형)인 백남이는 모든 계획을 짜지 않고는 여행을 시작할 수 없다!</p>
+<p>계획 수립에 골머리를 앓고 있는 백남이를 도와 백남이의 여행 계획을 짜주자!</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 500px; height: 286px;"/><br/>
+ </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 줄에 격자판의 행의 수이자 열의 수인 $N$ 이 주어진다. ($1\leq N \leq 500$)</p>
+<p>둘째 줄에는 현재 백남이의 좌표를 나타내는 정수 r, c가 주어진다. 이는 r번째 행, c번째 열에 위치한 칸을 의미한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>만약 여행이 불가능하다고 판단되면, -1을 출력하고,</p>
+<p>여행이 가능하면, 첫째 줄에 칸을 방문한 총 횟수 $K$를 출력하고, 이후 $K$개의 줄에 한 줄에 하나씩 백남이가 방문한 칸의 좌표를 차례대로 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">25
+1 1
+3 2
+5 1
+4 3
+5 5
+3 4
+1 5
+2 3
+4 2
+2 1
+1 3
+2 5
+4 4
+5 2
+3 1
+1 2
+2 4
+4 5
+5 3
+4 1
+2 2
+1 4
+3 3
+5 4
+3 5
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">3
+2 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">-1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 29751</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 29751</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>양의 정수 $W$, $H$가 주어진다. 밑변의 길이가 $W$이고, 높이가 $H$인 삼각형의 넓이를 구하시오.</p>
+<p style="text-align:center;max-width:500px; margin: 0 auto"><img alt="" src="images/preview" style="height: auto; width: 500px;"/></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>정수 $W$, $H$가 공백으로 구분되어 주어진다. $(1 \le W, H \le 100)$</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>밑변의 길이가 $W$이고, 높이가 $H$인 삼각형의 넓이를 출력한다. <strong>넓이는 항상 소수점 아래 첫 번째 자리까지 출력한다.</strong></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">0.5
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">3.0
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjI5NzUxIiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiXHVjMGJjXHVhYzAxXHVkNjE1IiwiZGVzY3JpcHRpb24iOiI8cD5cdWM1OTFcdWM3NTggXHVjODE1XHVjMjE4ICRXJCwgJEgkXHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHViYzExXHViY2MwXHVjNzU4IFx1YWUzOFx1Yzc3NFx1YWMwMCAkVyRcdWM3NzRcdWFjZTAsIFx1YjE5Mlx1Yzc3NFx1YWMwMCAkSCRcdWM3NzggXHVjMGJjXHVhYzAxXHVkNjE1XHVjNzU4IFx1YjExM1x1Yzc3NFx1Yjk3YyBcdWFkNmNcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuXHJcbjxwIHN0eWxlPVwidGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjUwMHB4OyBtYXJnaW46IDAgYXV0b1wiPjxpbWcgYWx0PVwiXCIgc3JjPVwiaHR0cHM6XC9cL3VwbG9hZC5hY21pY3BjLm5ldFwvZjI0YWU1OTUtMTZhYy00NWU3LTljODYtNjAyMTZjN2JjN2E5XC8tXC9wcmV2aWV3XC9cIiBzdHlsZT1cImhlaWdodDogYXV0bzsgd2lkdGg6IDUwMHB4O1wiIFwvPjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHVjODE1XHVjMjE4ICRXJCwgJEgkXHVhYzAwIFx1YWNmNVx1YmMzMVx1YzczY1x1Yjg1YyBcdWFkNmNcdWJkODRcdWI0MThcdWM1YjQgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiAkKDEgXFxsZSBXLCBIIFxcbGUgMTAwKSQ8XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWJjMTFcdWJjYzBcdWM3NTggXHVhZTM4XHVjNzc0XHVhYzAwICRXJFx1Yzc3NFx1YWNlMCwgXHViMTkyXHVjNzc0XHVhYzAwICRIJFx1Yzc3OCBcdWMwYmNcdWFjMDFcdWQ2MTVcdWM3NTggXHViMTEzXHVjNzc0XHViOTdjIFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC4gPHN0cm9uZz5cdWIxMTNcdWM3NzRcdWIyOTQgXHVkNTZkXHVjMGMxIFx1YzE4Y1x1YzIxOFx1YzgxMCBcdWM1NDRcdWI3OTggXHVjY2FiIFx1YmM4OFx1YzlmOCBcdWM3OTBcdWI5YWNcdWFlNGNcdWM5YzAgXHVjZDljXHViODI1XHVkNTVjXHViMmU0LjxcL3N0cm9uZz48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiIyOTc1MSIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6IlRyaWFuZ2xlIiwiZGVzY3JpcHRpb24iOiI8cD5HaXZlbiB0aGUgcG9zaXRpdmUgaW50ZWdlcnMgJFckIGFuZCAkSCQsIGZpbmQgdGhlIGFyZWEgb2YgYSB0cmlhbmdsZSwgd2hlcmUgJFckIGFuZCAkSCQgYXJlIHRoZSBiYXNlIGFuZCBoZWlnaHQgb2YgdGhlIHRyaWFuZ2xlLjxcL3A+XHJcblxyXG48cCBzdHlsZT1cInRleHQtYWxpZ246Y2VudGVyO21heC13aWR0aDo1MDBweDsgbWFyZ2luOiAwIGF1dG9cIj48aW1nIGFsdD1cIlwiIHNyYz1cImh0dHBzOlwvXC91cGxvYWQuYWNtaWNwYy5uZXRcL2YyNGFlNTk1LTE2YWMtNDVlNy05Yzg2LTYwMjE2YzdiYzdhOVwvLVwvcHJldmlld1wvXCIgc3R5bGU9XCJoZWlnaHQ6IGF1dG87IHdpZHRoOiA1MDBweDtcIiBcLz48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlRoZSBpbnB1dCBjb250YWlucyBpbnRlZ2VycyAkVyQgYW5kICRIJCwgc2VwYXJhdGVkIGJ5IGEgc3BhY2UuJm5ic3A7JCgxIFxcbGUgVywgSCBcXGxlIDEwMCkkPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+UHJpbnQgdGhlIGFyZWEgb2YgYSB0cmlhbmdsZSwgd2hlcmUgJFckIGFuZCAkSCQgYXJlIHRoZSBiYXNlIGFuZCBoZWlnaHQgb2YgdGhlIHRyaWFuZ2xlLiA8c3Ryb25nPlRoZSBhcmVhIHNob3VsZCBhbHdheXMgYmUgcHJpbnRlZCB0byBvbmUgZGVjaW1hbCBwbGFjZS48XC9zdHJvbmc+PFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiRW5nbGlzaCJ9XQ==</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

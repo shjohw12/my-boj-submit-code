@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 35031</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 35031</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>정휘는 신년을 맞아 좋아하는 캐릭터가 나오는 영상을 보면서 휴식을 취하고 있다.</p>
+<p>정휘가 보고 있는 영상은 $L$ 프레임 길이로, 한 프레임당 하나의 장면이 재생된다. 따라서 영상은 $L$개의 장면으로 이루어져 있고, 이 장면들을 프레임 당 하나씩 연속해서 틀면 동영상이 재생된다. 이 중 $K$개의 장면에서는 영상의 캐릭터가 점프를 한다. 구체적으로, $p_1, p_2, \dots p_K$번째 장면에서 캐릭터가 점프한다.</p>
+<p>정휘는 영상이 너무 좋은 나머지, 영상의 무한 반복 버전을 찾아냈다. 거기에 더해, 이 버전은 영상의 캐릭터가 점프할 때마다 속도가 빨라진다!</p>
+<p>영상은 프레임 단위로 재생된다. 처음에는 1프레임에 1개의 장면이 재생된다. 그 이후 캐릭터가 점프하는 장면을 재생할 때마다, 속도는 2배, 3배, 4배... 로 빨라진다.</p>
+<p>예를 들어, 지금 영상이 5배속으로 재생되고 있다고 하자. 이 경우 영상은 1프레임에 5개의 장면을 재생하게 된다. 만약 이 5개 장면 중 2개에서 캐릭터가 점프를 한다면, 다음 프레임에는 7배속이 되어 1프레임에 7개의 장면을 재생하게 된다. 만약 배속이 충분히 빠르다면, 1프레임에 전체 영상을 여러 번 재생할 수 있음에 유의하라. </p>
+<p>영상의 어떤 지점에서 캐릭터가 점프하는지가 주어질 때, 영상을 총 $N$번 반복해서 재생하려면 몇 프레임이 걸리는지 출력하여라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 $N$, $L$, $K$가 공백을 사이에 두고 주어진다.</p>
+<p>두 번째 줄에 $p_1$, $p_2$, $\dots$, $p_K$가 공백을 사이에 두고 차례로 주어진다. </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>영상을 $N$번 재생하기 위해 필요한 최소 프레임 수를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>$1\le N\le 10^{12}$</li>
+<li>$1\le K\le L\le 10^6$</li>
+<li>$1\le p_1&lt;p_2&lt;\cdots &lt;p_K\le L$</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2 5 2
+2 5
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">6
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p style="text-align: center;"><img alt="" src="images/preview" style="height: 72px; width: 600px;"/></p>
+<p>1프레임에는 1번째 장면이, 2프레임에는 2번째 장면이 재생된다. 2번째 장면에서는 캐릭터가 점프를 하므로, 3프레임부터는 프레임당 2개의 장면이 재생된다. 따라서 3프레임에는 3번째와 4번째 장면이, 4프레임에는 5번째 장면과 (다시 처음으로 돌아와) 1번째 장면이 재생된다. 5번째 장면에서 캐릭터가 점프하므로, 그 다음 프레임인 5프레임부터는 프레임당 3개의 장면이 재생된다. 비슷하게 5프레임에 3개의 장면, 6프레임에 4개의 장면이 재생되며 이때까지 전체 영상이 총 2번 재생되었다. </p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>노트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

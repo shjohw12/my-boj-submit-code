@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 11962</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 11962</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Farmer John is trying to hire contractors to help rearrange his farm, but so far all of them have quit when they saw the complicated sequence of instructions FJ wanted them to follow. Left to complete the project by himself, he realizes that indeed, he has made the project perhaps more complicated than necessary. Please help him follow his instructions to complete the farm upgrade.</p>
+<p>FJ's farm consists of \(N\) fields in a row, conveniently numbered \(1 \ldots N\). In each field there can be any number of haybales. Farmer John's instructions contain three types of entries:</p>
+<p>1) Given a contiguous interval of fields, add a new haybale to each field.</p>
+<p>2) Given a contiguous interval of fields, determine the minimum number of haybales in a field within that interval.</p>
+<p>3) Given a contiguous interval of fields, count the total number of haybales inside that interval.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The first line contains two positive integers, \(N\) (\(1 \leq N \leq 200,000\)) and \(Q\) (\(1 \leq Q \leq 100,000\)).</p>
+<p>The next line contains \(N\) nonnegative integers, each at most 100,000, indicating how many haybales are initially in each field.</p>
+<p>Each of the next \(Q\) lines contains a single uppercase letter, either M, P or S, followed by either two positive integers \(A\) and \(B\) (\(1 \leq A \leq B \leq N\)), or three positive integers \(A\), \(B\), and \(C\) (\(1 \leq A \leq B \leq N\); \(1 \leq C \leq 100,000\)). There will be three positive integers if and only if the uppercase letter is P.</p>
+<p>If the letter is M, print the minimum number of haybales in the interval of fields from \(A \ldots B\).</p>
+<p>If the letter is P, put \(C\) new haybales in each field in the interval of fields from \(A \ldots B\).</p>
+<p>If the letter is S, print the total number of haybales found within interval of fields from \(A \ldots B\).</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>A line in the output should appear in response to every 'M' or 'S' entry in FJ's instructions.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">4 5
+3 1 2 4
+M 3 4
+S 1 3
+P 2 3 1
+M 3 4
+S 1 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+6
+3
+8
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

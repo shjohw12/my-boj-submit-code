@@ -1,0 +1,45 @@
+#include<bits/stdc++.h>
+#define int ll
+#define sz(x) int((x).size())
+#define all(x) (x).begin(),(x).end()
+using namespace std;
+using ll = long long;
+using pi = pair<int,int>;
+const int inf = 0x3f3f3f3f3f3f3f3f;
+const int minf = 0xc0c0c0c0c0c0c0c0;
+
+
+
+signed main() {
+    ios::sync_with_stdio(0); cin.tie(0);
+
+    int n; cin>>n;
+    vector<int> r(n), c(n);
+
+    for (int i=0; i<n; i++) cin>>r[i];
+    for (int i=0; i<n; i++) cin>>c[i];
+
+    if (accumulate(all(r), 0LL) != accumulate(all(c), 0LL)) {
+        cout<<-1<<'\n';
+        return 0;
+    }
+
+    vector<vector<int>> res(n, vector<int>(n));
+
+    for (int i=0; i<n; i++) {
+        int cur = r[i];
+        for (int j=0; j<n&&cur; j++) {
+            if (c[j]) {
+                res[i][j] = 1;
+                --cur, --c[j];
+            }
+        }
+    }
+
+    for (int i=0; i<n; i++) {
+        for (int j=0; j<n; j++) cout<<res[i][j];
+        cout<<'\n';
+    }
+
+    return 0;
+}

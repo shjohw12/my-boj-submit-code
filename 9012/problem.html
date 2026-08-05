@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 9012</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 9012</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>괄호 문자열(Parenthesis String, PS)은 두 개의 괄호 기호인 ‘(’ 와 ‘)’ 만으로 구성되어 있는 문자열이다. 그 중에서 괄호의 모양이 바르게 구성된 문자열을 올바른 괄호 문자열(Valid PS, VPS)이라고 부른다. 한 쌍의 괄호 기호로 된 “( )” 문자열은 기본 VPS 이라고 부른다. 만일 x 가 VPS 라면 이것을 하나의 괄호에 넣은 새로운 문자열 “(x)”도 VPS 가 된다. 그리고 두 VPS x 와 y를 접합(concatenation)시킨 새로운 문자열 xy도 VPS 가 된다. 예를 들어 “(())()”와 “((()))” 는 VPS 이지만 “(()(”, “(())()))” , 그리고 “(()” 는 모두 VPS 가 아닌 문자열이다. </p>
+<p>여러분은 입력으로 주어진 괄호 문자열이 VPS 인지 아닌지를 판단해서 그 결과를 YES 와 NO 로 나타내어야 한다. </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력 데이터는 표준 입력을 사용한다. 입력은 T개의 테스트 데이터로 주어진다. 입력의 첫 번째 줄에는 입력 데이터의 수를 나타내는 정수 T가 주어진다. 각 테스트 데이터의 첫째 줄에는 괄호 문자열이 한 줄에 주어진다. 하나의 괄호 문자열의 길이는 2 이상 50 이하이다. </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>출력은 표준 출력을 사용한다. 만일 입력 괄호 문자열이 올바른 괄호 문자열(VPS)이면 “YES”, 아니면 “NO”를 한 줄에 하나씩 차례대로 출력해야 한다. </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">6
+(())())
+(((()())()
+(()())((()))
+((()()(()))(((())))()
+()()()()(()()())()
+(()((())()(
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">NO
+NO
+YES
+NO
+YES
+NO
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">3
+((
+))
+())(()
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">NO
+NO
+NO
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjkwMTIiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWFkMDRcdWQ2MzgiLCJkZXNjcmlwdGlvbiI6IjxwPlx1YWQwNFx1ZDYzOCBcdWJiMzhcdWM3OTBcdWM1ZjQoUGFyZW50aGVzaXMgU3RyaW5nLCBQUylcdWM3NDAgXHViNDUwIFx1YWMxY1x1Yzc1OCBcdWFkMDRcdWQ2MzggXHVhZTMwXHVkNjM4XHVjNzc4ICZsc3F1bzsoJnJzcXVvOyBcdWM2NDAgJmxzcXVvOykmcnNxdW87IFx1YjljY1x1YzczY1x1Yjg1YyBcdWFkNmNcdWMxMzFcdWI0MThcdWM1YjQgXHVjNzg4XHViMjk0IFx1YmIzOFx1Yzc5MFx1YzVmNFx1Yzc3NFx1YjJlNC4gXHVhZGY4IFx1YzkxMVx1YzVkMFx1YzExYyBcdWFkMDRcdWQ2MzhcdWM3NTggXHViYWE4XHVjNTkxXHVjNzc0IFx1YmMxNFx1Yjk3NFx1YWM4YyBcdWFkNmNcdWMxMzFcdWI0MWMgXHViYjM4XHVjNzkwXHVjNWY0XHVjNzQ0IFx1YzYyY1x1YmMxNFx1Yjk3OCBcdWFkMDRcdWQ2MzggXHViYjM4XHVjNzkwXHVjNWY0KFZhbGlkIFBTLCBWUFMpXHVjNzc0XHViNzdjXHVhY2UwIFx1YmQ4MFx1Yjk3OFx1YjJlNC4gXHVkNTVjIFx1YzMwZFx1Yzc1OCBcdWFkMDRcdWQ2MzggXHVhZTMwXHVkNjM4XHViODVjIFx1YjQxYyAmbGRxdW87KCApJnJkcXVvOyBcdWJiMzhcdWM3OTBcdWM1ZjRcdWM3NDAgXHVhZTMwXHViY2Y4IFZQUyBcdWM3NzRcdWI3N2NcdWFjZTAgXHViZDgwXHViOTc4XHViMmU0LiBcdWI5Y2NcdWM3N2MgeCBcdWFjMDAgVlBTIFx1Yjc3Y1x1YmE3NCBcdWM3NzRcdWFjODNcdWM3NDQgXHVkNTU4XHViMDk4XHVjNzU4IFx1YWQwNFx1ZDYzOFx1YzVkMCBcdWIxMjNcdWM3NDAgXHVjMGM4XHViODVjXHVjNmI0IFx1YmIzOFx1Yzc5MFx1YzVmNCAmbGRxdW87KHgpJnJkcXVvO1x1YjNjNCBWUFMgXHVhYzAwIFx1YjQxY1x1YjJlNC4gXHVhZGY4XHViOWFjXHVhY2UwIFx1YjQ1MCBWUFMgeCBcdWM2NDAgeVx1Yjk3YyBcdWM4MTFcdWQ1NjkoY29uY2F0ZW5hdGlvbilcdWMyZGNcdWQwYTggXHVjMGM4XHViODVjXHVjNmI0IFx1YmIzOFx1Yzc5MFx1YzVmNCB4eVx1YjNjNCBWUFMgXHVhYzAwIFx1YjQxY1x1YjJlNC4gXHVjNjA4XHViOTdjIFx1YjRlNFx1YzViNCAmbGRxdW87KCgpKSgpJnJkcXVvO1x1YzY0MCAmbGRxdW87KCgoKSkpJnJkcXVvOyBcdWIyOTQgVlBTIFx1Yzc3NFx1YzljMFx1YjljYyAmbGRxdW87KCgpKCZyZHF1bzssICZsZHF1bzsoKCkpKCkpKSZyZHF1bzsgLCBcdWFkZjhcdWI5YWNcdWFjZTAgJmxkcXVvOygoKSZyZHF1bzsgXHViMjk0IFx1YmFhOFx1YjQ1MCBWUFMgXHVhYzAwIFx1YzU0NFx1YjJjYyBcdWJiMzhcdWM3OTBcdWM1ZjRcdWM3NzRcdWIyZTQuJm5ic3A7PFwvcD5cclxuXHJcbjxwPlx1YzVlY1x1YjdlY1x1YmQ4NFx1Yzc0MCBcdWM3ODVcdWI4MjVcdWM3M2NcdWI4NWMgXHVjOGZjXHVjNWI0XHVjOWM0IFx1YWQwNFx1ZDYzOCBcdWJiMzhcdWM3OTBcdWM1ZjRcdWM3NzQgVlBTIFx1Yzc3OFx1YzljMCBcdWM1NDRcdWIyY2NcdWM5YzBcdWI5N2MgXHVkMzEwXHViMmU4XHVkNTc0XHVjMTFjIFx1YWRmOCBcdWFjYjBcdWFjZmNcdWI5N2MgWUVTIFx1YzY0MCBOTyBcdWI4NWMgXHViMDk4XHVkMGMwXHViMGI0XHVjNWI0XHVjNTdjIFx1ZDU1Y1x1YjJlNC4mbmJzcDs8XC9wPlxyXG4iLCJpbnB1dCI6IjxwPlx1Yzc4NVx1YjgyNSBcdWIzNzBcdWM3NzRcdWQxMzBcdWIyOTQgXHVkNDVjXHVjOTAwIFx1Yzc4NVx1YjgyNVx1Yzc0NCBcdWMwYWNcdWM2YTlcdWQ1NWNcdWIyZTQuIFx1Yzc4NVx1YjgyNVx1Yzc0MCBUXHVhYzFjXHVjNzU4IFx1ZDE0Y1x1YzJhNFx1ZDJiOCBcdWIzNzBcdWM3NzRcdWQxMzBcdWI4NWMgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiBcdWM3ODVcdWI4MjVcdWM3NTggXHVjY2FiIFx1YmM4OFx1YzlmOCBcdWM5MDRcdWM1ZDBcdWIyOTQgXHVjNzg1XHViODI1IFx1YjM3MFx1Yzc3NFx1ZDEzMFx1Yzc1OCBcdWMyMThcdWI5N2MgXHViMDk4XHVkMGMwXHViMGI0XHViMjk0IFx1YzgxNVx1YzIxOCBUXHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHVhYzAxIFx1ZDE0Y1x1YzJhNFx1ZDJiOCBcdWIzNzBcdWM3NzRcdWQxMzBcdWM3NTggXHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMFx1YjI5NCBcdWFkMDRcdWQ2MzggXHViYjM4XHVjNzkwXHVjNWY0XHVjNzc0IFx1ZDU1YyBcdWM5MDRcdWM1ZDAgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiBcdWQ1NThcdWIwOThcdWM3NTggXHVhZDA0XHVkNjM4IFx1YmIzOFx1Yzc5MFx1YzVmNFx1Yzc1OCBcdWFlMzhcdWM3NzRcdWIyOTQgMiBcdWM3NzRcdWMwYzEgNTAgXHVjNzc0XHVkNTU4XHVjNzc0XHViMmU0LiZuYnNwOzxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPlx1Y2Q5Y1x1YjgyNVx1Yzc0MCBcdWQ0NWNcdWM5MDAgXHVjZDljXHViODI1XHVjNzQ0IFx1YzBhY1x1YzZhOVx1ZDU1Y1x1YjJlNC4gXHViOWNjXHVjNzdjIFx1Yzc4NVx1YjgyNSBcdWFkMDRcdWQ2MzggXHViYjM4XHVjNzkwXHVjNWY0XHVjNzc0IFx1YzYyY1x1YmMxNFx1Yjk3OCBcdWFkMDRcdWQ2MzggXHViYjM4XHVjNzkwXHVjNWY0KFZQUylcdWM3NzRcdWJhNzQgJmxkcXVvO1lFUyZyZHF1bzssIFx1YzU0NFx1YjJjOFx1YmE3NCAmbGRxdW87Tk8mcmRxdW87XHViOTdjIFx1ZDU1YyBcdWM5MDRcdWM1ZDAgXHVkNTU4XHViMDk4XHVjNTI5IFx1Y2MyOFx1Yjg0MFx1YjMwMFx1Yjg1YyBcdWNkOWNcdWI4MjVcdWQ1NzRcdWM1N2MgXHVkNTVjXHViMmU0LiZuYnNwOzxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IktvcmVhbiJ9LHsicHJvYmxlbV9pZCI6IjkwMTIiLCJwcm9ibGVtX2xhbmciOiIxIiwidGl0bGUiOiJQYXJlbnRoZXNpcyIsImRlc2NyaXB0aW9uIjoiPHA+UGFyZW50aGVzaXMgU3RyaW5nIChQUykgY29uc2lzdHMgb2YgdHdvIHBhcmVudGhlc2lzIHN5bWJvbHMgJmxzcXVvOygmcnNxdW87IGFuZCAmbHNxdW87KSZyc3F1bzsgb25seS4gSW4gcGFyZW50aGVzaXMgc3RyaW5ncywgc29tZSBzdHJpbmdzIGFyZSBjYWxsZWQgYSB2YWxpZCBQUyAoc2hvcnRseSwgVlBTKS4gTGV0IHVzIGdpdmUgdGhlIGZvcm1hbCBkZWZpbml0aW9uIG9mIFZQUy4gQSBzaW5nbGUgJmxkcXVvOyggKSZyZHF1bzsgaXMgYSBtZW1iZXIgb2YgVlBTLCBjYWxsZWQgdGhlIGJhc2UgVlBTLiBMZXQgeCBhbmQgeSBiZSBhIG1lbWJlciBvZiBWUFMuIFRoZW4gJmxkcXVvOyh4KSZyZHF1bzssIGEgVlBTIHdoaWNoIGVuY2xvc2VzIGEgVlBTIHggd2l0aCBhIHNpbmdsZSBwYWlyIG9mIHBhcmVudGhlc2lzLCBpcyBhbHNvIGEgbWVtYmVyIG9mIFZQUy4gQW5kIHh5LCB0aGUgY29uY2F0ZW5hdGlvbiBvZiB0d28gVlBTIHggYW5kIHksIGlzIGEgbWVtYmVyIG9mIFZQUy4gRm9yIGV4YW1wbGUsICZsZHF1bzsoKCkpKCkmcmRxdW87IGFuZCAoKCgpKSkmcmRxdW87IGFyZSBhbGwgVlBTLCBidXQgJmxkcXVvOygoKSgmcmRxdW87LCAmbGRxdW87KCgpKSgpKSkmcmRxdW87IGFuZCAmbGRxdW87KCgpJnJkcXVvOyBhcmUgbm90IFZQUy4gWW91IGFyZSBnaXZlbiBhIHNldCBvZiBQUy4gWW91IHNob3VsZCBkZWNpZGUgaWYgdGhlIGlucHV0IHN0cmluZyBpcyBWUFMgb3Igbm90LiZuYnNwOzxcL3A+XHJcbiIsImlucHV0IjoiPHA+WW91ciBwcm9ncmFtIGlzIHRvIHJlYWQgZnJvbSBzdGFuZGFyZCBpbnB1dC4gVGhlIGlucHV0IGNvbnNpc3RzIG9mIFQgdGVzdCBjYXNlcy4gVGhlIG51bWJlciBvZiB0ZXN0IGNhc2VzIFQgaXMgZ2l2ZW4gaW4gdGhlIGZpcnN0IGxpbmUgb2YgdGhlIGlucHV0LiBUaGVuIFBTJnJzcXVvO3MgYXJlIGdpdmVuIGluIHRoZSBmb2xsb3dpbmcgVCBsaW5lcyBvbmUgYnkgb25lLiBUaGUgbGVuZ3RoIG9mIGVhY2ggUFMgaXMgYmV0d2VlbiAyIGFuZCA1MCwgaW5jbHVzaXZlbHkuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+WW91ciBwcm9ncmFtIGlzIHRvIHdyaXRlIHRvIHN0YW5kYXJkIG91dHB1dC4gUHJpbnQgdGhlIHJlc3VsdCBpbiBlYWNoIGxpbmUuIElmIHRoZSBpbnB1dCBzdHJpbmcgaXMgYSBWUFMsIHRoZW4gcHJpbnQgJmxkcXVvO1lFUyZyZHF1bzsuIE90aGVyd2lzZSBwcmludCAmbGRxdW87Tk8mcmRxdW87LiZuYnNwOzxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

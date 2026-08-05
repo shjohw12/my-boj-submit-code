@@ -1,0 +1,60 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let nm = lines[0].split(' ').map(x => parseInt(x));
+
+let n = nm[0];
+let m = nm[1];
+
+
+let ans = 100;
+
+for (let i = 1; i <= n; i++) {
+
+
+    for (let j = 0; j < m; j++) {
+        if (i + 8 - 1 >= n + 1 || j + 8 - 1 >= m) {
+            continue;
+        }
+
+        let cnt = 0;
+
+        for (let ii = i; ii <= i + 8 - 1; ii++) {
+
+            let sw = (ii - i) % 2 ? 'B' : 'W';
+
+            for (let jj = j; jj <= j + 8 - 1; jj++) {
+
+                cnt += sw != lines[ii][jj];
+
+
+
+                sw = sw == 'B' ? 'W' : 'B';
+            }
+
+        }
+
+        ans = Math.min(ans, cnt);
+
+        cnt = 0;
+
+        for (let ii = i; ii <= i + 8 - 1; ii++) {
+
+            let sw = (ii - i) % 2 ? 'W' : 'B';
+
+            for (let jj = j; jj <= j + 8 - 1; jj++) {
+
+                cnt += sw != lines[ii][jj];
+
+                sw = sw == 'B' ? 'W' : 'B';
+
+            }
+
+        }
+
+        ans = Math.min(ans, cnt);
+    }
+}
+
+console.log(ans);

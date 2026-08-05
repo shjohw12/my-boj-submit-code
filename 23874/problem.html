@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23874</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23874</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Bessie the cow enjoys arts and crafts. In her free time, she has made $N$ ($1\le N\le 50$) bracelets, conveniently numbered $1 \ldots N$. The $i$th bracelet is painted color $i$ out of a set of $N$ different colors. After constructing the bracelets, Bessie placed them on a table for display (which we can think of as the 2D plane). She was careful to arrange the bracelets to satisfy the following three conditions:</p>
+<ol>
+<li>Every bracelet was a single closed polygonal chain -- a series of vertices (points) connected sequentially by line segments, where the first and last points are the same (Feel welcome to consult the wikipedia page for more detail: <a href="https://en.wikipedia.org/wiki/Polygonal_chain">polygonal chain</a>),</li>
+<li>No bracelet intersected itself (this corresponds to a "simple" polygonal chain); and</li>
+<li>No two bracelets intersected.</li>
+</ol>
+<p>Unfortunately, right after Bessie arranged the bracelets in such a careful manner, Farmer John drove by in his tractor, shaking the table and causing the bracelets to shift around and possibly break into multiple (not necessarily closed or simple) polygonal chains! Afterward, Bessie wanted to check whether the three conditions above still held. However, it was dark, so she couldn't see the bracelets anymore.</p>
+<p>Fortunately, Bessie had a flashlight. She chose $M$ ($1\le M\le 50$) vertical lines $x=1, x=2, \ldots, x=M$ and for each line, she swept the beam of the flashlight along that line from $y=-\infty$ to $y=\infty$, recording the colors of all bracelets she saw in the order they appeared. Luckily, no beam crossed over any vertex of any polygonal chain or two line segments at the same time. Furthermore, for each beam, every color that appeared appeared exactly twice.</p>
+<p>Can you help Bessie use this information to determine whether it is possible that the bracelets still satisfy all three of the conditions above?</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>Each input case contains $T$ sub-cases ($1 \leq T \leq 50$) that must all solved independently to solve the full input case. Consecutive test cases are separated by newlines.</p>
+<p>The first line of the input contains $T$. Each of the $T$ sub-test cases then follow.</p>
+<p>The first line of each sub-test case contains two integers $N$ and $M$. Each sub-test case then contains $M$ additional lines. For each $i$ from $1$ to $M$, the $i$-th additional line contains an integer $k_i$ ($0\le k_i\le 2N$, $k_i$ even), followed by $k_i$ integers $c_{i1}, c_{i2},\ldots, c_{ik_i}$ ($c_{ij}\in [1,N]$, every $c_{ij}$ appears zero or two times). This means that when Bessie swept her flashlight from $(i,-\infty)$ to $(i,\infty)$, she encountered the colors $c_{i1}, c_{i2},\ldots, c_{ik_i}$ in that order.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each sub-test case, print YES if it is possible for the three conditions above to be satisfied. Otherwise, print NO.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+
+1 2
+2 1 1
+2 1 1
+
+1 3
+2 1 1
+0
+2 1 1
+
+2 1
+4 1 2 1 2
+
+4 2
+6 1 2 2 3 3 1
+6 1 2 4 4 2 1
+
+2 2
+4 1 1 2 2
+4 2 2 1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">YES
+NO
+NO
+YES
+NO
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>An example of a feasible bracelet configuration for the first sub-case is:</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 300px; height: 294px;"/></p>
+<p>For the fourth sub-case, a feasible arrangement is the following:</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 300px; height: 294px;"/></p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

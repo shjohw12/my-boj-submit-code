@@ -1,0 +1,20 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+let ans = 5000;
+
+for (let i = 0; i <= parseInt(n / 3); i++) {
+    let j = n - i * 3;
+    if (j % 5 == 0) {
+        ans = Math.min(ans, i + parseInt(j / 5));
+    }
+}
+
+if (ans == 5000) {
+    ans = -1;
+}
+
+console.log(ans);

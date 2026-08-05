@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25913</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25913</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Cube219는 전투 시뮬레이션 게임을 즐겨한다. 이 게임에는 길이가 $N$인 공간에 일렬로 $1$번부터 $N$번까지 순서대로 병사들이 있다. $i$번째 병사는 $a_i$의 전투력을 가지고 있다. 전투력은 <strong>음수</strong>가 될 수도 있다.</p>
+<p>Cube219는 $Q$번의 전투 시뮬레이션을 하려 한다. $i$번째 전투에는 $l_i$번째부터 $r_i$번째까지 연속된 구간을 선택하고, 이 구간을 $[l_i,\cdots,k], [k+1,\cdots,r_i]$ 인 연속된 $2$개의 그룹으로 팀을 나누어 전투를 하려 한다. 팀의 전투력은 팀에 속한 병사들의 전투력의 합으로 결정된다.</p>
+<p>Cube219는 전투가 치열하게 일어나는 것을 좋아해서, 두 그룹의 전투력 차이를 최소화하게 팀을 나누려고 한다. 다만 병사의 수가 너무 차이나는 것도 싫어서, 한 그룹의 크기가 전체 전투 구간의 $\dfrac{2}{3}$를 넘지 않도록 하려 한다. 위 조건을 만족하면서, 각 전투 시뮬레이션마다 팀의 전투력 차이의 최솟값을 구하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 구간의 길이 $N$이 정수로 주어진다.  $(3 \leq N \leq 300\,000)$</p>
+<p>두 번째 줄에 $N$개의 정수 $a_1,\cdots,a_N$이 공백으로 구분되어 주어진다. $(-10^9 \leq a_i \leq 10^9)$ $a_i$는 $i$번째 병사의 전투력이다.</p>
+<p>세 번째 줄에 전투 시뮬레이션 횟수 $Q$가 정수로 주어진다. $(1 \leq Q \leq 300\,000)$</p>
+<p>네 번째 줄부터는 $Q$개의 줄에 걸쳐 정수 $l_i, r_i$가 공백으로 구분되어 주어진다. $(1 \leq l_i &lt; r_i \leq N;$ $r_i-l_i+1$은 $3$의 배수$)$ $l_i, r_i$는 $i$번째 전투 시뮬레이션 구간의 왼쪽 끝과 오른쪽 끝 위치이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>$Q$개의 줄에 각 전투 시뮬레이션마다 팀의 전투력 차이의 최솟값을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">10
+27 1 11 17 -5 9 3 -10 -10 9
+5
+4 9
+1 6
+3 5
+2 10
+1 9
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">20
+4
+1
+23
+35
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

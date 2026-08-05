@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 5376</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 5376</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>
+	유리수 분수를 소수로 나타내면, 소수점 아래 자리가 유한 개인 경우(1/8 = 0.125)와 어떤 자리에서부터 일정한 숫자가 한없이 되풀이 되는 경우(1/11 = 0.090909...)가 있다.</p>
+<p>
+	소수를 입력받은 뒤, 분수로 나타내는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>
+	첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스의 개수는 100개를 넘지 않는다. 각 테스트 케이스는 한 줄에 소수가 하나씩 주어진다.</p>
+<p>
+	소수의 첫 두 자리는 "0."이다. 그 다음에는 숫자 0개~6개가 주어진다. 그 다음, 길이가 1과 9사이면서 괄호로 감싸져있는 수가 주어질 수도 있다. 이 수는 무한히 반복되는 자리를 의미한다.</p>
+<p>
+	항상 0이 아닌 자리가 하나는 주어지며, 괄호 안에 주어지는 수는 0이나 9로만 이루어져 있지 않다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>
+	각 테스트 케이스에 대해서, 입력으로 주어진 소수의 분수 표현을 출력한다. (분모와 분자는 서로소이어야 한다)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+0.5
+0.(3)
+0.6(142857)
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1/2
+1/3
+43/70
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjUzNzYiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWMxOGNcdWMyMThcdWI5N2MgXHViZDg0XHVjMjE4XHViODVjIiwiZGVzY3JpcHRpb24iOiI8cD5cclxuXHRcdWM3MjBcdWI5YWNcdWMyMTggXHViZDg0XHVjMjE4XHViOTdjIFx1YzE4Y1x1YzIxOFx1Yjg1YyBcdWIwOThcdWQwYzBcdWIwYjRcdWJhNzQsIFx1YzE4Y1x1YzIxOFx1YzgxMCBcdWM1NDRcdWI3OTggXHVjNzkwXHViOWFjXHVhYzAwIFx1YzcyMFx1ZDU1YyBcdWFjMWNcdWM3NzggXHVhY2JkXHVjNmIwKDFcLzggPSAwLjEyNSlcdWM2NDAgXHVjNWI0XHViNWE0IFx1Yzc5MFx1YjlhY1x1YzVkMFx1YzExY1x1YmQ4MFx1ZDEzMCBcdWM3N2NcdWM4MTVcdWQ1NWMgXHVjMjJiXHVjNzkwXHVhYzAwIFx1ZDU1Y1x1YzVjNlx1Yzc3NCBcdWI0MThcdWQ0ODBcdWM3NzQgXHViNDE4XHViMjk0IFx1YWNiZFx1YzZiMCgxXC8xMSA9IDAuMDkwOTA5Li4uKVx1YWMwMCBcdWM3ODhcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlxyXG5cdFx1YzE4Y1x1YzIxOFx1Yjk3YyBcdWM3ODVcdWI4MjVcdWJjMWJcdWM3NDAgXHViNGE0LCBcdWJkODRcdWMyMThcdWI4NWMgXHViMDk4XHVkMGMwXHViMGI0XHViMjk0IFx1ZDUwNFx1Yjg1Y1x1YWRmOFx1YjdhOFx1Yzc0NCBcdWM3OTFcdWMxMzFcdWQ1NThcdWMyZGNcdWM2MjQuPFwvcD5cclxuIiwiaW5wdXQiOiJcclxuPHA+XHJcblx0XHVjY2FiXHVjOWY4IFx1YzkwNFx1YzVkMCBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHVjNzU4IFx1YWMxY1x1YzIxOFx1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuIFx1ZDE0Y1x1YzJhNFx1ZDJiOCBcdWNmMDBcdWM3NzRcdWMyYTRcdWM3NTggXHVhYzFjXHVjMjE4XHViMjk0IDEwMFx1YWMxY1x1Yjk3YyBcdWIxMThcdWM5YzAgXHVjNTRhXHViMjk0XHViMmU0LiBcdWFjMDEgXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1YjI5NCBcdWQ1NWMgXHVjOTA0XHVjNWQwIFx1YzE4Y1x1YzIxOFx1YWMwMCBcdWQ1NThcdWIwOThcdWM1MjkgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LjxcL3A+XHJcblxyXG48cD5cclxuXHRcdWMxOGNcdWMyMThcdWM3NTggXHVjY2FiIFx1YjQ1MCBcdWM3OTBcdWI5YWNcdWIyOTQgJnF1b3Q7MC4mcXVvdDtcdWM3NzRcdWIyZTQuIFx1YWRmOCBcdWIyZTRcdWM3NGNcdWM1ZDBcdWIyOTQgXHVjMjJiXHVjNzkwIDBcdWFjMWN+Nlx1YWMxY1x1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuIFx1YWRmOCBcdWIyZTRcdWM3NGMsIFx1YWUzOFx1Yzc3NFx1YWMwMCAxXHVhY2ZjIDlcdWMwYWNcdWM3NzRcdWJhNzRcdWMxMWMgXHVhZDA0XHVkNjM4XHViODVjIFx1YWMxMFx1YzJmOFx1YzgzOFx1Yzc4OFx1YjI5NCBcdWMyMThcdWFjMDAgXHVjOGZjXHVjNWI0XHVjOWM4IFx1YzIxOFx1YjNjNCBcdWM3ODhcdWIyZTQuIFx1Yzc3NCBcdWMyMThcdWIyOTQgXHViYjM0XHVkNTVjXHVkNzg4IFx1YmMxOFx1YmNmNVx1YjQxOFx1YjI5NCBcdWM3OTBcdWI5YWNcdWI5N2MgXHVjNzU4XHViYmY4XHVkNTVjXHViMmU0LjxcL3A+XHJcblxyXG48cD5cclxuXHRcdWQ1NmRcdWMwYzEgMFx1Yzc3NCBcdWM1NDRcdWIyY2MgXHVjNzkwXHViOWFjXHVhYzAwIFx1ZDU1OFx1YjA5OFx1YjI5NCBcdWM4ZmNcdWM1YjRcdWM5YzBcdWJhNzAsIFx1YWQwNFx1ZDYzOCBcdWM1NDhcdWM1ZDAgXHVjOGZjXHVjNWI0XHVjOWMwXHViMjk0IFx1YzIxOFx1YjI5NCAwXHVjNzc0XHViMDk4IDlcdWI4NWNcdWI5Y2MgXHVjNzc0XHViOGU4XHVjNWI0XHVjODM4IFx1Yzc4OFx1YzljMCBcdWM1NGFcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+XHJcblx0XHVhYzAxIFx1ZDE0Y1x1YzJhNFx1ZDJiOCBcdWNmMDBcdWM3NzRcdWMyYTRcdWM1ZDAgXHViMzAwXHVkNTc0XHVjMTFjLCBcdWM3ODVcdWI4MjVcdWM3M2NcdWI4NWMgXHVjOGZjXHVjNWI0XHVjOWM0IFx1YzE4Y1x1YzIxOFx1Yzc1OCBcdWJkODRcdWMyMTggXHVkNDVjXHVkNjA0XHVjNzQ0IFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC4gKFx1YmQ4NFx1YmFhOFx1YzY0MCBcdWJkODRcdWM3OTBcdWIyOTQgXHVjMTFjXHViODVjXHVjMThjXHVjNzc0XHVjNWI0XHVjNTdjIFx1ZDU1Y1x1YjJlNCk8XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIwIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4ifSx7InByb2JsZW1faWQiOiI1Mzc2IiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiRmxvYXQgdG8gRnJhY3Rpb24iLCJkZXNjcmlwdGlvbiI6IjxwPldoZW4geW91IHdyaXRlIGEgZnJhY3Rpb24gaW4gZGVjaW1hbCBub3RhdGlvbiwgdGhlIHNlcXVlbmNlIG9mIGRlY2ltYWxzIHdpbGwgZWl0aGVyIHRlcm1pbmF0ZSAoZS5nLiAxXC84ID0gMC4xMjUpLCBvciBhdCBzb21lIHBvaW50IGEgc2VxdWVuY2Ugb2YgZGlnaXRzIHdpbGwgcmVwZWF0IGl0c2VsZiBpbmRlXHVmYjAxbml0ZWx5IChlLmcuIDFcLzExID0gMDowOTA5MDkwOS4uLikuIFRoZSByZXZlcnNlIGlzIGFsc28gdHJ1ZTogaWYgdGhlIHNlcXVlbmNlIG9mIGRlY2ltYWxzIHRlcm1pbmF0ZXMsIG9yIGEgc2VxdWVuY2UgcmVwZWF0cyBpdHNlbGYsIHRoZSBudW1iZXIgY2FuIGJlIHdyaXR0ZW4gYXMgYSBmcmFjdGlvbi48XC9wPlxyXG5cclxuPHA+V3JpdGUgYSBwcm9ncmFtIHdoaWNoLCBnaXZlbiBhIG51bWJlciBpbiBkZWNpbWFsIG5vdGF0aW9uLCByZXR1cm5zIHRoZSBmcmFjdGlvbi48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPk9uIHRoZSBcdWZiMDFyc3QgbGluZSBvbmUgcG9zaXRpdmUgbnVtYmVyOiB0aGUgbnVtYmVyIG9mIHRlc3QgY2FzZXMsIGF0IG1vc3QgMTAwLiBBZnRlciB0aGF0IHBlciB0ZXN0IGNhc2U6PFwvcD5cclxuXHJcbjx1bD5cclxuXHQ8bGk+YSBkZWNpbWFsIG51bWJlciBvbiBhIHNpbmdsZSBsaW5lLCBnaXZlbiBhcyBmb2xsb3dzOlxyXG5cdDx1bD5cclxuXHRcdDxsaT5UaGUgXHVmYjAxcnN0IHR3byBjaGFyYWN0ZXJzIGFyZSAmbGRxdW87MC4mcmRxdW87PFwvbGk+XHJcblx0XHQ8bGk+VGhpcyBpcyBmb2xsb3dlZCBieSBhIHNlcXVlbmNlIG9mIGRpZ2l0cywgb2YgbGVuZ3RoIGJldHdlZW4gMCBhbmQgNi48XC9saT5cclxuXHRcdDxsaT5PcHRpb25hbGx5LCBhIHNlcXVlbmNlIG9mIGRpZ2l0cyBiZXR3ZWVuIHBhcmVudGhlc2VzIGZvbGxvd3MsIG9mIGxlbmd0aCBiZXR3ZWVuIDEgYW5kIDkuIFRoaXMgcmVwcmVzZW50cyB0aGUgc2VxdWVuY2Ugd2hpY2ggcmVwZWF0cyBpdHNlbGYgaW5kZVx1ZmIwMW5pdGVseS4gV2hlbiB0aGlzIHNlcXVlbmNlIGlzIGFic2VudCwgaXQgbWVhbnMgdGhhdCB0aGUgc2VxdWVuY2Ugb2YgZGVjaW1hbHMgaGFzIHRlcm1pbmF0ZWQuPFwvbGk+XHJcblx0PFwvdWw+XHJcblx0PFwvbGk+XHJcbjxcL3VsPlxyXG5cclxuPHA+VGhlcmUgd2lsbCBiZSBhdCBsZWFzdCBvbmUgbm9uLXplcm8gZGlnaXQuIFRoZSBzZXF1ZW5jZSBiZXR3ZWVuIHBhcmVudGhlc2VzIChpZiBwcmVzZW50KSBkb2VzIG5vdCBjb25zaXN0IG9mIHplcm9zIG9ubHkgbm9yIG9mIG5pbmVzIG9ubHkuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+UGVyIHRlc3QgY2FzZTo8XC9wPlxyXG5cclxuPHVsPlxyXG5cdDxsaT5vbmUgbGluZSB3aXRoIHR3byBwb3NpdGl2ZSBpbnRlZ2VycywgcmVsYXRpdmVseSBjb3ByaW1lIChpLmUuIHRoZXkgZG8gbm90IHNoYXJlIGFueSBmYWN0b3JzIGFwYXJ0IGZyb20gMSksIHNlcGFyYXRlZCBieSBhIGZvcndhcmQgc2xhc2ggKCZsc3F1bztcLyZyc3F1bzspLCByZXByZXNlbnRpbmcgdGhlIG51bWVyYXRvciBhbmQgZGVub21pbmF0b3IgcmVzcGVjdGl2ZWx5IG9mIHRoZSByZWR1Y2VkIGZyYWN0aW9uIHdoaWNoIGVxdWFscyB0aGUgbnVtYmVyIGdpdmVuIGluIHRoZSBpbnB1dC48XC9saT5cclxuPFwvdWw+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjEiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2gifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

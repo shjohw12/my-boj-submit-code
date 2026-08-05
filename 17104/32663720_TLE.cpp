@@ -1,0 +1,108 @@
+#include<bits/stdc++.h>
+// #define int ll
+#define sz(x) int((x).size())
+#define all(x) (x).begin(),(x).end()
+using namespace std;
+using ll = long long;
+using pi = pair<int, int>;
+constexpr ll inf = 0x3f3f3f3f3f3f3f3f;
+constexpr ll minf = 0xc0c0c0c0c0c0c0c0;
+
+
+using cpx = complex<double>;
+constexpr double PI = M_PI;
+constexpr uint8_t lut[] = { 0,128,64,192,32,160,96,224,16,144,80,208,48,176,112,240,8,136,72,200,40,168,104,232,24,152,88,216,56,184,120,248,4,132,68,196,36,164,100,228,20,148,84,212,52,180,116,244,12,140,76,204,44,172,108,236,28,156,92,220,60,188,124,252,2,130,66,194,34,162,98,226,18,146,82,210,50,178,114,242,10,138,74,202,42,170,106,234,26,154,90,218,58,186,122,250,6,134,70,198,38,166,102,230,22,150,86,214,54,182,118,246,14,142,78,206,46,174,110,238,30,158,94,222,62,190,126,254,1,129,65,193,33,161,97,225,17,145,81,209,49,177,113,241,9,137,73,201,41,169,105,233,25,153,89,217,57,185,121,249,5,133,69,197,37,165,101,229,21,149,85,213,53,181,117,245,13,141,77,205,45,173,109,237,29,157,93,221,61,189,125,253,3,131,67,195,35,163,99,227,19,147,83,211,51,179,115,243,11,139,75,203,43,171,107,235,27,155,91,219,59,187,123,251,7,135,71,199,39,167,103,231,23,151,87,215,55,183,119,247,15,143,79,207,47,175,111,239,31,159,95,223,63,191,127,255 };
+
+// for (int i = 0; i < 256; i++) {
+    // int j = 0;
+    // for (int k = 0; k < 8; k++) j |= ((i >> k) & 1) << (7 - k);
+    // lut[i] = j;
+// }
+
+void fft(vector<cpx> &v, bool inv) {
+    int n = sz(v);
+
+    for (int i = 1, sh = 24 - __lg(n); i < n - 1; i++) {
+        int j = ((lut[i & 0xff] << 16) | (lut[(i >> 8) & 0xff] << 8) | (lut[(i >> 16) & 0xff])) >> sh;
+        if (i < j) swap(v[i], v[j]);
+    }
+
+    for (int len = 2; len <= n; len <<= 1) {
+        double ang = 2 * (inv ? PI : -PI) / len;
+        cpx wlen(cos(ang), sin(ang));
+        for (int i = 0; i < n; i += len) {
+            cpx w(1);
+            for (int j = 0; j < len >> 1; j++) {
+                int x = i | j;
+                int y = x | (len >> 1);
+                cpx even = v[x], odd = v[y] * w;
+                v[x] = even + odd;
+                v[y] = even - odd;
+                w *= wlen;
+            }
+        }
+    }
+
+    if (inv) {
+        for (auto &i : v) {
+            i /= n;
+        }
+    }
+}
+
+vector<int> operator*(vector<int> &a, vector<int> &b) {
+    vector<cpx> fa(all(a)), fb(all(b));
+
+    int n = max(sz(a), sz(b));
+
+    n = 1 << (1 + __lg(n) + !!(n & (n - 1)));
+
+    fa.resize(n); fft(fa, 0);
+    fb.resize(n); fft(fb, 0);
+
+    for (int i = 0; i < n; i++) {
+        fa[i] *= fb[i];
+    }
+
+    fft(fa, 1);
+
+    vector<int> ret(n);
+    for (int i = 0; i < n; i++) {
+        ret[i] = int(round(fa[i].real()));
+    }
+
+    return ret;
+}
+
+constexpr int N = 1e6 + 1;
+
+bool chk[N];
+
+signed main() {
+    ios::sync_with_stdio(0); cin.tie(0);
+
+    vector<int> a(N);
+
+    a[2] = 1;
+
+    for (int i = 3; i < N; i += 2) {
+        if (chk[i]) {
+            continue;
+        }
+        a[i] = 1;
+        for (ll j = ll(i) * i; j < N; j += i * 2) {
+            chk[j] = 1;
+        }
+    }
+
+    a = a * a;
+
+    int T; cin >> T;
+    while (T--) {
+        int n; cin >> n;
+        cout << (a[n] + 1) / 2 << '\n';
+    }
+
+
+    return 0;
+}

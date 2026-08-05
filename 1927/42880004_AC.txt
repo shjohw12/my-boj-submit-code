@@ -1,0 +1,82 @@
+class MinHeap {
+    constructor() {
+        this.heap = [0];
+    }
+
+    size() {
+        return this.heap.length - 1;
+    }
+
+    top() {
+        return this.heap[1];
+    }
+
+    swap(x, y) {
+        [this.heap[x], this.heap[y]] = [this.heap[y], this.heap[x]];
+    }
+
+    push(x) {
+        this.heap.push(x);
+        let idx = this.heap.length - 1;
+
+        while (idx > 1 && this.heap[idx] < this.heap[idx >> 1]) {
+            this.swap(idx, idx >> 1);
+            idx >>= 1;
+        }
+    }
+
+    pop() {
+        this.heap[1] = this.heap[this.heap.length - 1];
+        this.heap.pop();
+        let idx = 1;
+
+        while (1) {
+            if (idx * 2 < this.heap.length && this.heap[idx * 2] < this.heap[idx]) {
+                if (idx * 2 + 1 < this.heap.length && this.heap[idx * 2 + 1] < this.heap[idx * 2]) {
+                    this.swap(idx, idx * 2 + 1);
+                    idx = idx * 2 + 1;
+                }
+                else {
+                    this.swap(idx, idx * 2);
+                    idx = idx * 2;
+                }
+            }
+            else if (idx * 2 + 1 < this.heap.length && this.heap[idx * 2 + 1] < this.heap[idx]) {
+                this.swap(idx, idx * 2 + 1);
+                idx = idx * 2 + 1;
+            }
+            else {
+                break;
+            }
+        }
+    }
+}
+
+
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let n = parseInt(lines[0]);
+
+let ans = '';
+
+let heap = new MinHeap();
+
+for (let i = 1; i <= n; i++) {
+    let x = parseInt(lines[i]);
+    if (x == 0) {
+        if (heap.size() == 0) {
+            ans += '0\n';
+        }
+        else {
+            ans += heap.top() + '\n';
+            heap.pop();
+        }
+    }
+    else {
+        heap.push(x);
+    }
+}
+
+console.log(ans);

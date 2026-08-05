@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 23798</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 23798</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p data-pm-slice="1 1 []">\(\texttt{(}\) 와 \(\texttt{)}\)로만 이루어진 문자열을 괄호 문자열이라고 한다. 괄호 문자열 중, 다음 규칙을 지키는 문자열을 올바른 괄호 문자열이라고 한다.</p>
+<ol>
+<li>빈 문자열은 올바른 괄호 문자열이다.</li>
+<li>\(A\)가 올바른 괄호 문자열이라면, \(\texttt{(}A\texttt{)}\)도 올바른 괄호 문자열이다.</li>
+<li>\(A\)와 \(B\)가 올바른 괄호 문자열이라면, \(AB\)도 올바른 괄호 문자열이다.</li>
+</ol>
+<p>길이가 \(n\)인 괄호 문자열 \(S=S_1...S_n\)가 주어진다. 이때, 다음 두 종류의 쿼리를 수행하는 프로그램을 작성하시오.</p>
+<ul>
+<li>\(1\) \(k\): \(S_k\)의 괄호를 반대 방향으로 바꾼다. 이 쿼리는 누적된다. (\(1 \le k \le n\))</li>
+<li>\(2\) \(l\) \(r\): \(S_l...S_r\)의 괄호를 임의로 바꿀 수 있다고 할 때, \(S\)가 올바른 괄호 문자열이 되는 경우의 수를 출력한다. 답이 커질 수 있으니 \(1,000,000,007\)로 나눈 나머지를 출력한다.(\(1 \le l \le r \le n\))</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p data-pm-slice="1 1 []">첫째 줄에 괄호 문자열의 길이 \(n (2 \le n \le 300,000\),  \(n\)은 짝수\( )\)이 주어진다.</p>
+<p>둘째 줄에 괄호 문자열 \(S\)가 주어진다.</p>
+<p>셋째 줄에 쿼리의 개수 \(q (1 \le q \le 300,000)\)가 주어진다.</p>
+<p>넷째 줄부터 \(q\)개의 줄에는 각 쿼리가 한 줄에 하나씩 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p data-pm-slice="1 1 []">\(2\)번 쿼리가 들어올 때마다 정답을 한 줄에 하나씩 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">8
+(((())))
+4
+2 1 1
+1 3
+2 6 7
+2 1 8
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1
+2
+14
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">8
+())(()))
+5
+2 1 1
+2 7 8
+1 3
+2 7 8
+2 5 6
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">0
+0
+1
+2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

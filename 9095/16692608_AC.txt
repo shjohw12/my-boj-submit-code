@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int a[11] = {0,};
+
+int f(int n)
+{
+    if (a[n]) return a[n];
+
+    return (a[n] = f(n - 1) + f(n - 2) + f(n - 3));
+}
+
+int main()
+{
+    a[1] = 1;
+    a[2] = 2;
+    a[3] = 4;
+
+    int tc, n;
+    scanf("%d", &tc);
+
+    while (tc--) {
+        scanf("%d", &n);
+        printf("%d\n", f(n));
+    }
+
+    return 0;
+}

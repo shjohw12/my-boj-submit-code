@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 19576</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 19576</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p style="text-align: center;"><img alt="" src="images/preview"/></p>
+<p style="text-align: center;">♪ 한가람 구비구비 유구하네 / 와우의 푸른 기슭에 높이 솟은 진리의 전당 ♪<br/>
+(홍익대학교 교가 / 이은상 작사, 김동진 작곡)</p>
+<p>홍익대학교 바로 뒤편에 위치한 와우산의 와우약수터는 현재 폐쇄되어있다. 와우산의 정기가 그대로 흘러나오는 약수를 다시 회복하기 위한 “와우 프로젝트”가 시작되었다. 와우산의 지하수에는 여러 가지 미네랄 성분이 포함되어있다. 만약 지하수에 포함된 모든 미네랄 성분의 함량들의 관계가 약수면, 약수다.</p>
+<p>다시 말해 모든 미네랄 성분의 함량의 쌍이 항상 약수(divisor)-배수 관계가 될 때, 이 지하수는 약수(mineral water)가 될 수 있다. 엄밀하게 표현하면, 지하수에 포함된 서로 다른 임의의 두 미네랄 성분의 함량 <em>x</em>, <em>y</em>에 대해 항상 <em>x</em>가 <em>y</em>로 나누어 떨어지거나 <em>y</em>가 <em>x</em>로 나누어 떨어져야한다.</p>
+<p>당신은 “와우매직”이라는 특별한 마법을 사용하여, 지하수에 포함되어있는 미네랄 성분을 하나 골라 그 함량을 원하는 양의 정수로 바꿀 수 있다. “와우매직”을 최소한으로 사용하여 와우산의 지하수를 약수로 바꿔보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 와우산의 지하수에 포함되어있는 미네랄 성분의 개수 <em>N</em>이 주어진다. (1 ≤ <em>N </em>≤ 5,000)</p>
+<p>두 번째 줄에 각 미네랄 성분의 함량을 나타내는 정수 <em>a</em><sub>1</sub>, <em>a</em><sub>2</sub>, …, <em>a<sub>N</sub></em>이 주어진다. (1 ≤ <em>a</em><sub><em>i</em> </sub>≤ 10<sup>9</sup>)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>와우산의 지하수를 약수로 바꾸기 위해 “와우매직”을 최소 몇 번 사용해야 하는지 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+24 10 4 6 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>가능 한 방법 중 하나로, a<sub>2</sub>를 12로, a<sub>3</sub>을 3으로 바꾸면 된다. </p>
+<p><meta charset="utf-8"/></p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

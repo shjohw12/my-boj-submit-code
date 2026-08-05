@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 19235</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 19235</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>모노미노도미노는 아래와 같이 생긴 보드에서 진행되는 게임이다. 보드는 빨간색 보드, 파란색 보드, 초록색 보드가 그림과 같이 붙어있는 형태이다. 게임에서 사용하는 좌표 (x, y)에서 x는 행, y는 열을 의미한다. 빨간색, 파란색, 초록색 보드가 사용하는 좌표는 그 색으로 그림에 적혀있다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 611px; height: 624px;"/></p>
+<p style="text-align: center;">&lt;그림 1&gt; 모노미노도미노 게임 보드</p>
+<p>이 게임에서 사용하는 블록은 타일 하나 또는 두 개가 가로 또는 세로로 붙어있는 형태이다. 아래와 같이 세 종류가 있으며, 왼쪽부터 순서대로 크기가 1×1, 1×2, 2×1 이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 335px; height: 129px;"/></p>
+<p style="text-align: center;">&lt;그림 2&gt; 모노미노도미노 게임에서 사용하는 블록</p>
+<p>블록을 놓을 위치를 빨간색 보드에서 선택하면, 그 위치부터 초록색 보드로 블록이 이동하고, 파란색 보드로 블록이 이동한다. 블록의 이동은 다른 블록을 만나거나 보드의 경계를 만나기 전까지 계속해서 이동한다. 예를 들어, 크기가 1×1인 블록을 (1, 1)에 놓으면, 보드의 상태는 &lt;그림 3&gt;과 같이 변한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_2" style="width: 623px; height: 627px;"/></p>
+<p style="text-align: center;">&lt;그림 3&gt;</p>
+<p>여기서 크기가 1×2인 블록을 (3, 0)과 (3, 1)에 놓으면 &lt;그림 4&gt;와 같이 보드의 상태가 변한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_3" style="width: 608px; height: 617px;"/></p>
+<p style="text-align: center;">&lt;그림 4&gt;</p>
+<p>다시 이 상태에서 크기가 2×1인 블록을 (2, 2), (3, 2)와 (2, 3), (3, 3)에 놓으면 &lt;그림 5&gt;와 같이 변한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_4" style="width: 609px; height: 615px;"/></p>
+<p style="text-align: center;">&lt;그림 5&gt;</p>
+<p>초록색 보드의 4번 행은 모든 칸이 타일로 가득 차있다. 이렇게 초록색 보드에서 어떤 행이 타일로 가득 차 있다면, 그 행의 타일은 모두 사라진다. 사라진 이후에는 초록색 보드에서 각 블록이 다른 블록을 만나거나 경계를 만나기 전까지 아래로 이동한다. 파란색의 경우는 열이 타일로 가득 차 있으면, 그 열의 타일이 모두 사라지며, 사라진 이후에는 파란색 보드에서 각 블록이 다른 블록을 만나거나 경계를 만나기 전까지 오른쪽으로 이동한다. 이렇게 한 행이나 열이 타일로 가득 차서 사라지면 1점을 획득한다. 점수는 사라진 행 또는 열의 수와 같다. 만약, 두 개의 행이 사라지면 2점을 획득하게 되고, 한 행과 한 열이 사라져도 2점을 획득하게 된다. 위의 보드는 아래와 같이 변하고, 1점을 얻는다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_5" style="width: 606px; height: 615px;"/></p>
+<p style="text-align: center;">&lt;그림 6&gt;</p>
+<p>여기서 크기가 2×1인 블록을 (1, 3), (2, 3)에 놓으면 보드는 &lt;그림 7&gt;과 같이 변한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_6" style="width: 614px; height: 614px;"/></p>
+<p style="text-align: center;">&lt;그림 7&gt;</p>
+<p>초록색 보드의 0, 1번 행과 파란색 보드의 0, 1번 열은 그림에는 연한색으로 표현되어 있는 특별한 칸이다. 초록색 보드의 0, 1번 행에 블록이 있으면, 블록이 있는 행의 수만큼 아래 행에 있는 타일이 사라지고, 초록색 보드의 모든 블록이 아래로 경계를 만나기 전까지 이동하고, 파란색 보드의 0, 1번 열에 블록이 있으면, 블록이 있는 열의 수만큼 오른쪽 열에 있는 타일이 사라지고, 파란색 보드의 모든 블록이 오른쪽으로 경계를 만나기 전까지 이동하게 된다. 위의 그림은 파란색 보드의 1번 열에 블록이 있기 때문에, 5번 열에 있는 블록이 모두 사라지고, 파란색 보드의 모든 블록이 오른쪽으로 한 칸 이동하게 된다. 따라서, 보드는 &lt;그림 8&gt;과 같이 변하게 된다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_7" style="width: 615px; height: 615px;"/></p>
+<p style="text-align: center;">&lt;그림 8&gt;</p>
+<p>위의 보드에서 1×2인 블록을 (0, 0), (0, 1)에 놓으면 &lt;그림 9&gt;와 같다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_8" style="width: 608px; height: 614px;"/></p>
+<p style="text-align: center;">&lt;그림 9&gt;</p>
+<p>여기서 크기가 2×1인 블록을 (2, 0), (3, 0)에 놓으면 &lt;그림 10&gt;과 같이 변한다. 파란색 보드는 1번 열에 블록이 생겨서 오른쪽으로 한 칸씩 이동한 상태이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_9" style="width: 611px; height: 618px;"/></p>
+<p style="text-align: center;">&lt;그림 10&gt;</p>
+<p>크기가 2×1인 블록을 (1, 2), (2, 2)에 놓으면, &lt;그림 11&gt;과 같이 변한다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_10" style="width: 601px; height: 612px;"/></p>
+<p style="text-align: center;">&lt;그림 11&gt;</p>
+<p>파란색 보드는 1번 열에 블록이 있기 때문에, 5번 열의 타일이 사라지고 모든 블록이 오른쪽으로 한 칸씩 이동하게 된다. 초록색 보드는 4번 행의 모든 칸에 타일이 있기 때문에, 1점을 얻으면서, 4번 행의 모든 타일이 사라진다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_11" style="width: 609px; height: 616px;"/></p>
+<p style="text-align: center;">&lt;그림 12&gt;</p>
+<p>&lt;그림 12&gt;는 &lt;그림 11&gt;의 상태에서 파란색 보드는 모든 블록이 오른쪽으로 한 칸 이동했고, 초록색 보드의 4번 행이 모두 사라진 상태이다. 이제, 초록색 보드에서 나머지 블록이 아래로 경계나 다른 블록을 만나기 전까지 내려와야 한다. 여기서 다시 &lt;그림 13&gt;과 같이 5번 행의 모든 칸에 타일이 가득차게 된다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_12" style="width: 618px; height: 624px;"/></p>
+<p style="text-align: center;">&lt;그림 13&gt;</p>
+<p>블록의 이동 때문에, 다시 행이나 열이 타일로 가득차는 경우가 또 발생할 수도 있다. 이 경우에도 1점을 얻고, 그 행이나 열의 모든 타일을 제거하고 다시 나머지 블록을 이동하면 된다. 따라서, &lt;그림 11&gt;의 최종 결과는 &lt;그림 14&gt;가 된다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_13" style="width: 612px; height: 614px;"/></p>
+<p style="text-align: center;">&lt;그림 14&gt;</p>
+<p>행이나 열이 타일로 가득찬 경우와 연한 칸에 블록이 있는 경우가 동시에 발생할 수 있다. 이 경우에는 행이나 열이 타일로 가득 찬 경우가 없을 때까지 점수를 획득하는 과정이 모두 진행된 후, 연한 칸에 블록이 있는 경우를 처리해야 한다.</p>
+<p>블록은 보드에 놓인 이후에 다른 블록과 합쳐지지 않는다. 나누어지는 경우는 행이나 열이 타일로 가득찬 경우에 발생할 수 있다. 초록색 보드에서는 2×1 블록에서 일부가 사라져서 1×1 블록이 될 수 있고, 파란색 보드에서는 1×2 블록에서 일부가 사라져서 1×1 블록이 될 수 있다.</p>
+<p>블록을 놓은 위치가 순서대로 주어졌을 때, 얻은 점수와 초록색 보드와 파란색 보드에 타일이 있는 칸의 개수를 모두 구해보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 블록을 놓은 횟수 N(1 ≤ N ≤ 10,000)이 주어진다.</p>
+<p>둘째 줄부터 N개의 줄에 블록을 놓은 정보가 한 줄에 하나씩 순서대로 주어지며, <code>t x y</code>와 같은 형태이다.</p>
+<ul>
+<li>t = 1: 크기가 1×1인 블록을 (x, y)에 놓은 경우</li>
+<li>t = 2: 크기가 1×2인 블록을 (x, y), (x, y+1)에 놓은 경우</li>
+<li>t = 3: 크기가 2×1인 블록을 (x, y), (x+1, y)에 놓은 경우</li>
+</ul>
+<p>블록이 차지하는 칸이 빨간색 칸의 경계를 넘어가는 경우는 입력으로 주어지지 않는다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 블록을 모두 놓았을 때 얻은 점수를 출력한다.</p>
+<p>둘째 줄에는 파란색 보드와 초록색 보드에서 타일이 들어있는 칸의 개수를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1
+1 1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">0
+2
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>&lt;그림 3&gt;과 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2
+1 1 1
+2 3 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">0
+6
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>&lt;그림 4&gt;와 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput3">
+<div class="headline">
+<h2>예제 입력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-3">4
+1 1 1
+2 3 0
+3 2 2
+3 2 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput3">
+<div class="headline">
+<h2>예제 출력 3
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-3" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-3">1
+10
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_3">
+<div class="problem-text" id="problem_sample_explain_3">
+<p>&lt;그림 6&gt;과 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput4">
+<div class="headline">
+<h2>예제 입력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-4">5
+1 1 1
+2 3 0
+3 2 2
+3 2 3
+3 1 3
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput4">
+<div class="headline">
+<h2>예제 출력 4
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-4" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-4">1
+12
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_4">
+<div class="problem-text" id="problem_sample_explain_4">
+<p>&lt;그림 8&gt;과 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput5">
+<div class="headline">
+<h2>예제 입력 5
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-5" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-5">6
+1 1 1
+2 3 0
+3 2 2
+3 2 3
+3 1 3
+2 0 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput5">
+<div class="headline">
+<h2>예제 출력 5
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-5" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-5">1
+16
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_5">
+<div class="problem-text" id="problem_sample_explain_5">
+<p>&lt;그림 9&gt;와 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput6">
+<div class="headline">
+<h2>예제 입력 6
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-6" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-6">7
+1 1 1
+2 3 0
+3 2 2
+3 2 3
+3 1 3
+2 0 0
+3 2 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput6">
+<div class="headline">
+<h2>예제 출력 6
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-6" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-6">1
+18
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_6">
+<div class="problem-text" id="problem_sample_explain_6">
+<p>&lt;그림 10&gt;과 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput7">
+<div class="headline">
+<h2>예제 입력 7
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-7" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-7">8
+1 1 1
+2 3 0
+3 2 2
+3 2 3
+3 1 3
+2 0 0
+3 2 0
+3 1 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput7">
+<div class="headline">
+<h2>예제 출력 7
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-7" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-7">3
+11
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_7">
+<div class="problem-text" id="problem_sample_explain_7">
+<p>&lt;그림 14&gt;와 같다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 4354</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 4354</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>알파벳 소문자로 이루어진 두 문자열 a와 b가 주어졌을 때, a*b는 두 문자열을 이어붙이는 것을 뜻한다. 예를 들어, a="abc", b="def"일 때, a*b="abcdef"이다.</p>
+<p>이러한 이어 붙이는 것을 곱셈으로 생각한다면, 음이 아닌 정수의 제곱도 정의할 수 있다.</p>
+<ul>
+<li>a^0 = "" (빈 문자열)</li>
+<li>a^(n+1) = a*(a^n)</li>
+</ul>
+<p>문자열 s가 주어졌을 때, 어떤 문자열 a에 대해서 s=a^n을 만족하는 가장 큰 n을 찾는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력은 10개 이하의 테스트 케이스로 이루어져 있다. 각각의 테스트 케이스는 s를 포함한 한 줄로 이루어져 있다. s의 길이는 적어도 1이며, 백만글자를 넘지 않는다. 마지막 테스트 케이스의 다음 줄은 마침표이다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>각각의 테스트 케이스에 대해, s=a^n을 만족하는 가장 큰 n을 찾은 뒤 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">abcd
+aaaa
+ababab
+.
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1
+4
+3
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjQzNTQiLCJwcm9ibGVtX2xhbmciOiIwIiwidGl0bGUiOiJcdWJiMzhcdWM3OTBcdWM1ZjQgXHVjODFjXHVhY2YxIiwiZGVzY3JpcHRpb24iOiI8cD5cdWM1NGNcdWQzMGNcdWJjYjMgXHVjMThjXHViYjM4XHVjNzkwXHViODVjIFx1Yzc3NFx1YjhlOFx1YzViNFx1YzljNCBcdWI0NTAgXHViYjM4XHVjNzkwXHVjNWY0IGFcdWM2NDAgYlx1YWMwMCBcdWM4ZmNcdWM1YjRcdWM4NGNcdWM3NDQgXHViNTRjLCBhKmJcdWIyOTQgXHViNDUwIFx1YmIzOFx1Yzc5MFx1YzVmNFx1Yzc0NCBcdWM3NzRcdWM1YjRcdWJkOTlcdWM3NzRcdWIyOTQgXHVhYzgzXHVjNzQ0IFx1YjczYlx1ZDU1Y1x1YjJlNC4gXHVjNjA4XHViOTdjIFx1YjRlNFx1YzViNCwgYT0mcXVvdDthYmMmcXVvdDssIGI9JnF1b3Q7ZGVmJnF1b3Q7XHVjNzdjIFx1YjU0YywgYSpiPSZxdW90O2FiY2RlZiZxdW90O1x1Yzc3NFx1YjJlNC48XC9wPlxyXG5cclxuPHA+XHVjNzc0XHViN2VjXHVkNTVjIFx1Yzc3NFx1YzViNCBcdWJkOTlcdWM3NzRcdWIyOTQgXHVhYzgzXHVjNzQ0IFx1YWNmMVx1YzE0OFx1YzczY1x1Yjg1YyBcdWMwZGRcdWFjMDFcdWQ1NWNcdWIyZTRcdWJhNzQsIFx1Yzc0Y1x1Yzc3NCBcdWM1NDRcdWIyY2MgXHVjODE1XHVjMjE4XHVjNzU4IFx1YzgxY1x1YWNmMVx1YjNjNCBcdWM4MTVcdWM3NThcdWQ1NjAgXHVjMjE4IFx1Yzc4OFx1YjJlNC48XC9wPlxyXG5cclxuPHVsPlxyXG5cdDxsaT5hXjAgPSAmcXVvdDsmcXVvdDsgKFx1YmU0OCBcdWJiMzhcdWM3OTBcdWM1ZjQpPFwvbGk+XHJcblx0PGxpPmFeKG4rMSkgPSBhKihhXm4pPFwvbGk+XHJcbjxcL3VsPlxyXG5cclxuPHA+XHViYjM4XHVjNzkwXHVjNWY0IHNcdWFjMDAgXHVjOGZjXHVjNWI0XHVjODRjXHVjNzQ0IFx1YjU0YywgXHVjNWI0XHViNWE0IFx1YmIzOFx1Yzc5MFx1YzVmNCBhXHVjNWQwIFx1YjMwMFx1ZDU3NFx1YzExYyBzPWFeblx1Yzc0NCBcdWI5Y2NcdWM4NzFcdWQ1NThcdWIyOTQgXHVhYzAwXHVjN2E1IFx1ZDA3MCBuXHVjNzQ0IFx1Y2MzZVx1YjI5NCBcdWQ1MDRcdWI4NWNcdWFkZjhcdWI3YThcdWM3NDQgXHVjNzkxXHVjMTMxXHVkNTU4XHVjMmRjXHVjNjI0LjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHVjNzg1XHViODI1XHVjNzQwIDEwXHVhYzFjIFx1Yzc3NFx1ZDU1OFx1Yzc1OCBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHViODVjIFx1Yzc3NFx1YjhlOFx1YzViNFx1YzgzOCBcdWM3ODhcdWIyZTQuIFx1YWMwMVx1YWMwMVx1Yzc1OCBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHViMjk0IHNcdWI5N2MgXHVkM2VjXHVkNTY4XHVkNTVjIFx1ZDU1YyBcdWM5MDRcdWI4NWMgXHVjNzc0XHViOGU4XHVjNWI0XHVjODM4IFx1Yzc4OFx1YjJlNC4gc1x1Yzc1OCBcdWFlMzhcdWM3NzRcdWIyOTQgXHVjODAxXHVjNWI0XHViM2M0IDFcdWM3NzRcdWJhNzAsIFx1YmMzMVx1YjljY1x1YWUwMFx1Yzc5MFx1Yjk3YyBcdWIxMThcdWM5YzAgXHVjNTRhXHViMjk0XHViMmU0LiBcdWI5YzhcdWM5YzBcdWI5YzkgXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1Yzc1OCBcdWIyZTRcdWM3NGMgXHVjOTA0XHVjNzQwIFx1YjljOFx1Y2U2OFx1ZDQ1Y1x1Yzc3NFx1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWFjMDFcdWFjMDFcdWM3NTggXHVkMTRjXHVjMmE0XHVkMmI4IFx1Y2YwMFx1Yzc3NFx1YzJhNFx1YzVkMCBcdWIzMDBcdWQ1NzQsIHM9YV5uXHVjNzQ0IFx1YjljY1x1Yzg3MVx1ZDU1OFx1YjI5NCBcdWFjMDBcdWM3YTUgXHVkMDcwIG5cdWM3NDQgXHVjYzNlXHVjNzQwIFx1YjRhNCBcdWNkOWNcdWI4MjVcdWQ1NWNcdWIyZTQuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiNDM1NCIsInByb2JsZW1fbGFuZyI6IjEiLCJ0aXRsZSI6IlBvd2VyIFN0cmluZ3MiLCJkZXNjcmlwdGlvbiI6IjxwPkdpdmVuIHR3byBzdHJpbmdzIGEgYW5kIGIgd2UgZGVmaW5lIGEqYiB0byBiZSB0aGVpciBjb25jYXRlbmF0aW9uLiBGb3IgZXhhbXBsZSwgaWYgYSA9ICZxdW90O2FiYyZxdW90OyBhbmQgYiA9ICZxdW90O2RlZiZxdW90OyB0aGVuIGEqYiA9ICZxdW90O2FiY2RlZiZxdW90Oy4gSWYgd2UgdGhpbmsgb2YgY29uY2F0ZW5hdGlvbiBhcyBtdWx0aXBsaWNhdGlvbiwgZXhwb25lbnRpYXRpb24gYnkgYSBub24tbmVnYXRpdmUgaW50ZWdlciBpcyBkZWZpbmVkIGluIHRoZSBub3JtYWwgd2F5OiBhXjAgPSAmcXVvdDsmcXVvdDsgKHRoZSBlbXB0eSBzdHJpbmcpIGFuZCBhXihuKzEpID0gYSooYV5uKS48XC9wPlxyXG4iLCJpbnB1dCI6IjxwPkVhY2ggdGVzdCBjYXNlIGlzIGEgbGluZSBvZiBpbnB1dCByZXByZXNlbnRpbmcgcywgYSBzdHJpbmcgb2YgbG93ZXItY2FzZSBhbHBoYWJldGljIGNoYXJhY3RlcnMuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+Rm9yIGVhY2ggcyB5b3Ugc2hvdWxkIHByaW50IHRoZSBsYXJnZXN0IG4gc3VjaCB0aGF0IHMgPSBhXm4gZm9yIHNvbWUgc3RyaW5nIGEuIFRoZSBsZW5ndGggb2YgcyB3aWxsIGJlIGF0IGxlYXN0IDEgYW5kIHdpbGwgbm90IGV4Y2VlZCAxIG1pbGxpb24gY2hhcmFjdGVycy4gQSBsaW5lIHdpdGggYSBwZXJpb2QgZm9sbG93cyB0aGUgbGFzdCB0ZXN0IGNhc2UuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMSIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiRW5nbGlzaCJ9XQ==</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+let fs = require('fs');
+const { addAbortSignal } = require('stream');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let a = lines[0].split(' ').map(x => parseInt(x));
+
+a.sort((x, y) => { return x - y });
+
+if (a[0] == a[1] && a[0] == a[2]) {
+    console.log(10000 + a[0] * 1000);
+}
+else if (a[0] == a[1] || a[1] == a[2]) {
+    console.log(1000 + a[1] * 100);
+}
+else {
+    console.log(a[2] * 100);
+}

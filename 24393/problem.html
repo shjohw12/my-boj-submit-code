@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24393</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24393</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>중앙대학교에 다니는 수현이는 머신러닝을 공부하던 중 심심하여 트럼프 카드를 가지고 놀고 있다. 언젠가 유튜브에서 타짜 기술을 사용하는 영상을 보고 따라하고 싶어진 수현이는 카드 덱의 맨 위에 조커를 올려두고 카드를 섞어서 원하는 위치로 보내고자 한다.</p>
+<p>카드는 일반 카드 26장, 조커 1장 총 27장을 사용한다. 맨 위쪽 카드를 1번, 맨 아래쪽 카드를 27번이라고 하자. </p>
+<p>처음 상태에선 조커가 1번 위치에 있다.</p>
+<p>카드 섞기를 <em>N</em>번 진행한다고 할 때 i번째로 카드를 섞는 방법을 <em>A<sub>i</sub></em>라고 한다면,</p>
+<p><em>i</em>번째 새로운 덱은 다음과 같은 순서로 만들어진다.</p>
+<ol>
+<li><em>i</em>-1번째 덱의 위에서부터 순서를 유지한 채로 13장을 왼쪽으로, 나머지 14장을 오른쪽으로 가져간다.</li>
+<li>오른쪽 덱의 맨 위에서 <em>A<sub>i1</sub></em>장을 가져와서 새로운 덱의 맨 위에 배치한다.</li>
+<li>왼쪽 덱의 맨 위에서 <em>A<sub>i2</sub></em>장을 가져와서 그 아래에 배치한다.</li>
+<li>다시 남은 오른쪽 덱의 맨 위에서<em> A<sub>i3</sub></em>장을 가져와 3번에서 만든 덱 아래에 배치한다. </li>
+<li>3~4번과 같이 <em>A<sub>ij</sub></em>장씩을 교대로 가져와서 새로운 덱 아래에 배치한다. 단, <em>A<sub>i홀수</sub></em>의 합은 14, <em>A<sub>i짝수</sub></em>의 합은 13이다. 즉, <em>A<sub>i</sub></em>의 합은 27이다.</li>
+</ol>
+<p>이 기술을 사용할 줄 모르는 수현이를 위해 카드를 섞은 횟수와 섞일 때마다 카드가 어떻게 섞이는지 주어진다면, 카드 섞기를 마치고 난 후 조커의 위치는 위에서부터 몇 번째 카드인지 알려주자!</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에는 카드를 섞는 횟수 <em>N</em>이 주어진다. (1 ≤ <em>N </em>≤ 10<sup>6</sup>)</p>
+<p>두 번째 줄부터 <em>N</em>+1번째 줄까지 각 줄마다 <em>i</em>번째 새로운 덱을 만들기 위해 수열 <em>A<sub>i</sub></em>가 주어진다. (1 ≤ <em>i </em>≤<em> N, 1 </em>≤<em> A<sub>ij</sub>​</em>) </p>
+<p>입력되는 모든 정수의 개수는 10<sup>7 </sup>+ 1개 이하이다. </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>카드 섞기를 완료했을 때 조커가 덱의 맨 위에서 몇 번째에 있는지 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1
+13 13 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">14
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">2
+13 13 1
+1 1 5 6 8 6
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>이 문제는 매우 많은 입력을 요구합니다. 입력단에서 <span style="color:#fa7268;"><strong>시간 초과</strong></span>를 방지하기 위해 <a href="https://www.acmicpc.net/blog/view/56">여기</a>를 참고해주시길 바랍니다. </p>
+<p>또한 주요 언어별 빠른 입력은 아래의 코드를 활용하시면 됩니다. </p>
+<ul>
+<li>C++:
+	<ul>
+<li><code>cin.tie(NULL);</code></li>
+<li><code>cin.sync_with_stdio(false);</code></li>
+</ul>
+</li>
+<li>Java: 
+	<ul>
+<li><code>BufferedReader</code></li>
+<li><code>Integer.parseInt</code></li>
+</ul>
+</li>
+<li>Python:
+	<ul>
+<li><code>sys.stdin.readline() </code></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

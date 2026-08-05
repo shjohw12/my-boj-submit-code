@@ -1,0 +1,7 @@
+let fs = require('fs');
+let lines = fs.readFileSync('/dev/stdin').toString().split('\n');
+// let lines = fs.readFileSync('./input.txt').toString().split('\n');
+
+let R = parseInt(lines[0]);
+
+console.log(R * R * Math.PI + '\n' + R * R * 2);

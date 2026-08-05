@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 31233</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 31233</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>민겸이는 새로운 관광 상품을 기획하려고 한다. 민겸이가 기획하려고 하는 관광 상품은 여러 명소를 관광하는 코스이다. 민겸이가 관광 상품에 넣을 수 있는 명소는 $1$번 명소부터 $N$번 명소까지 총 $N$개가 있으며, 각 명소는 양의 정수로 표현 가능한 아름다움을 가지고 있다. 민겸이는 관광 상품에 명소를 넣을 때, 연속된 번호의 명소만을 넣을 수 있다. 예를 들어, 민겸이는 $3$번, $4$번, $5$번 명소를 관광 상품에 넣을 수 있지만, $2$번, $4$번, $5$번 명소를 관광 상품에 넣으면서 $3$번 명소를 제외할 수는 없다. 또한 민겸이는 관광 상품에 두 개 이상의 명소를 넣는다.</p>
+<p>민겸이는 관광객이 관광 상품을 이용했을 때 얼마나 만족도를 얻는지 알아냈다. 관광객은 민겸이가 기획한 관광 상품의 명소들의 아름다움의 중앙값만큼의 만족도를 얻는다. 중앙값이란 어떤 $K$개의 수들에 대해 그 수들을 비내림차순으로 정렬했을 때 $\lfloor \frac{K+1}{2}\rfloor$번째 수를 말한다. 비내림차순이란, 각각의 수가 바로 앞에 있는 수보다 크거나 같은 경우를 말한다.</p>
+<p>민겸이는 이 사실에 기반하여 관광객의 만족도를 최대화할 수 있는 관광 상품을 개발하였다. 민겸이가 개발한 관광 상품의 만족도가 얼마인지 알아보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에 명소의 개수 $N$이 주어진다. $(2 \le N \le 200\,000)$</p>
+<p>둘째 줄에 $1$번 명소부터 $N$번 명소까지 각 명소의 아름다움을 나타내는 $1$ 이상 $10^9$ 이하의 정수 $N$개가 공백으로 구분되어 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>첫째 줄에 민겸이가 개발한 관광 상품의 만족도를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5
+4 9 7 6 9
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">7
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">5
+2 1 2 1 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 24459</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 24459</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>어떤 PCB (Printed Circuit Board)에는 노드 $N$개가 있으며, 저항 $N-1$개가 그 사이를 사이클 없이 연결하고 있다.</p>
+<p>우리는 PCB의 정보가 주어질 때, 두 가장자리 노드를 연결해 얻을 수 있는 가장 큰 저항값과 가장 작은 저항값을 구할 것이다. 이때 가장자리 노드란 저항 한 개만 연결된 노드이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview" style="width: 640px; height: 360px;"/></p>
+<p>위 그림에서 두 가장자리 노드를 연결하는 가장 큰 저항값과 가장 작은 저항값을 찾으면 아래와 같은 그림이 나온다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_1" style="width: 640px; height: 360px;"/></p>
+<p>위 그림은 두 가장자리 노드를 연결하는 가장 큰 저항값을 만드는 데 사용되는 저항이 있는 부분에 빨간색으로 나타낸 것이다. 이때 회로에서 만든 가장 큰 저항값은 $20 \Omega$이다.</p>
+<p style="text-align: center;"><img alt="" src="images/preview_2" style="width: 640px; height: 360px;"/></p>
+<p>위 그림은 두 가장자리 노드를 연결하는 가장 작은 저항값을 만드는 데 사용되는 저항이 있는 부분에 나타낸 것이다. 이때 회로에서 만든 가장 작은 저항값은 $9 \Omega$이다.</p>
+<p>PCB에서 두 가장자리 노드를 연결해 얻을 수 있는 최대 저항과 최소 저항을 구하는 프로그램을 작성하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫 번째 줄에 노드의 개수 $N$이 정수로 주어진다. $(2 \le N \le 100\,000)$</p>
+<p>그다음 $N-1$줄에 걸쳐 각 줄에는 간선의 정보로 세 정수 $p$, $q$, $w$가 공백으로 구분되어 주어진다. $(0 \le p, q &lt; N,\ p ≠ q,\ 1 \le w \le 10\,000)$</p>
+<p>$p$와 $q$는 저항이 연결하는 노드의 번호이고, $w$는 저항의 값이다. (단위는 $\Omega$)</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>두 가장자리 노드를 연결하는 가장 큰 저항값과 가장 작은 저항값을 한 줄에 하나씩 순서대로 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">10
+0 1 2
+1 2 4
+2 3 2
+3 4 1
+2 7 7
+5 6 2
+6 7 1
+7 8 5
+8 9 2
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">20
+9
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p>위 그림과 같은 상황이다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>노트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>그림에 있는 저항의 값은 실제와 다르다.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

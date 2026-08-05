@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 10641</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 10641</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>You are given N empty arrays, t<sub>1</sub>,…,t<sub>n</sub>. At first, you execute M queries as follows.</p>
+<ul>
+<li>add a value v to array t<sub>i</sub> (a ≤ i ≤ b)</li>
+</ul>
+<p>Next, you process Q following output queries.</p>
+<ul>
+<li>output the j-th number of the sequence sorted all values in t<sub>i</sub> (x ≤ i ≤ y)</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>The dataset is formatted as follows.</p>
+<pre>
+N M Q
+a<sub>1</sub> b<sub>1</sub> v<sub>1</sub>
+...
+a<sub>M</sub> b<sub>M</sub> v<sub>M</sub>
+x<sub>1</sub> y<sub>1</sub> j<sub>1</sub>
+...
+x<sub>Q</sub> y<sub>Q</sub> j<sub>Q</sub>
+</pre>
+<p>The first line contains three integers N (1 ≤ N ≤ 10<sup>9</sup>), M (1 ≤ M ≤ 10<sup>5</sup>) and Q (1 ≤ Q ≤ 10<sup>5</sup>). Each of the following M lines consists of three integers a<sub>i</sub>, b<sub>i</sub> and v<sub>i</sub> (1 ≤ a<sub>i</sub> ≤ b<sub>i</sub> ≤ N, 1 ≤ v<sub>i</sub> ≤ 10<sup>9</sup>). Finally the following Q lines give the list of output queries, each of these lines consists of three integers x<sub>i</sub>, y<sub>i</sub> and j<sub>i</sub> (1 ≤ x<sub>i</sub> ≤ y<sub>i</sub> ≤ N,1≤ j<sub>i</sub> ≤ Σ<sub>xi≤k≤yi</sub>|tk|).</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each output query, print in a line the j-th number.</p>
+<p> </p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">5 4 1
+1 5 1
+1 1 3
+4 5 1
+3 4 2
+1 3 4
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">10 4 4
+1 4 11
+2 3 22
+6 9 33
+8 9 44
+1 1 1
+4 5 1
+4 6 2
+1 10 12
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">11
+11
+33
+44
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+<p>After the M-th query is executed, each ti is as follows:</p>
+<pre>
+[1,3], [1], [1,2], [1,1,2], [1,1]</pre>
+<p>The sequence sorted values in t<sub>1</sub>, t<sub>2</sub> and t<sub>3</sub> is [1,1,1,2,3]. In the sequence, the 4-th number is 2.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

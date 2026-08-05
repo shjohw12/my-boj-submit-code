@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 11493</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 11493</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>V의 집합과 간선 E의 집합으로 이루어진 양방향 그래프 G = ( V, E )가 주어진다. 이 그래프는 연결 그래프이다. 즉, 모든 정점쌍 간에 적어도 하나 이상의 경로가 존재한다. 각각의 정점들은 검정색 또는 흰색이다. 동전은 정점들 위에 하나씩 놓여 있는데 이 동전도 검정색 또는 흰색이다. 이 그래프에서 '동전 교환' 연산을 통해 인접한 정점 위에 있는 동전 2개의 위치를 서로 맞바꿀 수 있다. 아래 그림을 보면 이해 할 수 있을 것이다. (그림 1에서 네모의 색은 동전의 색깔이다.)</p>
+<p><img alt="" src="images/1.png" style="display:block; height:133.973px; margin:auto; width:499px"/></p>
+<p style="text-align: center;">그림 1. '동전 교환' 연산의 예 (2 &lt;&gt; 5, 5 &lt;&gt; 6, 1 &lt;&gt; 5)</p>
+<p>우리가 구하고자 하는 것은 <span style="background-color:initial; font-family:arial,helvetica,verdana,tahoma,sans-serif">모든 검정색 동전을</span><span style="background-color:initial; font-family:arial,helvetica,verdana,tahoma,sans-serif"> 검정색 정점 위로, 모든 흰색 동전을</span><span style="background-color:initial; font-family:arial,helvetica,verdana,tahoma,sans-serif"> 흰색 정점 위로</span><span style="background-color:initial; font-family:arial,helvetica,verdana,tahoma,sans-serif"> 올리기 위해 필요한 '동전 교환' 연산의 최소 횟수이다.</span></p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력의 첫줄에는 테스트 케이스의 수 T가 주어진다. 각 테스트 케이스의 첫줄에는 정수 n과 m (1 ≤ n ≤ 500, n-1 ≤ m ≤ n(n-1)/2 )이 주어진다. 여기서 n은 정점의 개수, m은 간선의 개수를 나타낸다. 정점은 1 ~ n의 번호를 가진다. n, m의 다음줄부터 m 줄에 걸쳐서 인접한 두 정점 x, y (1 ≤ x &lt; y ≤ n)이 주어진다. 그 다음 줄에는 0 또는 1의 값을 가지는 n개의 정수가 주어진다. 여기서 i (1 ≤ i ≤ n)번째 정수는 정점 i의 색깔이다. 0은 검정색 1은 흰색이다. 그 다음 줄에도 0 또는 1의 값을 가지는 n개의 정수가 주어지고 여기서 i (1 ≤ i ≤ n)번째 정수는 정점 i위에 있는 동전의 색깔을 의미한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>한 테스트케이스당 한 줄에 걸쳐 모든 동전과 정점의 색깔을 일치시키기 위해 필요한 최소 '동전 교환' 연산의 횟수를 출력하라.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+4 4
+1 2
+1 3
+2 4
+3 4
+0 1 1 0
+0 1 0 1
+6 7
+1 2
+1 5
+1 4
+2 3
+2 5
+4 5
+5 6
+1 1 0 0 0 0
+0 0 0 0 1 1
+6 5
+1 2
+2 3
+3 4
+4 5
+5 6
+1 0 1 1 0 0
+0 0 1 1 0 1
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">1
+3
+5
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjExNDkzIiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiXHViM2Q5XHVjODA0IFx1YWQ1MFx1ZDY1OCIsImRlc2NyaXB0aW9uIjoiPHA+Vlx1Yzc1OCBcdWM5ZDFcdWQ1NjlcdWFjZmMgXHVhYzA0XHVjMTIwIEVcdWM3NTggXHVjOWQxXHVkNTY5XHVjNzNjXHViODVjIFx1Yzc3NFx1YjhlOFx1YzViNFx1YzljNCBcdWM1OTFcdWJjMjlcdWQ1YTUgXHVhZGY4XHViNzk4XHVkNTA0IEcgPSAoIFYsIEUgKVx1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuIFx1Yzc3NCBcdWFkZjhcdWI3OThcdWQ1MDRcdWIyOTQgXHVjNWYwXHVhY2IwIFx1YWRmOFx1Yjc5OFx1ZDUwNFx1Yzc3NFx1YjJlNC4gXHVjOTg5LCBcdWJhYThcdWI0ZTAgXHVjODE1XHVjODEwXHVjMzBkIFx1YWMwNFx1YzVkMCBcdWM4MDFcdWM1YjRcdWIzYzQgXHVkNTU4XHViMDk4IFx1Yzc3NFx1YzBjMVx1Yzc1OCBcdWFjYmRcdWI4NWNcdWFjMDAgXHVjODc0XHVjN2FjXHVkNTVjXHViMmU0LiBcdWFjMDFcdWFjMDFcdWM3NTggXHVjODE1XHVjODEwXHViNGU0XHVjNzQwIFx1YWM4MFx1YzgxNVx1YzBjOSBcdWI2MTBcdWIyOTQgXHVkNzcwXHVjMGM5XHVjNzc0XHViMmU0LiBcdWIzZDlcdWM4MDRcdWM3NDAgXHVjODE1XHVjODEwXHViNGU0IFx1YzcwNFx1YzVkMCBcdWQ1NThcdWIwOThcdWM1MjkgXHViMTkzXHVjNWVjIFx1Yzc4OFx1YjI5NFx1YjM3MCBcdWM3NzQgXHViM2Q5XHVjODA0XHViM2M0IFx1YWM4MFx1YzgxNVx1YzBjOSBcdWI2MTBcdWIyOTQgXHVkNzcwXHVjMGM5XHVjNzc0XHViMmU0LiBcdWM3NzQgXHVhZGY4XHViNzk4XHVkNTA0XHVjNWQwXHVjMTFjICYjMzk7XHViM2Q5XHVjODA0IFx1YWQ1MFx1ZDY1OCYjMzk7IFx1YzVmMFx1YzBiMFx1Yzc0NCBcdWQxYjVcdWQ1NzQgXHVjNzc4XHVjODExXHVkNTVjIFx1YzgxNVx1YzgxMCBcdWM3MDRcdWM1ZDAgXHVjNzg4XHViMjk0IFx1YjNkOVx1YzgwNCAyXHVhYzFjXHVjNzU4IFx1YzcwNFx1Y2U1OFx1Yjk3YyBcdWMxMWNcdWI4NWMgXHViOWRlXHViYzE0XHVhZmMwIFx1YzIxOCBcdWM3ODhcdWIyZTQuIFx1YzU0NFx1Yjc5OCBcdWFkZjhcdWI5YmNcdWM3NDQgXHViY2Y0XHViYTc0IFx1Yzc3NFx1ZDU3NCBcdWQ1NjAgXHVjMjE4IFx1Yzc4OFx1Yzc0NCBcdWFjODNcdWM3NzRcdWIyZTQuIChcdWFkZjhcdWI5YmMgMVx1YzVkMFx1YzExYyBcdWIxMjRcdWJhYThcdWM3NTggXHVjMGM5XHVjNzQwIFx1YjNkOVx1YzgwNFx1Yzc1OCBcdWMwYzlcdWFlNTRcdWM3NzRcdWIyZTQuKTxcL3A+XHJcblxyXG48cD48aW1nIGFsdD1cIlwiIHNyYz1cImh0dHBzOlwvXC9vbmxpbmVqdWRnZWltYWdlcy5zMy1hcC1ub3J0aGVhc3QtMS5hbWF6b25hd3MuY29tXC9wcm9ibGVtXC8xMTQ5M1wvMS5wbmdcIiBzdHlsZT1cImRpc3BsYXk6YmxvY2s7IGhlaWdodDoxMzMuOTczcHg7IG1hcmdpbjphdXRvOyB3aWR0aDo0OTlweFwiIFwvPjxcL3A+XHJcblxyXG48cCBzdHlsZT1cInRleHQtYWxpZ246IGNlbnRlcjtcIj5cdWFkZjhcdWI5YmMgMS4gJiMzOTtcdWIzZDlcdWM4MDQgXHVhZDUwXHVkNjU4JiMzOTsgXHVjNWYwXHVjMGIwXHVjNzU4IFx1YzYwOCAoMiAmbHQ7Jmd0OyA1LCA1ICZsdDsmZ3Q7IDYsIDEgJmx0OyZndDsgNSk8XC9wPlxyXG5cclxuPHA+XHVjNmIwXHViOWFjXHVhYzAwIFx1YWQ2Y1x1ZDU1OFx1YWNlMFx1Yzc5MCBcdWQ1NThcdWIyOTQgXHVhYzgzXHVjNzQwIDxzcGFuIHN0eWxlPVwiYmFja2dyb3VuZC1jb2xvcjppbml0aWFsOyBmb250LWZhbWlseTphcmlhbCxoZWx2ZXRpY2EsdmVyZGFuYSx0YWhvbWEsc2Fucy1zZXJpZlwiPlx1YmFhOFx1YjRlMCBcdWFjODBcdWM4MTVcdWMwYzkgXHViM2Q5XHVjODA0XHVjNzQ0PFwvc3Bhbj48c3BhbiBzdHlsZT1cImJhY2tncm91bmQtY29sb3I6aW5pdGlhbDsgZm9udC1mYW1pbHk6YXJpYWwsaGVsdmV0aWNhLHZlcmRhbmEsdGFob21hLHNhbnMtc2VyaWZcIj4gXHVhYzgwXHVjODE1XHVjMGM5IFx1YzgxNVx1YzgxMCBcdWM3MDRcdWI4NWMsIFx1YmFhOFx1YjRlMCBcdWQ3NzBcdWMwYzkgXHViM2Q5XHVjODA0XHVjNzQ0PFwvc3Bhbj48c3BhbiBzdHlsZT1cImJhY2tncm91bmQtY29sb3I6aW5pdGlhbDsgZm9udC1mYW1pbHk6YXJpYWwsaGVsdmV0aWNhLHZlcmRhbmEsdGFob21hLHNhbnMtc2VyaWZcIj4gXHVkNzcwXHVjMGM5IFx1YzgxNVx1YzgxMCBcdWM3MDRcdWI4NWM8XC9zcGFuPjxzcGFuIHN0eWxlPVwiYmFja2dyb3VuZC1jb2xvcjppbml0aWFsOyBmb250LWZhbWlseTphcmlhbCxoZWx2ZXRpY2EsdmVyZGFuYSx0YWhvbWEsc2Fucy1zZXJpZlwiPiBcdWM2MmNcdWI5YWNcdWFlMzAgXHVjNzA0XHVkNTc0IFx1ZDU0NFx1YzY5NFx1ZDU1YyAmIzM5O1x1YjNkOVx1YzgwNCBcdWFkNTBcdWQ2NTgmIzM5OyBcdWM1ZjBcdWMwYjBcdWM3NTggXHVjZDVjXHVjMThjIFx1ZDY5Zlx1YzIxOFx1Yzc3NFx1YjJlNC48XC9zcGFuPjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHVjNzg1XHViODI1XHVjNzU4IFx1Y2NhYlx1YzkwNFx1YzVkMFx1YjI5NCBcdWQxNGNcdWMyYTRcdWQyYjggXHVjZjAwXHVjNzc0XHVjMmE0XHVjNzU4IFx1YzIxOCBUXHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHVhYzAxIFx1ZDE0Y1x1YzJhNFx1ZDJiOCBcdWNmMDBcdWM3NzRcdWMyYTRcdWM3NTggXHVjY2FiXHVjOTA0XHVjNWQwXHViMjk0IFx1YzgxNVx1YzIxOCBuXHVhY2ZjIG0gKDEgJmxlOyBuICZsZTsgNTAwLCBuLTEgJmxlOyBtICZsZTsgbihuLTEpXC8yIClcdWM3NzQgXHVjOGZjXHVjNWI0XHVjOWM0XHViMmU0LiBcdWM1ZWNcdWFlMzBcdWMxMWMgblx1Yzc0MCBcdWM4MTVcdWM4MTBcdWM3NTggXHVhYzFjXHVjMjE4LCBtXHVjNzQwIFx1YWMwNFx1YzEyMFx1Yzc1OCBcdWFjMWNcdWMyMThcdWI5N2MgXHViMDk4XHVkMGMwXHViMGI4XHViMmU0LiBcdWM4MTVcdWM4MTBcdWM3NDAgMSB+IG5cdWM3NTggXHViYzg4XHVkNjM4XHViOTdjIFx1YWMwMFx1YzljNFx1YjJlNC4gbiwgbVx1Yzc1OCBcdWIyZTRcdWM3NGNcdWM5MDRcdWJkODBcdWQxMzAgbSBcdWM5MDRcdWM1ZDAgXHVhYzc4XHVjY2QwXHVjMTFjIFx1Yzc3OFx1YzgxMVx1ZDU1YyBcdWI0NTAgXHVjODE1XHVjODEwIHgsIHkgKDEgJmxlOyB4ICZsdDsgeSAmbGU7IG4pXHVjNzc0IFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHVhZGY4IFx1YjJlNFx1Yzc0YyBcdWM5MDRcdWM1ZDBcdWIyOTQgMCBcdWI2MTBcdWIyOTQgMVx1Yzc1OCBcdWFjMTJcdWM3NDQgXHVhYzAwXHVjOWMwXHViMjk0IG5cdWFjMWNcdWM3NTggXHVjODE1XHVjMjE4XHVhYzAwIFx1YzhmY1x1YzViNFx1YzljNFx1YjJlNC4gXHVjNWVjXHVhZTMwXHVjMTFjIGkgKDEgJmxlOyBpICZsZTsgbilcdWJjODhcdWM5ZjggXHVjODE1XHVjMjE4XHViMjk0IFx1YzgxNVx1YzgxMCBpXHVjNzU4IFx1YzBjOVx1YWU1NFx1Yzc3NFx1YjJlNC4gMFx1Yzc0MCBcdWFjODBcdWM4MTVcdWMwYzkgMVx1Yzc0MCBcdWQ3NzBcdWMwYzlcdWM3NzRcdWIyZTQuIFx1YWRmOCBcdWIyZTRcdWM3NGMgXHVjOTA0XHVjNWQwXHViM2M0IDAgXHViNjEwXHViMjk0IDFcdWM3NTggXHVhYzEyXHVjNzQ0IFx1YWMwMFx1YzljMFx1YjI5NCBuXHVhYzFjXHVjNzU4IFx1YzgxNVx1YzIxOFx1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzBcdWFjZTAgXHVjNWVjXHVhZTMwXHVjMTFjIGkgKDEgJmxlOyBpICZsZTsgbilcdWJjODhcdWM5ZjggXHVjODE1XHVjMjE4XHViMjk0IFx1YzgxNVx1YzgxMCBpXHVjNzA0XHVjNWQwIFx1Yzc4OFx1YjI5NCBcdWIzZDlcdWM4MDRcdWM3NTggXHVjMGM5XHVhZTU0XHVjNzQ0IFx1Yzc1OFx1YmJmOFx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJvdXRwdXQiOiI8cD5cdWQ1NWMgXHVkMTRjXHVjMmE0XHVkMmI4XHVjZjAwXHVjNzc0XHVjMmE0XHViMmY5IFx1ZDU1YyBcdWM5MDRcdWM1ZDAgXHVhYzc4XHVjY2QwIFx1YmFhOFx1YjRlMCBcdWIzZDlcdWM4MDRcdWFjZmMgXHVjODE1XHVjODEwXHVjNzU4IFx1YzBjOVx1YWU1NFx1Yzc0NCBcdWM3N2NcdWNlNThcdWMyZGNcdWQwYTRcdWFlMzAgXHVjNzA0XHVkNTc0IFx1ZDU0NFx1YzY5NFx1ZDU1YyBcdWNkNWNcdWMxOGMgJiMzOTtcdWIzZDlcdWM4MDQgXHVhZDUwXHVkNjU4JiMzOTsgXHVjNWYwXHVjMGIwXHVjNzU4IFx1ZDY5Zlx1YzIxOFx1Yjk3YyBcdWNkOWNcdWI4MjVcdWQ1NThcdWI3N2MuPFwvcD5cclxuIiwiaGludCI6IiIsIm9yaWdpbmFsIjoiMCIsImh0bWxfdGl0bGUiOiIwIiwicHJvYmxlbV9sYW5nX3Rjb2RlIjoiS29yZWFuIn0seyJwcm9ibGVtX2lkIjoiMTE0OTMiLCJwcm9ibGVtX2xhbmciOiIxIiwidGl0bGUiOiJDb2luIFN3YXAiLCJkZXNjcmlwdGlvbiI6IjxwPkEgZ3JhcGggRyA9IChWLCBFKSBoYXMgYSBzZXQgViZuYnNwO29mIHZlcnRpY2VzIGFuZCBhIHNldCBFIG9mIGVkZ2VzLCBhbmQgaXQgaXMgY29ubmVjdGVkLCB0aGF0IGlzLCB0aGVyZSBpcyBhIHBhdGggYmV0d2VlbiBldmVyeSBwYWlyIG9mIHZlcnRpY2VzIGluIEcuIEVhY2ggdmVydGV4IGluIEcgaGFzIGEgY29sb3Igd2hpY2ggaXMgZWl0aGVyIGJsYWNrIG9yIHdoaXRlLiBBIGNvaW4gaXMgcGxhY2VkIG9uIGVhY2ggdmVydGV4IGluIEcgYW5kIGVhY2ggY29pbiBhbHNvIGhhcyBhIGJsYWNrIG9yIHdoaXRlIGNvbG9yLiBBIHBhaXIgb2YgYWRqYWNlbnQgdmVydGljZXMgY2FuIHN3YXAgdGhlaXIgY3VycmVudCBjb2lucywgd2hpY2ggaXMgY2FsbGVkIGEgc3dhcCBvcGVyYXRpb24uPFwvcD5cclxuXHJcbjxwPkEgc3dhcCBvcGVyYXRpb24gaXMgY2FycmllZCBvdXQgaW4gc3VjaCBhIHdheSB0aGF0IG9uZSBlZGdlIGluIEcgaXMgc2VsZWN0ZWQgYW5kIHRoZSBlbmQgdmVydGljZXMgb2YgdGhlIGVkZ2UgZXhjaGFuZ2UgdGhlaXIgY29pbnMuIFRocm91Z2ggdGhlc2Ugc3dhcCBvcGVyYXRpb25zLCBibGFjayBjb2lucyBhbmQgd2hpdGUgb25lcyBzaG91bGQgYmUgcGxhY2VkIG9uIGJsYWNrIHZlcnRpY2VzIGFuZCB3aGl0ZSBvbmVzLCByZXNwZWN0aXZlbHksIHdoaWNoIGlzIHRoZSBnb2FsIG9mIHRoZSBwcm9ibGVtLiBJdCBpcyBhc3N1bWVkIHRoYXQgdGhlIG51bWJlciBvZiBibGFjayAoYW5kIHdoaXRlKSBjb2lucyBseWluZyBvbiB0aGUgdmVydGljZXMgaXMgZXF1YWwgdG8gdGhlIG51bWJlciBvZiB0aGUgYmxhY2sgKGFuZCB3aGl0ZSwgcmVzcC4sKSB2ZXJ0aWNlcy4gVGhhdCBpcywgd2UgY2FuIGFsd2F5cyBhY2hpZXZlIHRoZSBnb2FsIG9mIHRoZSBwcm9ibGVtLjxcL3A+XHJcblxyXG48cD5HaXZlbiBhIGdyYXBoIEcsIGNvbG9ycyBvZiB0aGUgdmVydGljZXMgb2YgRywgYW5kIGNvbG9ycyBvZiBjb2lucyBpbml0aWFsbHkgcGxhY2VkIG9uIHRoZSB2ZXJ0aWNlcywgeW91ciBwcm9ncmFtIGlzIHRvIGZpbmQgdGhlIG1pbmltdW0gbnVtYmVyIG9mIHRoZSBzd2FwIG9wZXJhdGlvbnMgYWNoaWV2aW5nIHRoZSBnb2FsLjxcL3A+XHJcblxyXG48cD5Gb3IgZXhhbXBsZSwgaW4gRmlndXJlIDEsIHRoZSBjb2xvcnMgb2YgdmVydGljZXMgMSBhbmQgMiBhcmUgYmxhY2sgYW5kIHRoZSBvdGhlcnMgYXJlIHdoaXRlLiBUaGUgY29pbnMgcGxhY2VkIG9uIHRoZSB2ZXJ0aWNlcyBhcmUgZHJhd24gYXMgcmVjdGFuZ2xlcyB3aXRoIHRoZWlyIGNvbG9ycy4gVGhlbiBhZnRlciB0aHJlZSBzd2FwIG9wZXJhdGlvbnMgYXMgc2hvd24gaW4gRmlndXJlIDEsIHRoZSBjb2xvcnMgb2YgY29pbnMgYW5kIHZlcnRpY2VzIGFncmVlIGF0IGVhY2ggdmVydGV4LjxcL3A+XHJcblxyXG48cCBzdHlsZT1cInRleHQtYWxpZ246Y2VudGVyXCI+PGltZyBhbHQ9XCJcIiBzcmM9XCJodHRwczpcL1wvb25saW5lanVkZ2VpbWFnZXMuczMtYXAtbm9ydGhlYXN0LTEuYW1hem9uYXdzLmNvbVwvcHJvYmxlbVwvMTE0OTNcLzEucG5nXCIgc3R5bGU9XCJoZWlnaHQ6MTcwcHg7IHdpZHRoOjYzMHB4XCIgXC8+PFwvcD5cclxuXHJcbjxwIHN0eWxlPVwidGV4dC1hbGlnbjpjZW50ZXJcIj5GaWd1cmUgMS4gQW4gZXhhbXBsZSBvZiBzd2FwIG9wZXJhdGlvbnMuPFwvcD5cclxuIiwiaW5wdXQiOiI8cD5Zb3VyIHByb2dyYW0gaXMgdG8gcmVhZCBmcm9tIHN0YW5kYXJkIGlucHV0LiBUaGUgaW5wdXQgY29uc2lzdHMgb2YgVCB0ZXN0IGNhc2VzLiBUaGUgbnVtYmVyIG9mIHRlc3QgY2FzZXMgVCBpcyBnaXZlbiBpbiB0aGUgZmlyc3QgbGluZSBvZiB0aGUgaW5wdXQuIEVhY2ggdGVzdCBjYXNlIHN0YXJ0cyB3aXRoIGEgbGluZSBjb250YWluaW5nIHR3byBpbnRlZ2VycyBuIGFuZCBtICgxICZsZTsgbiAmbGU7IDUwMCwgbi0xICZsZTsgbSAmbGU7IG4obi0xKVwvMiApLCB3aGVyZSBuIGFuZCBtIHJlcHJlc2VudCB0aGUgbnVtYmVyIG9mIHZlcnRpY2VzIGFuZCBlZGdlcywgcmVzcGVjdGl2ZWx5LCBvZiBhIGNvbm5lY3RlZCBncmFwaCBHLiBUaGUgdmVydGljZXMgYXJlIG51bWJlcmVkIGZyb20gMSB0byBuLiBJbiBlYWNoIG9mIHRoZSBmb2xsb3dpbmcgbSBsaW5lcywgdGhlcmUgYXJlIHR3byBpbnRlZ2VycyB4IGFuZCB5KDEgJmxlOyB4ICZsdDsgeSAmbGU7IG4pLCB3aGljaCBtZWFucyB0aGVyZSBpcyBhbiBlZGdlICh4LHkpIGNvbm5lY3RpbmcgdGhlIHZlcnRpY2VzIHggYW5kIHkgaW4gRy4gSW4gdGhlIG5leHQgbGluZSwgdGhlcmUgYXJlIG4gaW50ZWdlcnMgYzxzdWI+aTxcL3N1Yj4mbmJzcDsoYzxzdWI+aTxcL3N1Yj4gPSAwIG9yIDEsIGkgPSAxLCAmaGVsbGlwOyAsIG4pLCBzZXBhcmF0ZWQgYnkgYSBzaW5nbGUgc3BhY2UsIHdoZXJlIGM8c3ViPmk8XC9zdWI+IGlzIHRoZSBjb2xvciBvZiB0aGUgdmVydGV4IGkuIEluIHRoZSBuZXh0IGxpbmUsIHRoZXJlIGFyZSBuIGludGVnZXJzIGQ8c3ViPmk8XC9zdWI+Jm5ic3A7KGQ8c3ViPmk8XC9zdWI+ID0gMCBvciAxLCBpID0gMSwgJmhlbGxpcDsgLG4pLCBzZXBhcmF0ZWQgYnkgYSBzaW5nbGUgc3BhY2UsIHdoZXJlIGQ8c3ViPmk8XC9zdWI+IGlzIHRoZSBjb2xvciBvZiBhIGNvaW4gaW5pdGlhbGx5IHBsYWNlZCBvbiB0aGUgdmVydGV4IGkuIElmIGM8c3ViPmk8XC9zdWI+ID0gMCBvciBkPHN1Yj5pPFwvc3ViPiA9IDAsIGl0IG1lYW5zIGJsYWNrLCBhbmQgaWYgYzxzdWI+aTxcL3N1Yj4gPSAxIG9yIGQ8c3ViPmk8XC9zdWI+ID0gMSwgaXQgbWVhbnMgd2hpdGUuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+WW91ciBwcm9ncmFtIGlzIHRvIHdyaXRlIHRvIHN0YW5kYXJkIG91dHB1dC4gUHJpbnQgZXhhY3RseSBvbmUgbGluZSBmb3IgZWFjaCB0ZXN0IGNhc2UuIFRoZSBsaW5lIHNob3VsZCBjb250YWluIGFuIGludGVnZXIgcmVwcmVzZW50aW5nIHRoZSBtaW5pbXVtIG51bWJlciBvZiB0aGUgc3dhcCBvcGVyYXRpb25zIHN1Y2ggdGhhdCBldmVyeSB2ZXJ0ZXggc2hhbGwgZ2V0IGEgY29pbiBvZiB0aGUgc2FtZSBjb2xvci48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJFbmdsaXNoIn1d</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

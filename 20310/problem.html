@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 20310</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 20310</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>어느 날, 타노스는 0과 1로 이루어진 문자열 $S$를 보았다. 신기하게도, $S$가 포함하는 0의 개수와 $S$가 포함하는 1의 개수는 모두 짝수라고 한다.</p>
+<p>갑자기 심술이 난 타노스는 $S$를 구성하는 문자 중 절반의 0과 절반의 1을 제거하여 새로운 문자열 $S'$를 만들고자 한다. $S'$로 가능한 문자열 중 사전순으로 가장 빠른 것을 구하시오.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>문자열 $S$가 주어진다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>$S'$로 가능한 문자열 중 사전순으로 가장 빠른 것을 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$S$의 길이는 $2$ 이상 $500$ 이하이다.</li>
+<li>$S$는 짝수 개의 0과 짝수 개의 1로 이루어져 있다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask1">
+<div class="headline">
+<h2>서브태스크 1 (25점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask1">
+<ul>
+<li>$S$의 길이는 4의 배수이다.</li>
+<li>$S$의 홀수 번째 문자는 1, 짝수 번째 문자는 0이다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="subtask2">
+<div class="headline">
+<h2>서브태스크 2 (75점)</h2>
+</div>
+<div class="problem-text" id="problem_subtask2">
+<p>추가적인 제약 조건이 없다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">1010
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">01
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput2">
+<div class="headline">
+<h2>예제 입력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-2">000011
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput2">
+<div class="headline">
+<h2>예제 출력 2
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-2" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-2">001
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_2">
+<div class="problem-text" id="problem_sample_explain_2">
+<p>이 예제는 서브태스크 1의 조건을 만족하지 않는다.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+<div style="display: none;">
+<div id="problem-lang-base64">W3sicHJvYmxlbV9pZCI6IjIwMzEwIiwicHJvYmxlbV9sYW5nIjoiMCIsInRpdGxlIjoiXHVkMGMwXHViMTc4XHVjMmE0IiwiZGVzY3JpcHRpb24iOiI8cD5cdWM1YjRcdWIyOTAgXHViMGEwLCBcdWQwYzBcdWIxNzhcdWMyYTRcdWIyOTQgMFx1YWNmYyAxXHViODVjIFx1Yzc3NFx1YjhlOFx1YzViNFx1YzljNCBcdWJiMzhcdWM3OTBcdWM1ZjQgJFMkXHViOTdjIFx1YmNmNFx1YzU1OFx1YjJlNC4gXHVjMmUwXHVhZTMwXHVkNTU4XHVhYzhjXHViM2M0LCAkUyRcdWFjMDAgXHVkM2VjXHVkNTY4XHVkNTU4XHViMjk0IDBcdWM3NTggXHVhYzFjXHVjMjE4XHVjNjQwICRTJFx1YWMwMCBcdWQzZWNcdWQ1NjhcdWQ1NThcdWIyOTQgMVx1Yzc1OCBcdWFjMWNcdWMyMThcdWIyOTQgXHViYWE4XHViNDUwIFx1YzlkZFx1YzIxOFx1Yjc3Y1x1YWNlMCBcdWQ1NWNcdWIyZTQuPFwvcD5cclxuXHJcbjxwPlx1YWMxMVx1Yzc5MFx1YWUzMCBcdWMyZWNcdWMyMjBcdWM3NzQgXHViMDljIFx1ZDBjMFx1YjE3OFx1YzJhNFx1YjI5NCAkUyRcdWI5N2MgXHVhZDZjXHVjMTMxXHVkNTU4XHViMjk0IFx1YmIzOFx1Yzc5MCBcdWM5MTEgXHVjODA4XHViYzE4XHVjNzU4IDBcdWFjZmMgXHVjODA4XHViYzE4XHVjNzU4IDFcdWM3NDQgXHVjODFjXHVhYzcwXHVkNTU4XHVjNWVjIFx1YzBjOFx1Yjg1Y1x1YzZiNCBcdWJiMzhcdWM3OTBcdWM1ZjQgJFMmIzM5OyRcdWI5N2MgXHViOWNjXHViNGU0XHVhY2UwXHVjNzkwJm5ic3A7XHVkNTVjXHViMmU0LiAkUyYjMzk7JFx1Yjg1YyBcdWFjMDBcdWIyYTVcdWQ1NWMgXHViYjM4XHVjNzkwXHVjNWY0IFx1YzkxMSBcdWMwYWNcdWM4MDRcdWMyMWNcdWM3M2NcdWI4NWMgXHVhYzAwXHVjN2E1IFx1YmU2MFx1Yjk3OCBcdWFjODNcdWM3NDQgXHVhZDZjXHVkNTU4XHVjMmRjXHVjNjI0LjxcL3A+XHJcbiIsImlucHV0IjoiPHA+XHViYjM4XHVjNzkwXHVjNWY0ICRTJFx1YWMwMCBcdWM4ZmNcdWM1YjRcdWM5YzRcdWIyZTQuPFwvcD5cclxuIiwib3V0cHV0IjoiPHA+JFMmIzM5OyRcdWI4NWMgXHVhYzAwXHViMmE1XHVkNTVjIFx1YmIzOFx1Yzc5MFx1YzVmNCBcdWM5MTEgXHVjMGFjXHVjODA0XHVjMjFjXHVjNzNjXHViODVjIFx1YWMwMFx1YzdhNSBcdWJlNjBcdWI5NzggXHVhYzgzXHVjNzQ0IFx1Y2Q5Y1x1YjgyNVx1ZDU1Y1x1YjJlNC48XC9wPlxyXG4iLCJoaW50IjoiIiwib3JpZ2luYWwiOiIxIiwiaHRtbF90aXRsZSI6IjAiLCJwcm9ibGVtX2xhbmdfdGNvZGUiOiJLb3JlYW4iLCJsaW1pdCI6Ijx1bD5cclxuXHQ8bGk+JFMkXHVjNzU4IFx1YWUzOFx1Yzc3NFx1YjI5NCAkMiQgXHVjNzc0XHVjMGMxICQ1MDAkIFx1Yzc3NFx1ZDU1OFx1Yzc3NFx1YjJlNC48XC9saT5cclxuXHQ8bGk+JFMkXHViMjk0IFx1YzlkZFx1YzIxOCBcdWFjMWNcdWM3NTggMFx1YWNmYyBcdWM5ZGRcdWMyMTggXHVhYzFjXHVjNzU4IDFcdWI4NWMgXHVjNzc0XHViOGU4XHVjNWI0XHVjODM4IFx1Yzc4OFx1YjJlNC48XC9saT5cclxuPFwvdWw+XHJcbiIsInN1YnRhc2sxIjoiPHVsPlxyXG5cdDxsaT4kUyRcdWM3NTggXHVhZTM4XHVjNzc0XHViMjk0IDRcdWM3NTggXHViYzMwXHVjMjE4XHVjNzc0XHViMmU0LjxcL2xpPlxyXG5cdDxsaT4kUyRcdWM3NTggXHVkNjQwXHVjMjE4IFx1YmM4OFx1YzlmOCBcdWJiMzhcdWM3OTBcdWIyOTQgMSwgXHVjOWRkXHVjMjE4IFx1YmM4OFx1YzlmOCBcdWJiMzhcdWM3OTBcdWIyOTQgMFx1Yzc3NFx1YjJlNC48XC9saT5cclxuPFwvdWw+XHJcbiIsInN1YnRhc2syIjoiPHA+XHVjZDk0XHVhYzAwXHVjODAxXHVjNzc4IFx1YzgxY1x1YzU3ZCBcdWM4NzBcdWFjNzRcdWM3NzQgXHVjNWM2XHViMmU0LjxcL3A+XHJcbiIsInNhbXBsZV9leHBsYWluXzIiOiI8cD5cdWM3NzQgXHVjNjA4XHVjODFjXHViMjk0IFx1YzExY1x1YmUwY1x1ZDBkY1x1YzJhNFx1ZDA2YyAxXHVjNzU4IFx1Yzg3MFx1YWM3NFx1Yzc0NCBcdWI5Y2NcdWM4NzFcdWQ1NThcdWM5YzAgXHVjNTRhXHViMjk0XHViMmU0LjxcL3A+XHJcbiJ9LHsicHJvYmxlbV9pZCI6IjIwMzEwIiwicHJvYmxlbV9sYW5nIjoiMSIsInRpdGxlIjoiVGhhbm9zIiwiZGVzY3JpcHRpb24iOiI8cD5PbmUgZGF5LCBUaGFub3MgZm91bmQgYSBzdHJpbmcgJFMkIGNvbnNpc3Rpbmcgb2YgMCYjMzk7cyBhbmQgMSYjMzk7cy4gU3VycHJpc2luZ2x5LCB0aGUgbnVtYmVyIG9mIDAmIzM5O3MgaW4gUyBhbmQgdGhlIG51bWJlciBvZiAxJiMzOTtzIGluIFMgYXJlIGJvdGggZXZlbiBpbnRlZ2Vycy48XC9wPlxyXG5cclxuPHA+VGhhbm9zLCB3aG8gc3VkZGVubHkgd2VudCBncnVtcHksIGlzIGdvaW5nIHRvIGZvcm0gYSBuZXcgc3RyaW5nICRTJiMzOTskIGJ5IGVyYXNpbmcmbmJzcDtleGFjdGx5IGhhbGYgb2YgdGhlIDAmIzM5O3MgYW5kIGV4YWN0bHkgaGFsZiBvZiB0aGUgMSYjMzk7cyBmcm9tICRTJC4gRmluZCB0aGUgbGV4aWNvZ3JhcGhpY2FsbHkgc21hbGxlc3QgcG9zc2libGUgc3RyaW5nICRTJiMzOTskLjxcL3A+XHJcbiIsImlucHV0IjoiPHA+QSBzdHJpbmcgJFMkIGlzIGdpdmVuLjxcL3A+XHJcbiIsIm91dHB1dCI6IjxwPkZpbmQgdGhlIGxleGljb2dyYXBoaWNhbGx5IHNtYWxsZXN0IHBvc3NpYmxlICRTJiMzOTskLjxcL3A+XHJcbiIsImhpbnQiOiIiLCJvcmlnaW5hbCI6IjAiLCJodG1sX3RpdGxlIjoiMCIsInByb2JsZW1fbGFuZ190Y29kZSI6IkVuZ2xpc2giLCJsaW1pdCI6Ijx1bD5cclxuXHQ8bGk+VGhlIGxlbmd0aCBvZiAkUyQgaXMgYXQgbGVhc3QgJDIkIGFuZCBhdCBtb3N0ICQ1MDAkLjxcL2xpPlxyXG5cdDxsaT4kUyQgY29uc2lzdHMgb2YgZXZlbiBudW1iZXIgb2YgMCYjMzk7cyBhbmQgZXZlbiBudW1iZXIgb2YgMSYjMzk7cy48XC9saT5cclxuPFwvdWw+XHJcbiIsInN1YnRhc2sxIjoiPHVsPlxyXG5cdDxsaT5UaGUgbGVuZ3RoIG9mICRTJCBpcyBhIG11bHRpcGxlIG9mIDQuPFwvbGk+XHJcblx0PGxpPlRoZSAkbiQtdGggY2hhcmFjdGVyIG9mICRTJCBpcyAxIGlmICRuJCBpcyBvZGQsIGFuZCAwIGlmICRuJCBpcyBldmVuLjxcL2xpPlxyXG48XC91bD5cclxuIiwic3VidGFzazIiOiI8cD5ObyBhZGRpdGlvbmFsIGNvbnN0cmFpbnRzLjxcL3A+XHJcbiIsInNhbXBsZV9leHBsYWluXzIiOiI8cD5Ob3RlIHRoYXQgdGhpcyBzYW1wbGUgZGF0YSBkb2VzIG5vdCBzYXRpc2Z5IHRoZSBjb25kaXRpb24gZm9yIHN1YnRhc2sgMS48XC9wPlxyXG4ifV0=</div>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

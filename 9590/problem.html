@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 9590</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 9590</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>Every year, several universities arrange inter-university national programming contests. ACM ICPC Dhaka site regional competition is held every year in Dhaka and one or two teams are chosen for ACM ICPC World Finals.</p>
+<p>By observing these, MMR (Mission Maker Rahman) has made a plan to open a programming school. In that school, N courses are taught. Each course is taught every day (otherwise, programmers may forget DP while learning computational geometry!). You will be given the starting time A<sub>i</sub> and finishing time B<sub>i</sub> (inclusive) of each course i (1 ≤ i ≤ N). You will be also given the number of students registered for each course, S<sub>i</sub> (1 ≤ i ≤ N). You can safely assume no student has registered to two different courses. MMR wants to hire some rooms of a building, named Sentinel Tower, for running that school. Each room of Sentinel Tower has a capacity to hold as much as M students. The programmers (students) are very restless and a little bit filthy! As a result, when course<sub>i</sub> is taken in a class room, after the class is finished, it takes clean<sub>ij</sub> time to clean the room to make it tidy for starting teaching course<sub>j</sub> immediately just after course<sub>i</sub> in the same room.</p>
+<p>Your job is to help MMR to decide the minimum number of rooms need to be hired to run the programming school.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>Input starts with an integer T (T ≤ 100) denoting the number of test cases. Each case starts with two integers N (1 ≤ N ≤ 100), number of courses and M (1 ≤ M ≤ 10000), capacity of a room. Next N lines will contain three integers A<sub>i</sub>, B<sub>i</sub> (0 ≤ A<sub>i</sub> ≤ B<sub>i</sub> ≤ 10000000) and S<sub>i</sub> (1 ≤ S<sub>i</sub> ≤ 10000), starting and finishing time of a course. Next N lines will contain the clean time matrix, where the i<sup>th</sup> row will contain N integers clean<sub>ij</sub> (1 ≤ i ≤ N, 1 ≤ j ≤ N, 0 ≤ clean<sub>ij</sub> ≤ 10000000, clean<sub>ii</sub> = 0).</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>For each case, print the test case number, starting from 1, and the answer, minimum number of rooms needed to be hired.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">3
+1 5
+1 60 12
+0
+4 1
+1 100 10
+50 130 3
+150 200 15
+80 170 7
+0 2 3 4
+5 0 7 8
+9 10 0 12
+13 14 15 0
+2 1
+1 10 1
+12 20 1
+0 2
+5 0
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">Case 1: 3
+Case 2: 22
+Case 3: 2
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

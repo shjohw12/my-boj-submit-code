@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+#define R (1000000000)
+#define rem(n, k) f(n, k) % R
+
+int a[101][10] = {0,};
+
+int f(int n, int k)
+{
+    if ((a[n][k]) || (n == 1)) return a[n][k];
+
+    if (k == 0) return a[n][0] = rem(n - 1, 1);
+    if (k == 9) return a[n][9] = rem(n - 1, 8);
+
+    return a[n][k] = rem(n - 1, k - 1) + rem(n - 1, k + 1);
+}
+
+int main()
+{
+    for (int i = 1; i <= 9; i++) { a[1][i] = 1; }
+
+    int n;
+    scanf("%d", &n);
+
+    int r = 0;
+    for (int i = 0; i < 10; i++) { r += rem(n, i); }
+    printf("%d", r % R);
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 25922</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 25922</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>신촌빵집 승은이는 안암빵집 민석이와 앙숙인 관계이다. 매일같이 경쟁을 하던 어느날 승은이는 새로운 비밀의 빵 레시피를 만들어 냈다.</p>
+<p>이 레시피로 만든 빵은 너무 맛있어서 모든 사람들이 이 빵을 먹기 위해 줄을 섰다. 이러한 엄청난 인기에 승은이는 앙숙인 민석이가 이 레시피를 훔쳐갈 것을 걱정하여 최고의 보안 업체에서 금고를 하나 구매 하였다.</p>
+<p>이 금고의 비밀번호는 $N$차 다항식으로 이루어져 있다. 계수는 음이 아닌 정수$(0 \leq a_i &lt; 10^9)$이고 최고차항의 계수는 0이 아님이 보장된다. 승은이는 이 금고에 레시피를 보관해 놓았지만 기억력이 좋은 편은 아니라 옆에 비밀번호의 힌트를 주는 컴퓨터를 설치해 놓았다.</p>
+<p>이 컴퓨터는 $N+1$번 질문할 수 있으며 정수 하나를 입력하면 다항식에 대입하여 계산한 결과를 내어놓는다. 또한 질문 횟수를 초과하면 경보가 울리도록 하였다.</p>
+<p>불쌍한 우리 민석이가 레시피를 훔칠 수 있도록 도와주자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>입력은 아래와 같이 주어진다.</p>
+<div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;">
+<p>$N$</p>
+</div>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>다음을 표준 출력 스트림(stdout)으로 한 줄에 출력하여, 연산 결과를 질문 할 수 있다.</p>
+<ul>
+<li>? $k$: 다항식에 k를 대입한 결과를 출력한다. $(0 \lt k \lt 2^{31})$</li>
+</ul>
+<p>대입한 결과는 $10^{1000}$을 넘지 않는다.</p>
+<p>각 질문을 출력한 후에는 반드시 표준 출력 버퍼를 flush해 주어야 하고, 최고차항이 $N$일 때 최대 $N+1$번 질문이 가능하다. 그 이상으로 질문을 요청한 경우 <span style="color:#c0392b;"><strong>틀렸습니다</strong></span>를 받는다. 또한 $k$의 범위를 벗어나는 경우 <span style="color:#c0392b;"><strong>틀렸습니다</strong></span>를 받는다.</p>
+<p>만약 다항식을 알아냈다면, 표준 출력 스트림으로 다음을 한 줄에 출력한다.</p>
+<ul>
+<li>! $a_0$ $a_1$ $a_2$ ... $a_N$ : 각 다항식의 계수를 출력한다.</li>
+</ul>
+<p>그 후 반드시 표준 출력 버퍼를 flush해야 하고, 프로그램을 종료한다. 이것은 질문 횟수에 포함되지 않는다.</p>
+<p>언어별로 표준 출력 버퍼를 flush하는 방법은 다음과 같다.</p>
+<p>flush 이전에 마지막에 개행문자 '\n'를 넣어야 한다.</p>
+<ul>
+<li>C: <code>fflush(stdout)</code></li>
+<li>C++: <code>std::cout &lt;&lt; std::flush</code></li>
+<li>Java: <code>System.out.flush()</code></li>
+<li>Python: <code>sys.stdout.flush()</code></li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+<ul>
+<li>$0 \le N \lt 100$</li>
+<li>$0 \leq a_i &lt; 10^9$</li>
+<li>$a_N \neq 0$</li>
+<li>$a_i$는 $i$차항의 계수를 나타낸다.</li>
+<li>연산의 결과는 $10^{1000}$을 넘지 않는다.</li>
+</ul>
+</div>
+</section>
+</div>
+<div class="col-md-12"><section class="problem-section" id="subtask"><div class="headline"><h2>서브태스크</h2></div><div class="problem-text" id="problem_subtask"><div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></thead><tbody><tr data-subtask-id="1"><td>1</td><td>5</td><td class="subtask-body"><p>$N = 0$</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>10</td><td class="subtask-body"><p>$N = 1$</p>
+</td></tr><tr data-subtask-id="3"><td>3</td><td>15</td><td class="subtask-body"><p>$N = 2$</p>
+</td></tr><tr data-subtask-id="4"><td>4</td><td>70</td><td class="subtask-body"><p>$N \ge 3$</p>
+</td></tr></tbody></table></div></div></section></div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">2
+
+6
+
+11
+
+18
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">
+
+? 1
+
+? 2
+
+? 3
+
+! 3 2 1
+</pre>
+</section>
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>

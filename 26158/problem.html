@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>BOJ 26158</title>
+  <link rel="stylesheet" href="../_assets/boj.css">
+  <link rel="stylesheet" href="../_assets/katex.min.css">
+  <link rel="stylesheet" href="../_assets/style.css">
+</head>
+<body>
+<h1>BOJ 26158</h1>
+<div class="" id="problem-body">
+<div class="col-md-12">
+<section class="problem-section" id="description">
+<div class="headline">
+<h2>문제</h2>
+</div>
+<div class="problem-text" id="problem_description">
+<p>철민이는 백준 온라인 저지의 모든 문제를 풀기로 마음먹었다.</p>
+<p>백준 온라인 저지에는 $ 1 $번부터 $ N $번까지 번호가 매겨진 $ N $개의 문제가 있으며, $ i $번 문제에는 난이도 $ D_i $가 매겨져 있다.</p>
+<p>백준 온라인 저지는 기본적으로 $ N $개의 문제를 번호를 기준으로 오름차순 정렬해서 보여주지만, 한 페이지에는 최대 $ K $개의 문제만을 보여준다. 또한, 자신이 풀지 못한 문제만을 정렬해서 보여주는 페이지도 있으며, 철민이는 이 페이지만을 사용한다.</p>
+<p>백준 온라인 저지의 모든 문제를 풀기로 한 철민이지만, 그래도 아무렇게나 문제를 푸는 건 재미없기 때문에 매일 아래의 방식을 따르며 문제를 풀기로 했다.</p>
+<ul>
+<li>우선, 페이지의 맨 위에 있는 문제를 푼다.</li>
+<li>그 뒤로, 아래 과정을 계속 반복한다.
+	<ul>
+<li>우선 철민이가 보고 있는 페이지를 업데이트한다.</li>
+<li>그 뒤로, 철민이가 가장 최근에 푼 문제의 난이도를 $ d $라고 하자.</li>
+<li>이때, 페이지에 보이는 문제 중 매겨진 난이도 값 $ d' $이 $ d $보다 큰 문제가 있다면, 그 문제를 선택한 뒤 푼다.</li>
+<li>만약 조건을 만족하는 문제가 여러 개 있다면, 그중 맨 위에 있는 문제를 고른다.</li>
+<li>만약 조건을 만족하는 문제가 없다면, 그날의 문제 풀이를 종료한다.</li>
+</ul>
+</li>
+</ul>
+<p>철민이가 문제를 푸는 데 걸리는 시간 등을 무시할 때, 철민이가 백준 온라인 저지의 모든 문제를 풀기 위해 필요한 날의 수를 미리 계산해보자.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="input">
+<div class="headline">
+<h2>입력</h2>
+</div>
+<div class="problem-text" id="problem_input">
+<p>첫째 줄에는 백준 온라인 저지에 있는 문제 수 $ N $과 한 페이지에 보이는 문제 수 $ K $가 공백으로 구분되어 주어진다. $( 1 \le K \le N \le 500\,000 )$</p>
+<p>둘째 줄에는 $ N $개의 수가 공백으로 구분되어 주어지며, $ i $번째 수는 $ i $번 문제의 난이도 $ D_i $를 의미한다. $( 1 \le D_{i} \le 10^9 )$</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="output">
+<div class="headline">
+<h2>출력</h2>
+</div>
+<div class="problem-text" id="problem_output">
+<p>철민이가 백준 온라인 저지의 모든 문제를 풀기 위해 필요한 날의 수를 출력한다.</p>
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="limit" style="display:none;">
+<div class="headline">
+<h2>제한</h2>
+</div>
+<div class="problem-text" id="problem_limit">
+</div>
+</section>
+</div>
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-6">
+<section id="sampleinput1">
+<div class="headline">
+<h2>예제 입력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-input-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-input-1">10 3
+11 6 3 8 12 3 11 4 5 9
+</pre>
+</section>
+</div>
+<div class="col-md-6">
+<section id="sampleoutput1">
+<div class="headline">
+<h2>예제 출력 1
+							<button class="btn btn-link copy-button" data-clipboard-target="#sample-output-1" style="padding: 0px;" type="button">복사</button>
+</h2>
+</div>
+<pre class="sampledata" id="sample-output-1">4
+</pre>
+</section>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="sample_explain_1">
+<div class="problem-text" id="problem_sample_explain_1">
+<p><img alt="" src="images/preview" style="height: 402px; width: 250px;"/></p>
+<p><img alt="" src="images/preview_1" style="height: 344px; width: 500px;"/></p>
+<p><img alt="" src="images/preview_2" style="height: 249px; width: 375px;"/></p>
+<p><img alt="" src="images/preview_3" style="height: 175px; width: 625px;"/></p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+<div class="col-md-12">
+<section class="problem-section" id="hint" style="display: none;">
+<div class="headline">
+<h2>힌트</h2>
+</div>
+<div class="problem-text" id="problem_hint">
+</div>
+</section>
+</div>
+</div>
+<script src="../_assets/katex.min.js"></script>
+<script src="../_assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$",   right: "$$",   display: true},
+    {left: "$",    right: "$",    display: false},
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true}
+  ]
+});
+</script>
+</body>
+</html>
